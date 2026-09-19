@@ -12,6 +12,16 @@ export type ResourceEntry = {
 
 export const resourceEntries: ResourceEntry[] = [
   {
+    id: "american-english-phonetics-course",
+    title: "American English Pronunciation Course",
+    description:
+      "A free self-study course for American English sounds, IPA support, word stress, connected speech, and pronunciation practice.",
+    trackIds: ["general", "ielts", "business", "teacher-training"],
+    type: "course",
+    status: "available",
+    href: "/american-english-phonetics-course",
+  },
+  {
     id: "tense-mastery-test",
     title: "English Tense Mastery Test",
     description:
@@ -89,6 +99,7 @@ export const resourceEntries: ResourceEntry[] = [
 
 export const contentTypes: ResourceType[] = [
   "article",
+  "course",
   "video",
   "quiz",
   "placement-test",

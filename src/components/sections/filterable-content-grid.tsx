@@ -1,6 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import {
+  BookOpen,
+  FileText,
+  GraduationCap,
+  HelpCircle,
+  PlayCircle,
+  Presentation,
+  Wrench,
+} from "lucide-react";
 
 import { contentTypes, type ResourceEntry } from "@/content/resources";
 import { tracks } from "@/content/tracks";
@@ -19,6 +28,16 @@ type FilterableContentGridProps = {
 
 type TrackFilter = TrackId | "all";
 type TypeFilter = ResourceType | "all";
+
+const icons: Record<ResourceType, typeof FileText> = {
+  article: FileText,
+  course: BookOpen,
+  video: PlayCircle,
+  quiz: HelpCircle,
+  "placement-test": GraduationCap,
+  tool: Wrench,
+  webinar: Presentation,
+};
 
 function labelType(type: ResourceType) {
   const label = type.replace("-", " ");
@@ -130,38 +149,49 @@ export function FilterableContentGrid({
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {filtered.map((entry) => (
-          <article className="paper-panel rounded-md p-6" key={entry.id}>
-            <p className="text-xs font-semibold uppercase text-secondary">
-              {copy(locale, labelType(entry.type))} / {copy(locale, labelStatus(entry.status))}
-            </p>
-            <h3 className="mt-3 text-2xl">{copy(locale, entry.title)}</h3>
-            <p className="muted-copy mt-3 text-sm leading-6">
-              {copy(locale, entry.description)}
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {entry.trackIds.map((trackId) => {
-                const item = tracks.find((trackItem) => trackItem.id === trackId);
-                return item ? (
-                  <span
-                    className="rounded-sm bg-tertiary-fixed/55 px-2.5 py-1 text-xs font-semibold text-tertiary"
-                    key={trackId}
-                  >
-                    {copy(locale, item.shortTitle)}
-                  </span>
-                ) : null;
-              })}
-            </div>
-            {entry.href ? (
-              <Link
-                className="button-tertiary mt-5"
-                href={entry.href}
-              >
-                {copy(locale, "Open resource")}
-              </Link>
-            ) : null}
-          </article>
-        ))}
+        {filtered.map((entry) => {
+          const Icon = icons[entry.type];
+
+          return (
+            <article className="paper-panel rounded-md p-6" key={entry.id}>
+              <div className="flex items-start gap-4">
+                <div className="rounded-sm bg-tertiary-fixed/55 p-2 text-tertiary">
+                  <Icon aria-hidden className="size-5" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase text-secondary">
+                    {copy(locale, labelType(entry.type))} / {copy(locale, labelStatus(entry.status))}
+                  </p>
+                  <h3 className="mt-3 text-2xl">{copy(locale, entry.title)}</h3>
+                  <p className="muted-copy mt-3 text-sm leading-6">
+                    {copy(locale, entry.description)}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {entry.trackIds.map((trackId) => {
+                      const item = tracks.find((trackItem) => trackItem.id === trackId);
+                      return item ? (
+                        <span
+                          className="rounded-sm bg-tertiary-fixed/55 px-2.5 py-1 text-xs font-semibold text-tertiary"
+                          key={trackId}
+                        >
+                          {copy(locale, item.shortTitle)}
+                        </span>
+                      ) : null;
+                    })}
+                  </div>
+                  {entry.href ? (
+                    <Link
+                      className="button-tertiary mt-5"
+                      href={entry.href}
+                    >
+                      {copy(locale, "Open resource")}
+                    </Link>
+                  ) : null}
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
 
       {filtered.length === 0 ? (

@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   FileText,
   GraduationCap,
   HelpCircle,
@@ -14,6 +15,7 @@ import type { Locale } from "@/i18n/routing";
 
 const icons: Record<ResourceType, typeof FileText> = {
   article: FileText,
+  course: BookOpen,
   video: PlayCircle,
   quiz: HelpCircle,
   "placement-test": GraduationCap,

@@ -21,6 +21,7 @@ export type OfferType =
 
 export type ResourceType =
   | "article"
+  | "course"
   | "video"
   | "quiz"
   | "placement-test"
