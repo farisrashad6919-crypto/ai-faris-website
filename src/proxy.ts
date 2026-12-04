@@ -25,8 +25,17 @@ function detectLocale(request: NextRequest): Locale {
   return routing.defaultLocale;
 }
 
+/** The IELTS portal is English only and lives outside the locale routes, so it skips the locale redirect. */
+export function isIeltsPath(pathname: string) {
+  return pathname === "/ielts" || pathname.startsWith("/ielts/");
+}
+
 export default function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+
+  if (isIeltsPath(pathname)) {
+    return NextResponse.next();
+  }
   const localeMatch = routing.locales.find(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
   );

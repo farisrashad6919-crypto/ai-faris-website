@@ -1,0 +1,640 @@
+{
+  "description": "Placement test item bank: 48 original grammar items, 8 per CEFR level A1-C2, each tagged to an English Grammar Profile (EGP) structure. Written for farisrashad.com; no EGP text is reproduced. answerIndex is 0-based into options. The page shows no per-item explanations, so none are included.",
+  "items": [
+    {
+      "id": "A1-01",
+      "level": "A1",
+      "tag": "Present simple",
+      "stem": "She ___ to work by bus every day.",
+      "options": [
+        "go",
+        "goes",
+        "going",
+        "is go"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "A1-02",
+      "level": "A1",
+      "tag": "There is / there are",
+      "stem": "___ three books on the table.",
+      "options": [
+        "There is",
+        "There are",
+        "It is",
+        "They are"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "A1-03",
+      "level": "A1",
+      "tag": "Articles a / an",
+      "stem": "I saw ___ elephant at the zoo.",
+      "options": [
+        "a",
+        "an",
+        "the",
+        "two"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "A1-04",
+      "level": "A1",
+      "tag": "Present continuous",
+      "stem": "Look! It ___ outside.",
+      "options": [
+        "rains",
+        "is raining",
+        "rain",
+        "rained"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "A1-05",
+      "level": "A1",
+      "tag": "Can for ability",
+      "stem": "My little brother ___ swim very well.",
+      "options": [
+        "can",
+        "cans",
+        "is can",
+        "to can"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "A1-06",
+      "level": "A1",
+      "tag": "Object pronouns",
+      "stem": "That's my sister. Do you know ___?",
+      "options": [
+        "she",
+        "her",
+        "hers",
+        "she's"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "A1-07",
+      "level": "A1",
+      "tag": "Past simple",
+      "stem": "We ___ a great film last night.",
+      "options": [
+        "see",
+        "saw",
+        "seen",
+        "seeing"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "A1-08",
+      "level": "A1",
+      "tag": "Plurals",
+      "stem": "I have two ___.",
+      "options": [
+        "child",
+        "childs",
+        "children",
+        "childrens"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "A2-01",
+      "level": "A2",
+      "tag": "Comparatives",
+      "stem": "This exercise is ___ than the last one.",
+      "options": [
+        "easyer",
+        "more easy",
+        "easier",
+        "easiest"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "A2-02",
+      "level": "A2",
+      "tag": "Superlatives",
+      "stem": "Mount Everest is ___ mountain in the world.",
+      "options": [
+        "the highest",
+        "higher",
+        "the most high",
+        "the higher"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "A2-03",
+      "level": "A2",
+      "tag": "Present perfect: experience",
+      "stem": "___ you ever ___ sushi?",
+      "options": [
+        "Did / eat",
+        "Have / eaten",
+        "Have / ate",
+        "Do / eat"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "A2-04",
+      "level": "A2",
+      "tag": "Past continuous",
+      "stem": "While I ___ home, it started to rain.",
+      "options": [
+        "walked",
+        "was walking",
+        "walk",
+        "am walking"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "A2-05",
+      "level": "A2",
+      "tag": "Going to",
+      "stem": "Look at those black clouds. It ___ rain.",
+      "options": [
+        "is going to",
+        "rains",
+        "is rain",
+        "will to"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "A2-06",
+      "level": "A2",
+      "tag": "Relative clauses",
+      "stem": "That's the man ___ lives next door.",
+      "options": [
+        "which",
+        "who",
+        "whose",
+        "what"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "A2-07",
+      "level": "A2",
+      "tag": "Much / many",
+      "stem": "How ___ milk do we need?",
+      "options": [
+        "many",
+        "much",
+        "few",
+        "lots"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "A2-08",
+      "level": "A2",
+      "tag": "Question tags",
+      "stem": "You're coming to the party, ___?",
+      "options": [
+        "are you",
+        "aren't you",
+        "do you",
+        "don't you"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "B1-01",
+      "level": "B1",
+      "tag": "First conditional",
+      "stem": "If it rains tomorrow, we ___ at home.",
+      "options": [
+        "will stay",
+        "would stay",
+        "stay",
+        "stayed"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "B1-02",
+      "level": "B1",
+      "tag": "Second conditional",
+      "stem": "If I ___ you, I'd apologise.",
+      "options": [
+        "were",
+        "am",
+        "will be",
+        "would be"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "B1-03",
+      "level": "B1",
+      "tag": "Present perfect: since",
+      "stem": "She has lived in Cairo ___ 2015.",
+      "options": [
+        "for",
+        "since",
+        "from",
+        "at"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "B1-04",
+      "level": "B1",
+      "tag": "Passive: past simple",
+      "stem": "This bridge ___ in 1902.",
+      "options": [
+        "built",
+        "was built",
+        "is built",
+        "has built"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "B1-05",
+      "level": "B1",
+      "tag": "Reported speech",
+      "stem": "He said he ___ tired.",
+      "options": [
+        "is",
+        "was",
+        "has been",
+        "be"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "B1-06",
+      "level": "B1",
+      "tag": "Past perfect",
+      "stem": "When I arrived, the film ___.",
+      "options": [
+        "already started",
+        "had already started",
+        "has already started",
+        "starts already"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "B1-07",
+      "level": "B1",
+      "tag": "Used to",
+      "stem": "I ___ play football every weekend, but now I don't.",
+      "options": [
+        "use to",
+        "used to",
+        "am used to",
+        "was used to"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "B1-08",
+      "level": "B1",
+      "tag": "Verb patterns",
+      "stem": "I enjoy ___ to music.",
+      "options": [
+        "listen",
+        "to listen",
+        "listening",
+        "listened"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "B2-01",
+      "level": "B2",
+      "tag": "Future perfect",
+      "stem": "By 2030, scientists ___ a cure for this disease.",
+      "options": [
+        "will have found",
+        "will found",
+        "will be find",
+        "will has found"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "B2-02",
+      "level": "B2",
+      "tag": "Past perfect continuous",
+      "stem": "She was exhausted because she ___ all day.",
+      "options": [
+        "had been working",
+        "has been working",
+        "was worked",
+        "is working"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "B2-03",
+      "level": "B2",
+      "tag": "Deduction: must have",
+      "stem": "The lights are off. They ___ gone to bed.",
+      "options": [
+        "must have",
+        "must to",
+        "should to",
+        "can have"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "B2-04",
+      "level": "B2",
+      "tag": "Have something done",
+      "stem": "I ___ my car repaired yesterday.",
+      "options": [
+        "had",
+        "made",
+        "let",
+        "did"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "B2-05",
+      "level": "B2",
+      "tag": "As long as",
+      "stem": "You can borrow my car ___ you drive carefully.",
+      "options": [
+        "as long as",
+        "unless",
+        "until",
+        "despite"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "B2-06",
+      "level": "B2",
+      "tag": "Reported requests",
+      "stem": "The teacher told us ___ late.",
+      "options": [
+        "to not be",
+        "not to be",
+        "don't be",
+        "not be"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "B2-07",
+      "level": "B2",
+      "tag": "Be likely to",
+      "stem": "Take an umbrella. It ___ rain later.",
+      "options": [
+        "is likely to",
+        "is probable to",
+        "is possible to",
+        "is sure"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "B2-08",
+      "level": "B2",
+      "tag": "Adjective + enough",
+      "stem": "He's not ___ to drive a car.",
+      "options": [
+        "enough old",
+        "old enough",
+        "too old",
+        "older"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "C1-01",
+      "level": "C1",
+      "tag": "Inversion: not only",
+      "stem": "___ did he pass the exam, he got the highest mark in the school.",
+      "options": [
+        "Not only",
+        "Only",
+        "Never",
+        "Hardly"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C1-02",
+      "level": "C1",
+      "tag": "What-cleft",
+      "stem": "___ I need right now is a good night's sleep.",
+      "options": [
+        "That",
+        "What",
+        "It",
+        "Which"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "C1-03",
+      "level": "C1",
+      "tag": "Passive reporting",
+      "stem": "He ___ to be the best player of his generation.",
+      "options": [
+        "is believed",
+        "believes",
+        "is believing",
+        "has believed"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C1-04",
+      "level": "C1",
+      "tag": "Third conditional",
+      "stem": "If you had told me earlier, I ___ helped you.",
+      "options": [
+        "would have",
+        "will have",
+        "had",
+        "would"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C1-05",
+      "level": "C1",
+      "tag": "Inverted conditional: should",
+      "stem": "___ you have any questions, please do not hesitate to contact us.",
+      "options": [
+        "Should",
+        "Would",
+        "Had",
+        "Were"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C1-06",
+      "level": "C1",
+      "tag": "Ought to have",
+      "stem": "You ___ to have told me about this earlier!",
+      "options": [
+        "ought",
+        "must",
+        "would",
+        "can"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C1-07",
+      "level": "C1",
+      "tag": "Not + -ing clause",
+      "stem": "___ what to say, she stayed silent.",
+      "options": [
+        "Not knowing",
+        "Not know",
+        "Not known",
+        "Doesn't know"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C1-08",
+      "level": "C1",
+      "tag": "Not all / not every",
+      "stem": "Not ___ the students passed; in fact, only half of them did.",
+      "options": [
+        "all",
+        "every",
+        "each",
+        "none"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C2-01",
+      "level": "C2",
+      "tag": "Inverted conditional: had",
+      "stem": "___ the truth, I would have acted very differently.",
+      "options": [
+        "Had I known",
+        "If I would know",
+        "If I had knew",
+        "I had known"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C2-02",
+      "level": "C2",
+      "tag": "Were it not for",
+      "stem": "___ your help, we would never have finished on time.",
+      "options": [
+        "Were it not for",
+        "If it not for",
+        "Unless it was for",
+        "Without it was"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C2-03",
+      "level": "C2",
+      "tag": "Might as well",
+      "stem": "The bus won't come for an hour, so we ___ walk.",
+      "options": [
+        "might as well",
+        "might as good",
+        "should as well",
+        "would as well"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C2-04",
+      "level": "C2",
+      "tag": "It-cleft",
+      "stem": "It ___ in 1969 that humans first walked on the moon.",
+      "options": [
+        "was",
+        "is",
+        "has been",
+        "had been"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C2-05",
+      "level": "C2",
+      "tag": "Inversion: hardly",
+      "stem": "___ had he finished his speech when the lights went out.",
+      "options": [
+        "Hardly",
+        "No sooner",
+        "Seldom",
+        "Rarely"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C2-06",
+      "level": "C2",
+      "tag": "So ... as to",
+      "stem": "He was ___ naive as to believe every word they said.",
+      "options": [
+        "so",
+        "too",
+        "such",
+        "very"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C2-07",
+      "level": "C2",
+      "tag": "Have + object + infinitive",
+      "stem": "The manager had us ___ the entire report twice.",
+      "options": [
+        "rewrite",
+        "to rewrite",
+        "rewritten",
+        "rewriting"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "C2-08",
+      "level": "C2",
+      "tag": "Try as I might",
+      "stem": "___ as I might, I could not get the jar open.",
+      "options": [
+        "Try",
+        "Tried",
+        "Trying",
+        "Tries"
+      ],
+      "answerIndex": 0
+    }
+  ],
+  "adaptiveRules": {
+    "start": "Always start at A1.",
+    "itemsPerLevelCap": 5,
+    "pass": "Pass a level at 4 correct (one miss tolerated); the first 5 items of the level bank are used, in order.",
+    "fail": "Fail a level at 3 wrong answers, or after 5 items with fewer than 4 correct.",
+    "fastTrack": "At A1, A2 or B1 only: if the first 3 answers are all correct and each given in under 7 seconds, the level passes immediately and the next level is skipped (marked fast-tracked).",
+    "stepBack": "When a level is failed and a lower level was fast-tracked (skipped) earlier, the test steps back to the highest skipped level and tests it to confirm the floor; that confirmation ends the test.",
+    "stop": "The test ends when a level is failed with no unconfirmed skipped level below it, or when C2 is passed.",
+    "estimate": "The estimated level is the highest level passed (including fast-tracked levels confirmed by the climb) with no failed level below it.",
+    "timing": "Answer time is measured per question from render to pick; the 7-second threshold applies only to fast-track eligibility."
+  }
+}
