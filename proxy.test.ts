@@ -42,3 +42,17 @@ describe("proxy locale negotiation", () => {
     expect(results?.status).toBe(301);
   });
 });
+
+describe("proxy IELTS exception", () => {
+  it("lets the English-only IELTS portal through without a locale redirect", () => {
+    for (const path of ["/ielts", "/ielts/placement", "/ielts/s/abc/write", "/ielts/admin"]) {
+      const response = proxy(new NextRequest(`https://example.com${path}`, { headers: { "accept-language": "fr-FR" } }));
+      expect(response?.headers.get("location")).toBeNull();
+    }
+  });
+
+  it("still redirects look-alike paths", () => {
+    const response = proxy(new NextRequest("https://example.com/ielts-prep", { headers: { "accept-language": "fr" } }));
+    expect(response?.headers.get("location")).toBe("https://example.com/fr/ielts-prep");
+  });
+});

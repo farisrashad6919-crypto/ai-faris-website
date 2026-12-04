@@ -11,18 +11,21 @@
     "test": "vitest run",
     "video:studio": "remotion studio src/remotion/index.ts",
     "video:poster": "remotion still src/remotion/index.ts HomepagePromo public/videos/homepage-promo-poster.png --frame=45 --overwrite",
-    "video:render": "remotion render src/remotion/index.ts HomepagePromo public/videos/homepage-promo.mp4 --codec=h264 --pixel-format=yuv420p --overwrite"
+    "video:render": "remotion render src/remotion/index.ts HomepagePromo public/videos/homepage-promo.mp4 --codec=h264 --pixel-format=yuv420p --overwrite",
+    "ielts:migrate": "node scripts/ielts-migrate.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
     "lucide-react": "^1.8.0",
     "next": "16.2.4",
     "next-intl": "^4.9.1",
+    "postgres": "^4.2.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@remotion/cli": "^4.0.454",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^6.9.1",
