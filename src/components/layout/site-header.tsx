@@ -26,13 +26,13 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
       <div className="glass-panel mx-auto w-full max-w-[76rem] rounded-lg px-3 py-2.5 md:px-5">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 md:gap-4 xl:flex xl:justify-between">
           <Link
-            className="min-w-0 max-w-[10.5rem] sm:max-w-none xl:w-[20rem] xl:flex-none"
+            className="min-w-0 max-w-[11.5rem] sm:max-w-none xl:w-[20rem] xl:flex-none"
             href="/"
           >
-            <span className="block truncate font-display text-base leading-tight text-primary md:text-xl">
+            <span className="block break-words font-display text-base leading-tight text-primary md:text-xl">
               {siteConfig.brandName}
             </span>
-            <span className="mt-0.5 block truncate text-[0.62rem] uppercase tracking-[0.12em] text-secondary/82 md:text-[0.68rem] md:tracking-[0.14em]">
+            <span className="mt-0.5 block break-words text-[0.58rem] uppercase tracking-[0.12em] text-secondary/82 md:text-[0.68rem] md:tracking-[0.14em]">
               {copy(locale, "English Trainer / Communication Mentor")}
             </span>
           </Link>

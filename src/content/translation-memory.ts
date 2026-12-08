@@ -875,14 +875,14 @@ export const translationMemory: Record<string, Partial<Record<Locale, string>>> 
     fr: "Voie principale de réservation",
     uk: "Основний шлях бронювання",
   },
-  "Four focused ways to work together": {
-    ar: "أربع طرق مركزة للعمل معا",
-    tr: "Birlikte çalışmak için dört odaklı yol",
-    es: "Cuatro formas enfocadas de trabajar juntos",
-    it: "Quattro modi mirati per lavorare insieme",
-    de: "Vier fokussierte Wege zur Zusammenarbeit",
-    fr: "Quatre façons ciblées de travailler ensemble",
-    uk: "Чотири сфокусовані способи працювати разом",
+  "Three focused ways to work together": {
+    ar: "ثلاث طرق مركزة للعمل معا",
+    tr: "Birlikte çalışmak için üç odaklı yol",
+    es: "Tres formas enfocadas de trabajar juntos",
+    it: "Tre modi mirati per lavorare insieme",
+    de: "Drei fokussierte Wege zur Zusammenarbeit",
+    fr: "Trois façons ciblées de travailler ensemble",
+    uk: "Три сфокусовані способи працювати разом",
   },
   "Teaching approach": {
     ar: "منهجية التدريس",

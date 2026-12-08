@@ -149,9 +149,9 @@ export function HomePage({ locale }: { locale: Locale }) {
       <SectionShell
         description={t("Pick the page that matches your real goal. Each path shows who it helps, what we can train, real learner feedback, and the clearest next step.")}
         eyebrow={t("Choose your path")}
-        title={t("Four focused ways to work together")}
+        title={t("Three focused ways to work together")}
       >
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-5 md:grid-cols-3">
           {tracks.map((track, index) => (
             <Reveal className="paper-panel motion-card track-card rounded-md p-6" delay={index * 0.04} key={track.id}>
               <p className="eyebrow">{copy(locale, track.eyebrow)}</p>
