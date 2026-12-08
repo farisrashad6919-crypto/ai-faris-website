@@ -1,86 +1,86 @@
 {
   "LocaleSwitcher": {
-    "label": "Language selector"
+    "label": "Вибір мови"
   },
   "Navigation": {
-    "home": "Home",
-    "about": "About",
-    "programs": "Programs",
-    "reviews": "Reviews",
-    "resources": "Resources",
-    "webinars": "Webinars",
-    "faq": "FAQ",
-    "contact": "Contact",
-    "bookSession": "Book on Preply",
-    "openMenu": "Open navigation",
-    "closeMenu": "Close navigation"
+    "home": "Головна",
+    "about": "Про Фаріса",
+    "programs": "Програми",
+    "reviews": "Відгуки",
+    "resources": "Матеріали",
+    "webinars": "Вебінари",
+    "faq": "Питання",
+    "contact": "Контакти",
+    "bookSession": "Забронювати на Preply",
+    "openMenu": "Відкрити навігацію",
+    "closeMenu": "Закрити навігацію"
   },
   "Footer": {
-    "eyebrow": "Premium English Training",
-    "summary": "Faris Rashad English Trainer helps serious learners build structured, confident, measurable English across IELTS, business, general fluency, and teacher development.",
-    "connect": "Connect",
-    "note": "Preply is the main booking destination. You can also send an inquiry for courses, webinars, training, placement tests, or updates.",
+    "eyebrow": "Преміум-навчання англійської",
+    "summary": "Faris Rashad English Trainer допомагає серйозним учням будувати структуровану, впевнену й вимірювану англійську для IELTS, роботи, загальної практики та розвитку викладачів.",
+    "connect": "Зв'язок",
+    "note": "Preply — основний канал бронювання. Ви також можете надіслати запит щодо курсів, вебінарів, навчання, тестів на рівень або новин.",
     "copyright": "© {year} Faris Rashad English Trainer.",
-    "source": "Book on Preply"
+    "source": "Забронювати на Preply"
   },
   "NotFound": {
-    "eyebrow": "Not found",
-    "title": "That page is not available.",
-    "description": "The route may have changed. Return home and choose the right path from there.",
-    "cta": "Return home"
+    "eyebrow": "Не знайдено",
+    "title": "Ця сторінка недоступна.",
+    "description": "Адреса могла змінитися. Поверніться на головну та виберіть потрібний розділ.",
+    "cta": "На головну"
   },
   "LeadForm": {
-    "title": "Register your interest",
-    "description": "Tell Faris what you need. You can also book directly on Preply if you are ready now.",
+    "title": "Залиште заявку",
+    "description": "Розкажіть Фарісу, що вам потрібно. Якщо ви готові, можете забронювати заняття напряму на Preply.",
     "fields": {
-      "fullName": "Full name",
-      "age": "Age",
-      "nationality": "Nationality",
-      "whatsapp": "WhatsApp phone",
-      "telegram": "Telegram username or phone",
-      "email": "Email",
-      "track": "Interested track",
-      "offerType": "Interested offer type",
-      "preferredLanguage": "Preferred language",
-      "currentLevel": "Current English level",
-      "goal": "Short message or goal",
-      "consent": "I consent to being contacted about my inquiry."
+      "fullName": "Ім'я та прізвище",
+      "age": "Вік",
+      "nationality": "Громадянство",
+      "whatsapp": "Телефон WhatsApp",
+      "telegram": "Telegram або телефон",
+      "email": "Ел. пошта",
+      "track": "Який напрям цікавить",
+      "offerType": "Тип пропозиції",
+      "preferredLanguage": "Бажана мова",
+      "currentLevel": "Поточний рівень англійської",
+      "goal": "Коротке повідомлення або мета",
+      "consent": "Я погоджуюся, що зі мною зв'яжуться щодо цієї заявки."
     },
     "placeholders": {
-      "fullName": "Your full name",
-      "age": "Your age",
-      "nationality": "Country or nationality",
+      "fullName": "Ваше ім'я та прізвище",
+      "age": "Ваш вік",
+      "nationality": "Країна або громадянство",
       "whatsapp": "+380...",
-      "telegram": "@username or phone",
+      "telegram": "@username або телефон",
       "email": "you@example.com",
-      "select": "Select an option",
-      "goal": "Briefly describe your goal, timeline, or challenge."
+      "select": "Оберіть варіант",
+      "goal": "Коротко опишіть мету, терміни або труднощі."
     },
     "helper": {
-      "contact": "Додай WhatsApp або електронну пошту. Потрібен хоча б один спосіб зв'язку.",
-      "email": "Optional for course leads and recommended for webinar registrations.",
-      "privacy": "Your submission is used only to respond to this inquiry."
+      "contact": "Додайте WhatsApp або електронну пошту. Потрібен хоча б один спосіб зв'язку.",
+      "email": "Необов'язково для курсів, рекомендовано для вебінарів.",
+      "privacy": "Ваші дані використовуються лише для відповіді на цю заявку."
     },
-    "submit": "Send inquiry",
-    "submitting": "Sending...",
-    "success": "Your inquiry was received. You can also book on Preply for the fastest next step.",
-    "error": "Please complete the highlighted fields.",
+    "submit": "Надіслати заявку",
+    "submitting": "Надсилання...",
+    "success": "Вашу заявку отримано. Для найшвидшого наступного кроку можна також забронювати заняття на Preply.",
+    "error": "Будь ласка, заповніть позначені поля.",
     "deliveryError": "Не вдалося надіслати ваше повідомлення. Спробуйте ще раз або забронюйте пробний урок на Preply.",
     "validation": {
-      "fullName": "Please enter your full name.",
-      "age": "Please enter a valid age.",
-      "nationality": "Please enter your nationality.",
-      "contact": "Please add WhatsApp or Telegram.",
-      "track": "Please choose a track.",
-      "offerType": "Please choose an offer type.",
-      "preferredLanguage": "Please choose a preferred language.",
-      "consent": "Consent is required before submitting."
+      "fullName": "Введіть ваше ім'я та прізвище.",
+      "age": "Введіть коректний вік.",
+      "nationality": "Введіть ваше громадянство.",
+      "contact": "Додайте WhatsApp або Telegram.",
+      "track": "Оберіть напрям.",
+      "offerType": "Оберіть тип пропозиції.",
+      "preferredLanguage": "Оберіть бажану мову.",
+      "consent": "Потрібна згода перед надсиланням."
     }
   },
   "Filters": {
-    "track": "Track",
-    "type": "Type",
-    "all": "All",
-    "planned": "Planned"
+    "track": "Напрям",
+    "type": "Тип",
+    "all": "Усі",
+    "planned": "Заплановано"
   }
 }
