@@ -32,9 +32,9 @@ export const staticRoutes: SiteRoute[] = [
     path: "/about",
     nav: true,
     footer: true,
-    title: "About Faris Rashad | English Trainer and Teacher Trainer",
+    title: "About Faris Rashad | CELTA-Qualified English Trainer",
     description:
-      "Learn Faris Rashad's story, teaching mission, method, teacher trainer background, and international teaching dimension.",
+      "Faris Rashad's training and method: CELTA, IELTS Academic 8.5, a degree in English literature and education, and lessons built on clear feedback.",
     keywords: ["about Faris Rashad", "English teacher trainer", "English coach"],
   },
   {
@@ -62,16 +62,16 @@ export const staticRoutes: SiteRoute[] = [
     path: "/resources",
     nav: true,
     footer: true,
-    title: "Free Resources | English Tests, Quizzes, Videos, Articles, Tools",
+    title: "Free English Resources | Tests, Quizzes and Videos",
     description:
-      "A focused library for placement tests, quizzes, videos, articles, learning tools, and webinar replays.",
+      "Free English practice: a tense test, quizzes, videos, articles, pronunciation tools, and webinar replays, sorted by goal.",
     keywords: ["English resources", "IELTS quizzes", "placement tests", "English videos"],
   },
   {
     key: "phoneticsCourse",
     path: coursePath,
     footer: true,
-    title: "Free American English Phonetics Course | ESL Pronunciation Self-Study",
+    title: "Free American English Phonetics Course | Faris Rashad",
     description:
       "Study American English phonetics for free with a complete self-study course covering IPA, consonants, vowels, syllables, stress, rhythm, intonation, connected speech, silent letters, -s endings, and -ed endings.",
     keywords: [
@@ -106,9 +106,9 @@ export const staticRoutes: SiteRoute[] = [
     path: "/webinars",
     nav: true,
     footer: true,
-    title: "Webinars and Free Training | Faris Rashad English Trainer",
+    title: "English Webinars | Faris Rashad",
     description:
-      "Upcoming and future free webinars for IELTS, Business English, and General English.",
+      "Free live webinars on IELTS, Business English, and General English.",
     keywords: ["English webinar", "IELTS webinar", "Business English webinar"],
   },
   {
@@ -125,9 +125,9 @@ export const staticRoutes: SiteRoute[] = [
     path: "/contact",
     nav: true,
     footer: true,
-    title: "Contact and Book on Preply | Faris Rashad English Trainer",
+    title: "Contact Faris Rashad | Book a Trial Lesson",
     description:
-      "Send a course, webinar, training, or placement-test inquiry, or book Faris Rashad directly on Preply.",
+      "Send your goal and the best way to reach you, or book a trial lesson on Preply.",
     keywords: ["contact Faris Rashad", "book English trial", "Preply English trainer"],
   },
   {
