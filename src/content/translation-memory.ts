@@ -4255,4 +4255,22 @@ export const translationMemory: Record<string, Partial<Record<Locale, string>>> 
     fr: "Réserver un cours d'essai",
     uk: "Записатися на пробний урок",
   },
+  "Speaking and writing marked line by line, with feedback aimed at the parts that cost you band points.": {
+    ar: "تحدث وكتابة يصححهما مدرّسك سطرًا بسطر، مع تغذية راجعة تستهدف الأجزاء التي تخسرك درجات الآيلتس.",
+    tr: "Konuşma ve yazma satır satır düzeltilir; geri bildirim, puan kaybettiren noktalara yönelir.",
+    es: "Speaking y writing corregidos línea por línea, con feedback dirigido a lo que te quita banda.",
+    it: "Speaking e writing corretti riga per riga, con feedback mirato a ciò che ti toglie band.",
+    de: "Speaking und Writing Zeile für Zeile korrigiert, mit Feedback genau auf das, was dich Bands kostet.",
+    fr: "Speaking et writing corrigés ligne par ligne, avec un feedback ciblé sur ce qui vous coûte des bands.",
+    uk: "Speaking і writing перевіряються рядок за рядком, а зворотний зв'язок спрямований на те, що забирає бали.",
+  },
+  "See the IELTS programme": {
+    ar: "تعرّف على برنامج الآيلتس",
+    tr: "IELTS programını gör",
+    es: "Ver el programa de IELTS",
+    it: "Vedi il programma IELTS",
+    de: "IELTS-Programm ansehen",
+    fr: "Voir le programme IELTS",
+    uk: "Переглянути програму IELTS",
+  },
 };

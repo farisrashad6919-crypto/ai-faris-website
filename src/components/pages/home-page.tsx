@@ -104,14 +104,14 @@ export function HomePage({ locale }: { locale: Locale }) {
               {t("Get the IELTS band you need, from a teacher who marks your speaking and writing line by line.")}
             </h1>
             <p className="muted-copy max-w-2xl text-lg leading-8">
-              {t("Not sure why you are stuck at 6.0? Take the readiness test to see which part is costing you band points, then work on exactly that.")}
+              {t("Speaking and writing marked line by line, with feedback aimed at the parts that cost you band points.")}
             </p>
             <div className="hero-actions flex flex-wrap gap-4">
               <ButtonLink href={getBookingHref(locale)}>
                 {t("Book a trial lesson")}
               </ButtonLink>
-              <ButtonLink href="/placement-test" variant="secondary">
-                {t("Take the IELTS Readiness Test")}
+              <ButtonLink href="/programs/ielts-test-prep" variant="secondary">
+                {t("See the IELTS programme")}
                 <ArrowRight className="size-4" />
               </ButtonLink>
             </div>
