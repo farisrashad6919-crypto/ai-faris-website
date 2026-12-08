@@ -264,7 +264,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {t("View webinars")}
           </ButtonLink>
           <ButtonLink href="/placement-test" variant="secondary">
-            {t("Take the placement test")}
+            {t("Take the Tense Mastery Test")}
           </ButtonLink>
         </div>
       </SectionShell>

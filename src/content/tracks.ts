@@ -149,7 +149,7 @@ export const tracks: TrackContent[] = [
       "People expecting polished communication without repeated rehearsal",
     ],
     primaryCta: text("Book a Business English Trial on Preply"),
-    secondaryCta: text("Join the Free Business English Webinar"),
+    secondaryCta: text("Register for the free Business English webinar"),
     tertiaryCta: text("Register Your Interest"),
     future: [
       { title: "English Tense Mastery Test", description: "Check tense accuracy for updates, meetings, and professional email.", type: "placement-test", href: "/placement-test" },
@@ -230,8 +230,8 @@ export const tracks: TrackContent[] = [
       "People who avoid feedback and repeated practice",
     ],
     primaryCta: text("Book a General English Trial on Preply"),
-    secondaryCta: text("Join the Free English Webinar"),
-    tertiaryCta: text("Take the General English Placement Test"),
+    secondaryCta: text("Register for the free English webinar"),
+    tertiaryCta: text("Take the Tense Mastery Test"),
     future: [
       { title: "English Tense Mastery Test", description: "Find tense patterns to fix before live speaking practice.", type: "placement-test", href: "/placement-test" },
       { title: "Grammar Quizzes", description: "Fast practice by level and topic.", type: "quiz" },
@@ -311,7 +311,7 @@ export const tracks: TrackContent[] = [
       "Advanced learners who do not want precise correction",
     ],
     primaryCta: text("Apply for Teacher Training"),
-    secondaryCta: text("Join the Free Teacher Development Webinar"),
+    secondaryCta: text("Register for the free teacher development webinar"),
     tertiaryCta: text("Register Interest in Advanced English Training"),
     future: [
       { title: "Teacher Training Webinars", description: "Live development sessions.", type: "webinar" },

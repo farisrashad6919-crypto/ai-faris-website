@@ -16,7 +16,7 @@ export function ResourcesPage({ locale }: { locale: Locale }) {
         actions={
           <>
             <ButtonLink href="/placement-test">
-              {t("Take the placement test")}
+              {t("Take the Tense Mastery Test")}
             </ButtonLink>
             <ButtonLink href="/programs">{t("Choose a track")}</ButtonLink>
             <ButtonLink href={getBookingHref(locale)} variant="secondary">
