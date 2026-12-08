@@ -42,9 +42,9 @@ export const staticRoutes: SiteRoute[] = [
     path: "/programs",
     nav: true,
     footer: true,
-    title: "Programs | IELTS, Business English, General English, Teacher Training",
+    title: "Programs | IELTS, Business English and General English",
     description:
-      "Choose the right English training path: IELTS, Business English, General English, or ESL teacher training.",
+      "Compare three English training paths: IELTS preparation, Business English, and General English, with who each one fits and the next step.",
     keywords: ["English programs", "IELTS prep", "Business English", "General English"],
   },
   {
@@ -54,7 +54,7 @@ export const staticRoutes: SiteRoute[] = [
     footer: true,
     title: "Reviews and Results | Faris Rashad English Trainer",
     description:
-      "Real learner feedback from IELTS, Business English, General English, and teacher training goals.",
+      "Real learner feedback from IELTS, Business English, and General English goals.",
     keywords: ["English tutor reviews", "IELTS reviews", "Business English reviews"],
   },
   {
@@ -108,8 +108,8 @@ export const staticRoutes: SiteRoute[] = [
     footer: true,
     title: "Webinars and Free Training | Faris Rashad English Trainer",
     description:
-      "Upcoming and future free webinars for IELTS, Business English, General English, and teacher development.",
-    keywords: ["English webinar", "IELTS webinar", "teacher development webinar"],
+      "Upcoming and future free webinars for IELTS, Business English, and General English.",
+    keywords: ["English webinar", "IELTS webinar", "Business English webinar"],
   },
   {
     key: "faq",
@@ -117,7 +117,7 @@ export const staticRoutes: SiteRoute[] = [
     footer: true,
     title: "FAQ | English Training with Faris Rashad",
     description:
-      "Answers about booking on Preply, contact options, IELTS, Business English, General English, teacher training, and resources.",
+      "Answers about booking on Preply, contact options, IELTS, Business English, General English, and resources.",
     keywords: ["English training FAQ", "Preply booking", "Faris Rashad FAQ"],
   },
   {
