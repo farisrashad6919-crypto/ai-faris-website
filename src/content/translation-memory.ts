@@ -2608,6 +2608,15 @@ export const translationMemory: Record<string, Partial<Record<Locale, string>>> 
     fr: "Relecture ciblée de l'écrit et aide à progresser.",
     uk: "Зосереджена перевірка письма й підтримка в покращенні.",
   },
+  "Open resource": {
+    ar: "افتح المورد",
+    tr: "Kaynağı aç",
+    es: "Abrir recurso",
+    it: "Apri risorsa",
+    de: "Ressource öffnen",
+    fr: "Ouvrir la ressource",
+    uk: "Відкрити матеріал",
+  },
   "Programs and services": {
     ar: "البرامج والخدمات",
     tr: "Programlar ve hizmetler",
