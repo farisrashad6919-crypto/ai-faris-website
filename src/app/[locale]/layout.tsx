@@ -12,6 +12,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { StickyBookingBar } from "@/components/layout/sticky-booking-bar";
 import { siteConfig } from "@/config/site";
 import { copy } from "@/content/locale-copy";
 import { locales } from "@/i18n/routing";
@@ -93,12 +94,13 @@ export default async function LocaleLayout({
           <a className="skip-link" href="#content">
             {copy(locale, "Skip to content")}
           </a>
-          <div className="relative isolate overflow-x-clip">
+          <div className="relative isolate overflow-x-clip pb-20 md:pb-0">
             <div aria-hidden="true" className="site-ambient" />
             <SiteHeader locale={locale} />
             <main id="content">{children}</main>
             <SiteFooter locale={locale} />
           </div>
+          <StickyBookingBar locale={locale} />
         </NextIntlClientProvider>
       </body>
     </html>

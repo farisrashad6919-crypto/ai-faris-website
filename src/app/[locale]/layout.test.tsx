@@ -26,6 +26,10 @@ vi.mock("@/components/layout/site-footer", () => ({
   SiteFooter: () => <div>footer</div>,
 }));
 
+vi.mock("@/components/layout/sticky-booking-bar", () => ({
+  StickyBookingBar: () => <div>sticky booking</div>,
+}));
+
 afterEach(() => {
   vi.restoreAllMocks();
 });
