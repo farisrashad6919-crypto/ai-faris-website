@@ -102,7 +102,7 @@ export const tracks: TrackContent[] = [
       fr: "Anglais professionnel pour actifs",
       uk: "Business English for Working Professionals",
     }),
-    shortTitle: text("Business English"),
+    shortTitle: text("Business English", { ar: "الإنجليزية المهنية" }),
     eyebrow: text("Professional and refined"),
     description: text(
       "Professional English training for meetings, interviews, presentations, emails, workplace fluency, and clearer international communication.",
@@ -183,7 +183,7 @@ export const tracks: TrackContent[] = [
       fr: "Anglais general pour adultes et adolescents",
       uk: "General English for Adults and Teenagers",
     }),
-    shortTitle: text("General English"),
+    shortTitle: text("General English", { ar: "الإنجليزية العامة" }),
     eyebrow: text("Warm and growth-oriented"),
     description: text(
       "Structured General English for learners who understand some English but want better speaking, grammar, vocabulary, pronunciation, and confidence.",
