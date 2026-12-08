@@ -11,6 +11,7 @@ import {
 import { FutureExpansionGrid } from "@/components/sections/future-expansion-grid";
 import { ProofMediaGrid } from "@/components/sections/proof-media-grid";
 import { ReviewProofGrid } from "@/components/sections/review-proof-grid";
+import { ScoreStrip } from "@/components/sections/score-strip";
 import { SectionShell } from "@/components/sections/section-shell";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
@@ -53,6 +54,12 @@ export function HomePage({ locale }: { locale: Locale }) {
     reviews.find((review) => review.id === "review-ielts-03"),
     reviews.find((review) => review.id === "review-business-03"),
     reviews.find((review) => review.id === "review-teacher-training-01"),
+  ].filter(Boolean) as typeof reviews;
+
+  const scoreStripReviews = [
+    reviews.find((review) => review.id === "review-ielts-01"),
+    reviews.find((review) => review.id === "review-ielts-02"),
+    reviews.find((review) => review.id === "review-ielts-03"),
   ].filter(Boolean) as typeof reviews;
 
   const futureItems = resourceEntries.slice(0, 6).map((entry) => ({
@@ -115,6 +122,11 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <ArrowRight className="size-4" />
               </ButtonLink>
             </div>
+            <ScoreStrip
+              bookingHref={getBookingHref(locale)}
+              locale={locale}
+              reviews={scoreStripReviews}
+            />
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="paper-panel motion-card metric-card rounded-md p-4">
                 <p className="text-2xl font-semibold text-primary">2018</p>
