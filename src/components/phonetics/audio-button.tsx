@@ -1,9 +1,19 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Square, Volume2 } from "lucide-react";
-
 import { cn } from "@/lib/utils";
+
+function AudioGlyph({ playing }: { playing: boolean }) {
+  return (
+    <svg aria-hidden="true" className="size-4" fill="currentColor" viewBox="0 0 24 24">
+      {playing ? (
+        <rect height="10" rx="1.5" width="10" x="7" y="7" />
+      ) : (
+        <path d="M8 5.5v13a.8.8 0 0 0 1.23.67l10-6.5a.8.8 0 0 0 0-1.34l-10-6.5A.8.8 0 0 0 8 5.5z" />
+      )}
+    </svg>
+  );
+}
 
 type AudioButtonProps = {
   text: string;
@@ -186,11 +196,7 @@ export function AudioButton({
         onClick={playAudio}
         type="button"
       >
-        {isPlaying ? (
-          <Square aria-hidden="true" className="size-4" />
-        ) : (
-          <Volume2 aria-hidden="true" className="size-4" />
-        )}
+        <AudioGlyph playing={isPlaying} />
         <span>{isPlaying ? "Stop" : "Play"}</span>
       </button>
       <span aria-live="polite" className="sr-only">
