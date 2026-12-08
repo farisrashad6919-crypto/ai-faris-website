@@ -204,6 +204,7 @@ html[lang="ar"] {
 
   .site-header {
     view-transition-name: site-header;
+    background: var(--surface-container-lowest);
   }
 
   .skip-link {

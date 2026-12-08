@@ -257,10 +257,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </SectionShell>
 
-      <SectionShell
-        eyebrow={t("FAQ preview")}
-        title={t("Common first questions")}
-      >
+      <SectionShell title={t("Common first questions")}>
         <div className="grid gap-4 md:grid-cols-3">
           {[
             ["Where should I book?", "Preply is the main booking destination and the fastest way to start."],
@@ -280,8 +277,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <Reveal className="rounded-lg bg-primary px-6 py-10 text-surface-container-lowest shadow-glow md:px-10">
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
               <div>
-                <p className="eyebrow text-tertiary-fixed">{t("Final CTA")}</p>
-                <h2 className="mt-4 max-w-3xl font-display text-4xl text-surface-container-lowest md:text-5xl">
+                <h2 className="max-w-3xl font-display text-4xl text-surface-container-lowest md:text-5xl">
                   {t("Start with the English path that actually fits.")}
                 </h2>
                 <p className="mt-4 max-w-2xl text-base leading-7 text-surface-container-lowest/78">
