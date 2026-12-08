@@ -91,7 +91,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <div className="container-shell grid gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(20rem,0.98fr)] lg:items-center">
           <Reveal className="hero-copy space-y-7">
             <p className="eyebrow">Faris Rashad English Trainer</p>
-            <h1 className="hero-title max-w-4xl text-4xl leading-[1.08] sm:text-5xl md:text-7xl">
+            <h1 className="hero-title max-w-4xl text-3xl leading-[1.1] sm:text-4xl md:text-[3.5rem]">
               {t("Get the IELTS band you need, from a teacher who marks your speaking and writing line by line.")}
             </h1>
             <p className="muted-copy max-w-2xl text-lg leading-8">
