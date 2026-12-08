@@ -14,6 +14,7 @@ import {
   type InquiryFieldName,
   type InquiryFormState,
 } from "@/lib/contact";
+import { getBookingHref } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { tracks } from "@/content/tracks";
 import { copy } from "@/content/locale-copy";
@@ -63,6 +64,7 @@ export function ContactForm({
   defaultTrack,
 }: ContactFormProps) {
   const t = useTranslations("LeadForm");
+  const tNav = useTranslations("Navigation");
   const [state, formAction] = useActionState(submitInquiry, initialInquiryState);
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
@@ -224,6 +226,16 @@ export function ContactForm({
               )}
             >
               {state.message}
+            </p>
+          ) : null}
+          {state.deliveryFailed ? (
+            <p className="mt-2">
+              <a
+                className="font-semibold text-primary underline"
+                href={getBookingHref(locale)}
+              >
+                {tNav("bookSession")}
+              </a>
             </p>
           ) : null}
         </div>

@@ -65,6 +65,7 @@
     "submitting": "Enviando...",
     "success": "Tu solicitud fue recibida. Tambien puedes reservar en Preply para el paso mas rapido.",
     "error": "Completa los campos marcados.",
+    "deliveryError": "No se pudo enviar tu mensaje. Inténtalo de nuevo o reserva una clase de prueba en Preply.",
     "validation": {
       "fullName": "Introduce tu nombre completo.",
       "age": "Introduce una edad valida.",

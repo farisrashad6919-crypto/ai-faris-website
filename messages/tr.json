@@ -65,6 +65,7 @@
     "submitting": "Gonderiliyor...",
     "success": "Talebiniz alindi. En hizli sonraki adim icin Preply'den de rezervasyon yapabilirsiniz.",
     "error": "Lutfen isaretli alanlari tamamlayin.",
+    "deliveryError": "Mesajınız gönderilemedi. Lütfen tekrar deneyin ya da Preply üzerinden deneme dersi ayırtın.",
     "validation": {
       "fullName": "Lutfen ad soyad girin.",
       "age": "Lutfen gecerli bir yas girin.",

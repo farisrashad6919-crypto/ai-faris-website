@@ -22,8 +22,9 @@ export async function deliverLead(values: Record<string, unknown>) {
   const endpoint = process.env.GOOGLE_APPS_SCRIPT_LEADS_ENDPOINT;
 
   if (!endpoint) {
-    console.info("Lead received without live Apps Script endpoint", values);
-    return { ok: true } satisfies LeadDeliveryResponse;
+    throw new Error(
+      "Lead delivery is not configured: GOOGLE_APPS_SCRIPT_LEADS_ENDPOINT is missing.",
+    );
   }
 
   const response = await fetch(endpoint, {

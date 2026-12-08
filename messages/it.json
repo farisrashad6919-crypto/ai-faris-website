@@ -65,6 +65,7 @@
     "submitting": "Invio...",
     "success": "Richiesta ricevuta. Puoi anche prenotare su Preply per il passo piu rapido.",
     "error": "Completa i campi evidenziati.",
+    "deliveryError": "Non è stato possibile inviare il messaggio. Riprova oppure prenota una lezione di prova su Preply.",
     "validation": {
       "fullName": "Inserisci il nome completo.",
       "age": "Inserisci un'eta valida.",

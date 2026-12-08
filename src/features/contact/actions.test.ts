@@ -55,13 +55,14 @@ describe("submitInquiry", () => {
     expect(result.fieldErrors?.consent).toBeDefined();
   });
 
-  it("returns a success state for valid data", async () => {
-    vi.spyOn(console, "info").mockImplementation(() => {});
+  it("reports a delivery failure instead of a false success when no endpoint is configured", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
 
     const result = await submitInquiry(initialInquiryState, validFormData());
 
-    expect(result.status).toBe("success");
-    expect(result.message).toContain("Your inquiry");
+    expect(result.status).toBe("error");
+    expect(result.deliveryFailed).toBe(true);
+    expect(result.message).toContain("could not be sent");
   });
 
   it("posts valid leads to the configured Apps Script endpoint with the shared secret", async () => {
@@ -128,7 +129,19 @@ describe("submitInquiry", () => {
   });
 
   it("allows course leads without email when WhatsApp is provided", async () => {
-    vi.spyOn(console, "info").mockImplementation(() => {});
+    vi.stubEnv(
+      "GOOGLE_APPS_SCRIPT_LEADS_ENDPOINT",
+      "https://script.google.com/macros/s/live-deployment/exec",
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ ok: true, leadId: "lead-456" }), {
+          headers: { "Content-Type": "application/json" },
+          status: 200,
+        }),
+      ),
+    );
 
     const formData = new FormData();
     formData.set("locale", "en");

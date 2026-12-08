@@ -50,6 +50,7 @@ export type InquiryFieldName =
 export type InquiryFormState = {
   status: "idle" | "success" | "error";
   message?: string;
+  deliveryFailed?: boolean;
   fieldErrors?: Partial<Record<InquiryFieldName, string>>;
 };
 
