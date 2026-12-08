@@ -12,9 +12,11 @@ type ScoreStripProps = {
 };
 
 export function ScoreStrip({ locale, reviews, bookingHref }: ScoreStripProps) {
+  const t = (value: string) => copy(locale, value);
+
   return (
     <div className="paper-panel rounded-lg border border-primary/8 p-4 shadow-sm">
-      <p className="eyebrow">{copy(locale, "Student IELTS results")}</p>
+      <p className="eyebrow">{t("Student IELTS results")}</p>
       <ul className="mt-3 grid gap-2 sm:grid-cols-3">
         {reviews.map((review) => (
           <li key={review.id}>
@@ -34,15 +36,26 @@ export function ScoreStrip({ locale, reviews, bookingHref }: ScoreStripProps) {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-sm text-secondary">
-        <Link
-          className="inline-flex items-center gap-2 font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
-          href={bookingHref}
-        >
-          {copy(locale, "Trial lesson on Preply")}
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
-      </p>
+      <div className="mt-3 space-y-1.5">
+        <p className="text-sm">
+          <Link
+            className="inline-flex items-center gap-2 font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+            href={bookingHref}
+          >
+            {t("Trial lesson on Preply")}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </p>
+        <ul className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-secondary">
+          <li>
+            <span className="font-semibold text-primary">4.9</span> {t("Preply rating")}
+          </li>
+          <li>
+            <span className="font-semibold text-primary">3,463</span> {t("lessons taught")}
+          </li>
+          <li>{t("Top 5% of English tutors")}</li>
+        </ul>
+      </div>
     </div>
   );
 }
