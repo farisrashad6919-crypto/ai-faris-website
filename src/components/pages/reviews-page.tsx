@@ -16,7 +16,7 @@ export function ReviewsPage({ locale }: { locale: Locale }) {
       <PageHero
         actions={
           <>
-            <ButtonLink href={getBookingHref(locale)}>{t("Book on Preply")}</ButtonLink>
+            <ButtonLink className="cta-demote-xl" href={getBookingHref(locale)}>{t("Book on Preply")}</ButtonLink>
             <ButtonLink href="/programs" variant="secondary">
               {t("Choose a program")}
             </ButtonLink>

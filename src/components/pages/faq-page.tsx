@@ -36,7 +36,7 @@ export function FaqPage({ locale }: { locale: Locale }) {
       <PageHero
         actions={
           <>
-            <ButtonLink href={getBookingHref(locale)}>{t("Book on Preply")}</ButtonLink>
+            <ButtonLink className="cta-demote-xl" href={getBookingHref(locale)}>{t("Book on Preply")}</ButtonLink>
             <ButtonLink href="/contact" variant="secondary">
               {t("Send an inquiry")}
             </ButtonLink>

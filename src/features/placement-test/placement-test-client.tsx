@@ -326,17 +326,6 @@ export function PlacementTestClient({
   if (step === "intro") {
     return (
       <div className="paper-panel rounded-lg p-5 md:p-8" ref={setContainerRef}>
-        <Link
-          aria-disabled={isPending}
-          className="button-primary fixed inset-x-4 bottom-4 z-40 justify-center shadow-glow md:hidden"
-          href={startHref}
-          onClick={handleStartLinkClick}
-        >
-          {isPending ? <LoaderCircle className="size-4 animate-spin" /> : null}
-          {t(placementCopy.beginNow)}
-          <ArrowRight className="size-4" />
-        </Link>
-
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(18rem,0.85fr)]">
           <div className="space-y-5">
             <p className="eyebrow">{t(placementCopy.estimatedTime)}</p>
