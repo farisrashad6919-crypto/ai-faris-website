@@ -42,7 +42,7 @@ export function FaqPage({ locale }: { locale: Locale }) {
             </ButtonLink>
           </>
         }
-        description={t("Answers about booking, inquiries, real class moments, and the four English training tracks.")}
+        description={t("Answers about booking, inquiries, real class moments, and the three English training tracks.")}
         eyebrow={t("FAQ")}
         title={t("Questions before you choose a track")}
       />
