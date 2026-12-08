@@ -68,8 +68,8 @@ export const tracks: TrackContent[] = [
       "People looking for a guaranteed score without consistent work",
     ],
     primaryCta: text("Book Your IELTS Trial on Preply"),
-    secondaryCta: text("Join the Free IELTS Webinar"),
-    tertiaryCta: text("Take the IELTS Readiness Test"),
+    secondaryCta: text("Register for the free IELTS webinar"),
+    tertiaryCta: text("Take the Tense Mastery Test"),
     future: [
       { title: "English Tense Mastery Test", description: "Check tense accuracy for IELTS speaking and writing.", type: "placement-test", href: "/placement-test" },
       { title: "IELTS Mini Quizzes", description: "Fast practice for grammar, vocabulary, and strategy.", type: "quiz" },
