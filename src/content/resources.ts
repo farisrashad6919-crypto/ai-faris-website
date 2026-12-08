@@ -16,7 +16,7 @@ export const resourceEntries: ResourceEntry[] = [
     title: "American English Pronunciation Course",
     description:
       "A free self-study course for American English sounds, IPA support, word stress, connected speech, and pronunciation practice.",
-    trackIds: ["general", "ielts", "business", "teacher-training"],
+    trackIds: ["general", "ielts", "business"],
     type: "course",
     status: "available",
     href: "/american-english-phonetics-course",
@@ -26,7 +26,7 @@ export const resourceEntries: ResourceEntry[] = [
     title: "English Tense Mastery Test",
     description:
       "A focused grammar diagnostic that checks how accurately you use English tenses in real situations.",
-    trackIds: ["ielts", "business", "general", "teacher-training"],
+    trackIds: ["ielts", "business", "general"],
     type: "placement-test",
     status: "available",
     href: "/placement-test",
@@ -69,22 +69,6 @@ export const resourceEntries: ResourceEntry[] = [
     description: "A practical article explaining how to organize answers without sounding memorized.",
     trackIds: ["ielts"],
     type: "article",
-    status: "planned",
-  },
-  {
-    id: "teacher-reflection-template",
-    title: "Teacher Reflection Template",
-    description: "A downloadable tool for teachers reviewing lessons and feedback choices.",
-    trackIds: ["teacher-training"],
-    type: "tool",
-    status: "planned",
-  },
-  {
-    id: "teacher-development-webinar",
-    title: "Teacher Development Webinar",
-    description: "A live webinar for ESL teachers who want practical methodology.",
-    trackIds: ["teacher-training"],
-    type: "webinar",
     status: "planned",
   },
   {
