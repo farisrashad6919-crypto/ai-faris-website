@@ -25,6 +25,29 @@ import type { Locale } from "@/i18n/routing";
 import { getPersonSchema, getProfessionalServiceSchema } from "@/lib/schema";
 
 export function HomePage({ locale }: { locale: Locale }) {
+  const faqItems: [string, string][] = [
+    [
+      "How much is a lesson?",
+      "Lesson prices and packages are on my Preply profile, which is also where you book. Preply is the main booking destination.",
+    ],
+    [
+      "What happens in the first lesson?",
+      "I diagnose where you actually are: a speaking task and a writing sample. Then you get the band you would score today and the blockers costing you the most marks, and we build a practical preparation route from that.",
+    ],
+    [
+      "How long does it take to go from 6.0 to 7.0?",
+      "It depends on your starting point and how much you practise between lessons. The first lesson gives you a realistic estimate for your own gap. Nobody honest can promise a fixed number of weeks before they have seen you work.",
+    ],
+    [
+      "What if I do not get the band I need?",
+      "We read the score report together, find which part dropped, and plan the next sitting around it. Feedback that changes performance is the point of the training.",
+    ],
+    [
+      "Do you work on speaking and writing?",
+      "Yes. Speaking Part 1, 2 and 3 answer structure, Writing Task 1 and Task 2 organisation, and band-aware vocabulary and grammar correction are the core of the IELTS work.",
+    ],
+  ];
+
   const t = (value: string) => copy(locale, value);
   const featuredReviews = [
     reviews.find((review) => review.id === "review-ielts-03"),
@@ -248,16 +271,12 @@ export function HomePage({ locale }: { locale: Locale }) {
       </SectionShell>
 
       <SectionShell title={t("Common first questions")}>
-        <div className="grid gap-4 md:grid-cols-3">
-          {[
-            ["Where should I book?", "Preply is the main booking destination and the fastest way to start."],
-            ["Can I register interest instead?", "Yes. Use the contact form for courses, webinars, training, placement tests, or updates."],
-            ["Can I see real class moments?", "Yes. You can explore selected lesson moments across IELTS, Business English, General English, and teacher training."],
-          ].map(([question, answer]) => (
-            <details className="paper-panel rounded-md p-5" key={question}>
-              <summary className="font-semibold text-primary">{t(question)}</summary>
+        <div className="grid gap-4 md:grid-cols-2">
+          {faqItems.map(([question, answer]) => (
+            <div className="paper-panel rounded-md p-5" key={question}>
+              <h3 className="font-semibold text-primary">{t(question)}</h3>
               <p className="muted-copy mt-3 text-sm leading-6">{t(answer)}</p>
-            </details>
+            </div>
           ))}
         </div>
       </SectionShell>
