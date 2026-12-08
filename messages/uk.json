@@ -65,6 +65,7 @@
     "submitting": "Sending...",
     "success": "Your inquiry was received. You can also book on Preply for the fastest next step.",
     "error": "Please complete the highlighted fields.",
+    "deliveryError": "Не вдалося надіслати ваше повідомлення. Спробуйте ще раз або забронюйте пробний урок на Preply.",
     "validation": {
       "fullName": "Please enter your full name.",
       "age": "Please enter a valid age.",

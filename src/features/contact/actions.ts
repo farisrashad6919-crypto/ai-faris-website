@@ -8,6 +8,7 @@ import { isValidLocale, type Locale } from "@/i18n/routing";
 type LeadFormMessages = {
   success: string;
   error: string;
+  deliveryError: string;
   validation: {
     fullName: string;
     contact: string;
@@ -72,10 +73,11 @@ export async function submitInquiry(
       ...parsed.data,
     });
   } catch (error) {
-    console.error(error);
+    console.error("Inquiry delivery failed", error);
     return {
       status: "error",
-      message: formMessages.error,
+      message: formMessages.deliveryError,
+      deliveryFailed: true,
     };
   }
 

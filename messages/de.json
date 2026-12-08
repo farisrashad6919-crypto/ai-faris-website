@@ -65,6 +65,7 @@
     "submitting": "Senden...",
     "success": "Deine Anfrage wurde empfangen. Du kannst auch auf Preply buchen.",
     "error": "Bitte markierte Felder ausfullen.",
+    "deliveryError": "Deine Nachricht konnte nicht gesendet werden. Bitte versuche es erneut oder buche eine Probestunde auf Preply.",
     "validation": {
       "fullName": "Bitte vollstandigen Namen eingeben.",
       "age": "Bitte gultiges Alter eingeben.",
