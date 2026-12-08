@@ -52,7 +52,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   const featuredReviews = [
     reviews.find((review) => review.id === "review-ielts-03"),
     reviews.find((review) => review.id === "review-business-03"),
-    reviews.find((review) => review.id === "review-teacher-training-01"),
+    reviews.find((review) => review.id === "review-general-01"),
   ].filter(Boolean) as typeof reviews;
 
   const scoreStripReviews = [
@@ -71,6 +71,7 @@ export function HomePage({ locale }: { locale: Locale }) {
     { label: "IELTS Academic", value: "8.5" },
     { label: "Cambridge CELTA" },
     { label: "Cambridge Train the Trainer" },
+    { label: "Bachelor’s Degree in English Literature and Education" },
     { label: "Teaching since", value: "2018" },
     { label: "Countries worldwide", value: "60+", valueFirst: true },
   ];
@@ -82,7 +83,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           getPersonSchema(locale, "Faris Rashad English Trainer"),
           getProfessionalServiceSchema(
             locale,
-            t("Premium English training for IELTS, Business English, General English, and ESL teacher development."),
+            t("Premium English training for IELTS, Business English, and General English."),
           ),
         ]}
       />
@@ -203,7 +204,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       </SectionShell>
 
       <SectionShell
-        description={t("A closer look at real lessons across IELTS, Business English, General English, and teacher training.")}
+        description={t("A closer look at real lessons across IELTS, Business English, and General English.")}
         eyebrow={t("Class Proof")}
         title={t("Real class moments")}
       >

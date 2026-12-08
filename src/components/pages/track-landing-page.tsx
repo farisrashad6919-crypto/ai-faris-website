@@ -274,7 +274,7 @@ export function TrackLandingPage({ locale, track }: TrackLandingPageProps) {
       <SectionShell
         eyebrow={t("Class Proof")}
         title={t("Real class moments")}
-        description={t("A closer look at real lessons across IELTS, Business English, General English, and teacher training.")}
+        description={t("A closer look at real lessons across IELTS, Business English, and General English.")}
       >
         <ProofMediaGrid items={media} locale={locale} />
       </SectionShell>

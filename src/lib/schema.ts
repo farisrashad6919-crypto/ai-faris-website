@@ -40,7 +40,6 @@ export function getProfessionalServiceSchema(
       "Spoken English training",
       "Business English",
       "IELTS preparation",
-      "ESL teacher training",
       "Interview preparation",
       "Pronunciation coaching",
       "Communication mentoring",

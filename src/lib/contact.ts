@@ -6,7 +6,6 @@ export const trackOptions = [
   "ielts",
   "business",
   "general",
-  "teacher-training",
 ] as const;
 
 export const offerTypeOptions = [
