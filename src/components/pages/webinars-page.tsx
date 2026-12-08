@@ -54,7 +54,6 @@ export function WebinarsPage({ locale }: { locale: Locale }) {
         title={t("Tell me which free training you want")}
       >
         <ContactForm
-          defaultOfferType="webinar"
           locale={locale}
           sourcePage="/webinars"
         />

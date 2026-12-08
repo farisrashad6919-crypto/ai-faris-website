@@ -57,7 +57,7 @@
       "goal": "Describe brevemente tu objetivo, plazo o dificultad."
     },
     "helper": {
-      "contact": "Anade WhatsApp o Telegram. Se requiere al menos un metodo de contacto.",
+      "contact": "Añade WhatsApp o correo electrónico. Se requiere al menos una forma de contacto.",
       "email": "Opcional para cursos y recomendado para webinars.",
       "privacy": "Tus datos se usan solo para responder a esta solicitud."
     },

@@ -57,7 +57,7 @@
       "goal": "Decrivez brievement votre objectif, delai ou difficulte."
     },
     "helper": {
-      "contact": "Ajoutez WhatsApp ou Telegram. Au moins un moyen de contact est requis.",
+      "contact": "Ajoute WhatsApp ou un e-mail. Au moins un moyen de contact est requis.",
       "email": "Optionnel pour les cours et recommande pour les webinaires.",
       "privacy": "Vos donnees servent uniquement a repondre a cette demande."
     },

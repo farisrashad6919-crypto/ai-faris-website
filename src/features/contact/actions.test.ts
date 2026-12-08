@@ -20,14 +20,8 @@ function validFormData() {
   formData.set("locale", "en");
   formData.set("sourcePage", "/programs/business-english");
   formData.set("fullName", "Aylin Kaya");
-  formData.set("age", "29");
-  formData.set("nationality", "Turkish");
-  formData.set("telegram", "@aylin");
   formData.set("email", "aylin@example.com");
   formData.set("track", "business");
-  formData.set("offerType", "course");
-  formData.set("preferredLanguage", "tr");
-  formData.set("currentLevel", "Intermediate");
   formData.set(
     "goal",
     "I want to speak more clearly in meetings and prepare for interviews.",
@@ -48,27 +42,16 @@ describe("submitInquiry", () => {
     formData.set("locale", "en");
     formData.set("sourcePage", "/contact");
     formData.set("fullName", "");
-    formData.set("age", "");
-    formData.set("nationality", "");
     formData.set("whatsapp", "");
-    formData.set("telegram", "");
     formData.set("email", "not-an-email");
     formData.set("track", "");
-    formData.set("offerType", "");
-    formData.set("preferredLanguage", "");
 
     const result = await submitInquiry(initialInquiryState, formData);
 
     expect(result.status).toBe("error");
     expect(result.fieldErrors?.fullName).toBeDefined();
-    expect(result.fieldErrors?.age).toBeDefined();
-    expect(result.fieldErrors?.nationality).toBeDefined();
-    expect(result.fieldErrors?.whatsapp).toBeDefined();
-    expect(result.fieldErrors?.telegram).toBeDefined();
     expect(result.fieldErrors?.email).toBeDefined();
     expect(result.fieldErrors?.track).toBeDefined();
-    expect(result.fieldErrors?.offerType).toBeDefined();
-    expect(result.fieldErrors?.preferredLanguage).toBeDefined();
     expect(result.fieldErrors?.consent).toBeDefined();
   });
 
@@ -114,9 +97,7 @@ describe("submitInquiry", () => {
     expect(body.sourcePage).toBe("/programs/business-english");
     expect(body.locale).toBe("en");
     expect(body.track).toBe("business");
-    expect(body.offerType).toBe("course");
     expect(body.whatsapp).toBe("");
-    expect(body.telegram).toBe("@aylin");
     expect(body.email).toBe("aylin@example.com");
     expect(body.utmSource).toBe("newsletter");
     expect(body.utmMedium).toBe("email");
@@ -153,16 +134,26 @@ describe("submitInquiry", () => {
     formData.set("locale", "en");
     formData.set("sourcePage", "/programs/general-english");
     formData.set("fullName", "Mona Hassan");
-    formData.set("age", "24");
-    formData.set("nationality", "Egyptian");
     formData.set("whatsapp", "+201000000000");
     formData.set("track", "general");
-    formData.set("offerType", "course");
-    formData.set("preferredLanguage", "en");
     formData.set("consent", "on");
 
     const result = await submitInquiry(initialInquiryState, formData);
 
     expect(result.status).toBe("success");
+  });
+
+  it("rejects a lead with neither WhatsApp nor email", async () => {
+    const formData = new FormData();
+    formData.set("locale", "en");
+    formData.set("sourcePage", "/contact");
+    formData.set("fullName", "Omar Saleh");
+    formData.set("track", "ielts");
+    formData.set("consent", "on");
+
+    const result = await submitInquiry(initialInquiryState, formData);
+
+    expect(result.status).toBe("error");
+    expect(result.fieldErrors?.whatsapp).toBeDefined();
   });
 });

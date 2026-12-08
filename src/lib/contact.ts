@@ -8,14 +8,6 @@ export const trackOptions = [
   "general",
 ] as const;
 
-export const offerTypeOptions = [
-  "course",
-  "webinar",
-  "training",
-  "placement-test",
-  "updates",
-] as const;
-
 const optionalEmail = z
   .string()
   .trim()
@@ -31,15 +23,9 @@ export const leadSchema = z
     locale: z.enum(locales),
     sourcePage: z.string().trim().min(1).max(220),
     fullName: z.string().trim().min(2).max(100),
-    age: z.coerce.number().int().min(7).max(100),
-    nationality: z.string().trim().min(2).max(80),
     whatsapp: z.string().trim().max(60).optional().default(""),
-    telegram: z.string().trim().max(80).optional().default(""),
     email: optionalEmail,
     track: z.enum(trackOptions),
-    offerType: z.enum(offerTypeOptions),
-    preferredLanguage: z.enum(locales),
-    currentLevel: z.string().trim().max(80).optional().default(""),
     goal: z.string().trim().max(1000).optional().default(""),
     consent: z.literal("on"),
     utmSource: z.string().trim().max(120).optional().default(""),
@@ -48,7 +34,7 @@ export const leadSchema = z
     referrer: z.string().trim().max(500).optional().default(""),
     website: z.string().trim().max(0).optional().default(""),
   })
-  .refine((values) => values.whatsapp.length > 0 || values.telegram.length > 0, {
+  .refine((values) => values.whatsapp.length > 0 || values.email.length > 0, {
     path: ["whatsapp"],
   });
 
@@ -56,14 +42,9 @@ export type LeadFormValues = z.infer<typeof leadSchema>;
 
 export type InquiryFieldName =
   | "fullName"
-  | "age"
-  | "nationality"
   | "whatsapp"
-  | "telegram"
   | "email"
   | "track"
-  | "offerType"
-  | "preferredLanguage"
   | "consent";
 
 export type InquiryFormState = {
