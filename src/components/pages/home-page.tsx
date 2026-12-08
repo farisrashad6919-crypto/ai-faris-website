@@ -169,6 +169,48 @@ export function HomePage({ locale }: { locale: Locale }) {
       </SectionShell>
 
       <SectionShell
+        description={t("Three problems come up again and again in IELTS lessons. Naming them is the first step to fixing them.")}
+        title={t("What IELTS candidates get stuck on")}
+      >
+        <div className="grid gap-4 md:grid-cols-2">
+          <Reveal className="paper-panel motion-card rounded-md p-6" delay={0}>
+            <h3 className="text-xl">{t("In IELTS lessons")}</h3>
+            <ul className="mt-4 space-y-3">
+              {[
+                "Low speaking confidence",
+                "Weak writing structure",
+                "Fear of the test",
+              ].map((item) => (
+                <li className="muted-copy text-sm leading-6" key={item}>
+                  {t(item)}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal className="paper-panel motion-card rounded-md p-6" delay={0.06}>
+            <h3 className="text-xl">{t("Who this is not for")}</h3>
+            <ul className="mt-4 space-y-3">
+              {[
+                "Learners who want shortcuts instead of practice",
+                "Candidates who do not want feedback on mistakes",
+                "People looking for a guaranteed score without consistent work",
+              ].map((item) => (
+                <li className="muted-copy text-sm leading-6" key={item}>
+                  {t(item)}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+        <div className="mt-8">
+          <ButtonLink href="/programs/ielts-test-prep" variant="secondary">
+            {t("See the IELTS programme")}
+            <ArrowRight className="size-4" />
+          </ButtonLink>
+        </div>
+      </SectionShell>
+
+      <SectionShell
         description={t("The method is calm, structured, and practical: diagnose the blocker, practice the right task, correct clearly, and repeat until progress becomes visible.")}
         eyebrow={t("Teaching approach")}
         title={t("Structure, feedback, confidence, measurable progress")}
