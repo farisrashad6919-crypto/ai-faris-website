@@ -5,7 +5,6 @@ import {
   BookOpen,
   CalendarDays,
   Globe2,
-  GraduationCap,
 } from "lucide-react";
 
 import { FutureExpansionGrid } from "@/components/sections/future-expansion-grid";
@@ -68,27 +67,12 @@ export function HomePage({ locale }: { locale: Locale }) {
     type: entry.type,
     href: entry.href,
   }));
-  const qualifications = [
-    {
-      title: "Cambridge CELTA",
-      description: "Certified Cambridge English teaching qualification.",
-      Icon: BadgeCheck,
-    },
-    {
-      title: "Cambridge Train the Trainer",
-      description: "Professional teacher-development and training background.",
-      Icon: BookOpen,
-    },
-    {
-      title: "Bachelor’s Degree in English Literature and Education",
-      description: "Strong academic foundation in English and teaching.",
-      Icon: GraduationCap,
-    },
-    {
-      title: "IELTS Academic",
-      description: "Overall band score: 8.5 / 9 = C2 English Proficiency.",
-      Icon: Globe2,
-    },
+  const credentialStrip: { label: string; value?: string; valueFirst?: boolean }[] = [
+    { label: "IELTS Academic", value: "8.5" },
+    { label: "Cambridge CELTA" },
+    { label: "Cambridge Train the Trainer" },
+    { label: "Teaching since", value: "2018" },
+    { label: "Countries worldwide", value: "60+", valueFirst: true },
   ];
 
   return (
@@ -127,43 +111,22 @@ export function HomePage({ locale }: { locale: Locale }) {
               locale={locale}
               reviews={scoreStripReviews}
             />
-            <div className="grid gap-3 sm:grid-cols-3">
-              <div className="paper-panel motion-card metric-card rounded-md p-4">
-                <p className="text-2xl font-semibold text-primary">2018</p>
-                <p className="mt-2 text-sm leading-6 text-secondary">
-                  {t("Teaching since")}
-                </p>
-              </div>
-              <div className="paper-panel motion-card metric-card rounded-md p-4">
-                <p className="text-2xl font-semibold text-primary">60+</p>
-                <p className="mt-2 text-sm leading-6 text-secondary">
-                  {t("Countries worldwide")}
-                </p>
-              </div>
-              <div className="paper-panel motion-card metric-card rounded-md p-4">
-                <p className="text-2xl font-semibold text-primary">4</p>
-                <p className="mt-2 text-sm leading-6 text-secondary">
-                  {t("Focused training tracks")}
-                </p>
-              </div>
-            </div>
+            <ul className="paper-panel motion-card flex flex-wrap items-center gap-x-6 gap-y-2 rounded-md px-4 py-3 text-sm">
+              {credentialStrip.map(({ value, label, valueFirst }) => (
+                <li className="flex items-baseline gap-2" key={label}>
+                  {value && valueFirst ? (
+                    <span className="text-base font-semibold text-primary">{value}</span>
+                  ) : null}
+                  <span className="text-secondary">{t(label)}</span>
+                  {value && !valueFirst ? (
+                    <span className="text-base font-semibold text-primary">{value}</span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
           </Reveal>
 
           <Reveal className="space-y-4" delay={0.08}>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {qualifications.map(({ title, description, Icon }) => (
-                <div
-                  className="paper-panel motion-card qualification-card rounded-md border border-primary/8 p-4 shadow-sm"
-                  key={title}
-                >
-                  <Icon className="size-5 text-on-tertiary-container" />
-                  <h2 className="mt-3 text-base leading-6">{t(title)}</h2>
-                  <p className="mt-2 text-xs leading-5 text-secondary">
-                    {t(description)}
-                  </p>
-                </div>
-              ))}
-            </div>
             <div className="paper-panel motion-card hero-portrait-card overflow-hidden rounded-lg p-4">
               <div className="hero-image-frame relative aspect-[16/10] overflow-hidden rounded-md bg-surface-container-low">
                 <Image
