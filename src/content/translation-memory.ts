@@ -4390,4 +4390,22 @@ export const translationMemory: Record<string, Partial<Record<Locale, string>>> 
     fr: "Parmi les 5% des meilleurs professeurs d'anglais",
     uk: "Серед 5% найкращих викладачів англійської",
   },
+  "IELTS and English Lessons with Faris Rashad | CELTA": {
+    ar: "دروس الآيلتس والإنجليزية مع فارس رشاد | CELTA",
+    tr: "Faris Rashad ile IELTS ve İngilizce Dersleri | CELTA",
+    es: "Clases de IELTS e inglés con Faris Rashad | CELTA",
+    it: "Lezioni di IELTS e inglese con Faris Rashad | CELTA",
+    de: "IELTS- und Englischunterricht mit Faris Rashad | CELTA",
+    fr: "Cours d'IELTS et d'anglais avec Faris Rashad | CELTA",
+    uk: "Уроки IELTS та англійської з Faris Rashad | CELTA",
+  },
+  "IELTS and English lessons with Faris Rashad, CELTA-qualified and IELTS Academic 8.5. Book a trial lesson on Preply or see the IELTS programme.": {
+    ar: "دروس الآيلتس والإنجليزية مع فارس رشاد، حاصل على CELTA ودرجة 8.5 في الآيلتس الأكاديمي. احجز درسًا تجريبيًا على Preply أو تعرّف على برنامج الآيلتس.",
+    tr: "Faris Rashad ile IELTS ve İngilizce dersleri: CELTA sahibi ve IELTS Academic 8.5. Preply'de deneme dersi alın veya IELTS programını görün.",
+    es: "Clases de IELTS e inglés con Faris Rashad, certificado CELTA y 8.5 en IELTS Academic. Reserva una clase de prueba en Preply o mira el programa de IELTS.",
+    it: "Lezioni di IELTS e inglese con Faris Rashad, certificato CELTA e 8.5 in IELTS Academic. Prenota una lezione di prova su Preply o scopri il programma IELTS.",
+    de: "IELTS- und Englischunterricht mit Faris Rashad, CELTA-zertifiziert und IELTS Academic 8.5. Probestunde auf Preply buchen oder das IELTS-Programm ansehen.",
+    fr: "Cours d'IELTS et d'anglais avec Faris Rashad, certifié CELTA et 8.5 à l'IELTS Academic. Réservez un cours d'essai sur Preply ou découvrez le programme IELTS.",
+    uk: "Уроки IELTS та англійської з Faris Rashad: сертифікат CELTA та 8.5 з IELTS Academic. Забронюйте пробний урок на Preply або перегляньте програму IELTS.",
+  },
 };
