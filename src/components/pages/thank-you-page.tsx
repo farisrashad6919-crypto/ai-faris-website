@@ -16,7 +16,7 @@ export function ThankYouPage({ locale }: { locale: Locale }) {
       <PageHero
         actions={
           <>
-            <ButtonLink href={getBookingHref(locale)}>{t("Book on Preply")}</ButtonLink>
+            <ButtonLink className="cta-demote-xl" href={getBookingHref(locale)}>{t("Book on Preply")}</ButtonLink>
             <ButtonLink href="/resources" variant="secondary">
               {t("Explore free resources")}
             </ButtonLink>

@@ -17,7 +17,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
       <PageHero
         actions={
           <>
-            <ButtonLink href={getBookingHref(locale)}>{t("Book on Preply")}</ButtonLink>
+            <ButtonLink className="cta-demote-xl" href={getBookingHref(locale)}>{t("Book on Preply")}</ButtonLink>
             <ButtonLink href="#inquiry-form" variant="secondary">
               {t("Send an inquiry")}
             </ButtonLink>

@@ -332,6 +332,15 @@ html[lang="ar"] {
     transform: translateY(-2px);
   }
 
+  @media (min-width: 1280px) {
+    .button-primary.cta-demote-xl {
+      color: var(--primary);
+      background: color-mix(in srgb, var(--surface-container-lowest) 72%, transparent);
+      border: 1px solid color-mix(in srgb, var(--surface-container-lowest) 64%, var(--accent-blue) 36%);
+      box-shadow: var(--float-shadow);
+    }
+  }
+
   .button-tertiary {
     @apply inline-flex items-center gap-2 text-sm font-semibold text-primary;
     position: relative;
