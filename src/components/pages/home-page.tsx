@@ -101,32 +101,19 @@ export function HomePage({ locale }: { locale: Locale }) {
           <Reveal className="hero-copy space-y-7">
             <p className="eyebrow">Faris Rashad English Trainer</p>
             <h1 className="hero-title max-w-4xl text-4xl leading-[1.08] sm:text-5xl md:text-7xl">
-              {t("Structured English training for serious progress.")}
+              {t("Get the IELTS band you need, from a teacher who marks your speaking and writing line by line.")}
             </h1>
             <p className="muted-copy max-w-2xl text-lg leading-8">
-              {t("Choose a clear path for IELTS, Business English, General English, or ESL teacher development, with real feedback, authentic proof, and Preply as the fastest booking route.")}
+              {t("Not sure why you are stuck at 6.0? Take the readiness test to see which part is costing you band points, then work on exactly that.")}
             </p>
             <div className="hero-actions flex flex-wrap gap-4">
               <ButtonLink href={getBookingHref(locale)}>
-                {t("Book on Preply")}
+                {t("Book a trial lesson")}
               </ButtonLink>
-              <ButtonLink href="/programs" variant="secondary">
-                {t("Choose your path")}
+              <ButtonLink href="/placement-test" variant="secondary">
+                {t("Take the IELTS Readiness Test")}
                 <ArrowRight className="size-4" />
               </ButtonLink>
-            </div>
-            <div className="hero-path-rail" aria-label="Training paths">
-              {tracks.map((track) => (
-                <ButtonLink
-                  className="hero-path-link"
-                  href={`/programs/${track.slug}`}
-                  key={track.id}
-                  variant="tertiary"
-                >
-                  {copy(locale, track.shortTitle)}
-                  <ArrowRight className="size-3.5" />
-                </ButtonLink>
-              ))}
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="paper-panel motion-card metric-card rounded-md p-4">
