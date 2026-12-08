@@ -22,9 +22,9 @@ export const staticRoutes: SiteRoute[] = [
     path: "/",
     nav: true,
     footer: true,
-    title: "Faris Rashad English Trainer | Premium English Training",
+    title: "IELTS and English Lessons with Faris Rashad | CELTA",
     description:
-      "A multilingual personal-brand website for IELTS, Business English, General English, and ESL teacher training with Faris Rashad.",
+      "IELTS and English lessons with Faris Rashad, CELTA-qualified and IELTS Academic 8.5. Book a trial lesson on Preply or see the IELTS programme.",
     keywords: ["Faris Rashad", "English trainer", "IELTS", "Business English"],
   },
   {
