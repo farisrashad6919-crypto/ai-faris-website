@@ -17,15 +17,15 @@
   },
   "Footer": {
     "eyebrow": "Formazione premium di inglese",
-    "summary": "Faris Rashad English Trainer aiuta studenti seri a costruire inglese strutturato, sicuro e misurabile per IELTS, lavoro, fluency generale e sviluppo docenti.",
+    "summary": "Faris Rashad English Trainer aiuta studenti seri a costruire un inglese strutturato, sicuro e misurabile per IELTS, lavoro, fluency generale e sviluppo docenti.",
     "connect": "Connetti",
-    "note": "Preply ? il canale principale per prenotare. Puoi anche inviare una richiesta per corsi, webinar, training, test di livello o aggiornamenti.",
+    "note": "Preply è il canale principale per prenotare. Puoi anche inviare una richiesta per corsi, webinar, training, test di livello o aggiornamenti.",
     "copyright": "© {year} Faris Rashad English Trainer.",
     "source": "Prenota su Preply"
   },
   "NotFound": {
     "eyebrow": "Non trovato",
-    "title": "Questa pagina non e disponibile.",
+    "title": "Questa pagina non è disponibile.",
     "description": "Il percorso potrebbe essere cambiato. Torna alla home e scegli il percorso giusto.",
     "cta": "Torna alla home"
   },
@@ -34,8 +34,8 @@
     "description": "Spiega a Faris di cosa hai bisogno. Puoi anche prenotare direttamente su Preply se sei pronto.",
     "fields": {
       "fullName": "Nome completo",
-      "age": "Eta",
-      "nationality": "Nazionalita",
+      "age": "Età",
+      "nationality": "Nazionalità",
       "whatsapp": "Telefono WhatsApp",
       "telegram": "Telegram o telefono",
       "email": "Email",
@@ -48,33 +48,33 @@
     },
     "placeholders": {
       "fullName": "Il tuo nome completo",
-      "age": "La tua eta",
-      "nationality": "Paese o nazionalita",
+      "age": "La tua età",
+      "nationality": "Paese o nazionalità",
       "whatsapp": "+39...",
       "telegram": "@username o telefono",
       "email": "you@example.com",
       "select": "Seleziona",
-      "goal": "Descrivi brevemente obiettivo, tempistiche o difficolta."
+      "goal": "Descrivi brevemente obiettivo, tempistiche o difficoltà."
     },
     "helper": {
       "contact": "Aggiungi WhatsApp o email. Serve almeno un recapito.",
-      "email": "Opzionale per corsi e consigliato per webinar.",
+      "email": "Opzionale per i corsi e consigliato per i webinar.",
       "privacy": "I dati vengono usati solo per rispondere alla richiesta."
     },
     "submit": "Invia richiesta",
     "submitting": "Invio...",
-    "success": "Richiesta ricevuta. Puoi anche prenotare su Preply per il passo piu rapido.",
+    "success": "Richiesta ricevuta. Puoi anche prenotare su Preply per il passo più rapido.",
     "error": "Completa i campi evidenziati.",
     "deliveryError": "Non è stato possibile inviare il messaggio. Riprova oppure prenota una lezione di prova su Preply.",
     "validation": {
       "fullName": "Inserisci il nome completo.",
-      "age": "Inserisci un'eta valida.",
-      "nationality": "Inserisci la nazionalita.",
+      "age": "Inserisci un'età valida.",
+      "nationality": "Inserisci la nazionalità.",
       "contact": "Aggiungi WhatsApp o Telegram.",
       "track": "Scegli un programma.",
       "offerType": "Scegli un tipo di offerta.",
       "preferredLanguage": "Scegli una lingua preferita.",
-      "consent": "Il consenso e obbligatorio."
+      "consent": "Il consenso è obbligatorio."
     }
   },
   "Filters": {

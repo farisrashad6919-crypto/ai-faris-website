@@ -1,86 +1,86 @@
 {
   "LocaleSwitcher": {
-    "label": "Dil secici"
+    "label": "Dil seçici"
   },
   "Navigation": {
     "home": "Ana sayfa",
-    "about": "Hakkinda",
+    "about": "Hakkında",
     "programs": "Programlar",
     "reviews": "Yorumlar",
     "resources": "Kaynaklar",
     "webinars": "Webinarlar",
     "faq": "SSS",
-    "contact": "Iletisim",
+    "contact": "İletişim",
     "bookSession": "Preply'de rezervasyon",
-    "openMenu": "Menuyu ac",
-    "closeMenu": "Menuyu kapat"
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat"
   },
   "Footer": {
-    "eyebrow": "Premium Ingilizce Egitimi",
-    "summary": "Faris Rashad English Trainer; IELTS, Business English, General English ve ogretmen gelisimi icin yapili, guvenli ve olculebilir ilerleme sunar.",
-    "connect": "Baglantilar",
-    "note": "Preply ana rezervasyon yoludur. Kurslar, webinarlar, e?itimler, seviye testleri veya g?ncellemeler i?in de mesaj g?nderebilirsiniz.",
+    "eyebrow": "Premium İngilizce Eğitimi",
+    "summary": "Faris Rashad English Trainer; IELTS, Business English, General English ve öğretmen gelişimi için yapılı, güvenli ve ölçülebilir ilerleme sunar.",
+    "connect": "Bağlantılar",
+    "note": "Preply ana rezervasyon yoludur. Kurslar, webinarlar, eğitimler, seviye testleri veya güncellemeler için de mesaj gönderebilirsiniz.",
     "copyright": "© {year} Faris Rashad English Trainer.",
     "source": "Preply'de rezervasyon"
   },
   "NotFound": {
-    "eyebrow": "Bulunamadi",
-    "title": "Bu sayfa mevcut degil.",
-    "description": "Rota degismis olabilir. Ana sayfaya donup uygun yolu secin.",
-    "cta": "Ana sayfaya don"
+    "eyebrow": "Bulunamadı",
+    "title": "Bu sayfa mevcut değil.",
+    "description": "Rota değişmiş olabilir. Ana sayfaya dönüp uygun yolu seçin.",
+    "cta": "Ana sayfaya dön"
   },
   "LeadForm": {
-    "title": "Ilginizi kaydedin",
-    "description": "Neye ihtiyaciniz oldugunu Faris'e anlatin. Hazirsaniz dogrudan Preply'den de rezervasyon yapabilirsiniz.",
+    "title": "İlginizi kaydedin",
+    "description": "Neye ihtiyacınız olduğunu Faris'e anlatın. Hazırsanız doğrudan Preply'den de rezervasyon yapabilirsiniz.",
     "fields": {
       "fullName": "Ad soyad",
-      "age": "Yas",
+      "age": "Yaş",
       "nationality": "Uyruk",
       "whatsapp": "WhatsApp telefonu",
-      "telegram": "Telegram kullanici adi veya telefon",
+      "telegram": "Telegram kullanıcı adı veya telefon",
       "email": "E-posta",
-      "track": "Ilgilendiginiz program",
-      "offerType": "Ilgilendiginiz teklif",
+      "track": "İlgilendiğiniz program",
+      "offerType": "İlgilendiğiniz teklif",
       "preferredLanguage": "Tercih edilen dil",
-      "currentLevel": "Mevcut Ingilizce seviyesi",
-      "goal": "Kisa mesaj veya hedef",
-      "consent": "Bu talep hakkinda benimle iletisime gecilmesine izin veriyorum."
+      "currentLevel": "Mevcut İngilizce seviyesi",
+      "goal": "Kısa mesaj veya hedef",
+      "consent": "Bu talep hakkında benimle iletişime geçilmesine izin veriyorum."
     },
     "placeholders": {
-      "fullName": "Adiniz soyadiniz",
-      "age": "Yasiniz",
-      "nationality": "Ulke veya uyruk",
+      "fullName": "Adınız soyadınız",
+      "age": "Yaşınız",
+      "nationality": "Ülke veya uyruk",
       "whatsapp": "+90...",
       "telegram": "@username veya telefon",
       "email": "you@example.com",
-      "select": "Seciniz",
-      "goal": "Hedefinizi, zamaninizi veya zorlandiginiz noktayi kisaca yazin."
+      "select": "Seçiniz",
+      "goal": "Hedefinizi, zamanınızı veya zorlandığınız noktayı kısaca yazın."
     },
     "helper": {
-      "contact": "WhatsApp veya e-posta ekle. En az bir iletişim yolu gerekli.",
-      "email": "Kurs talepleri icin opsiyonel, webinarlar icin onerilir.",
-      "privacy": "Bilgileriniz yalnizca bu talebe cevap vermek icin kullanilir."
+      "contact": "WhatsApp veya e-posta ekleyin. En az bir iletişim yolu gerekli.",
+      "email": "Kurs talepleri için opsiyonel, webinarlar için önerilir.",
+      "privacy": "Bilgileriniz yalnızca bu talebe yanıt vermek için kullanılır."
     },
-    "submit": "Talebi gonder",
-    "submitting": "Gonderiliyor...",
-    "success": "Talebiniz alindi. En hizli sonraki adim icin Preply'den de rezervasyon yapabilirsiniz.",
-    "error": "Lutfen isaretli alanlari tamamlayin.",
+    "submit": "Talebi gönder",
+    "submitting": "Gönderiliyor...",
+    "success": "Talebiniz alındı. En hızlı sonraki adım için Preply'den de rezervasyon yapabilirsiniz.",
+    "error": "Lütfen işaretli alanları tamamlayın.",
     "deliveryError": "Mesajınız gönderilemedi. Lütfen tekrar deneyin ya da Preply üzerinden deneme dersi ayırtın.",
     "validation": {
-      "fullName": "Lutfen ad soyad girin.",
-      "age": "Lutfen gecerli bir yas girin.",
-      "nationality": "Lutfen uyrugunuzu girin.",
-      "contact": "Lutfen WhatsApp veya Telegram ekleyin.",
-      "track": "Lutfen bir program secin.",
-      "offerType": "Lutfen teklif turu secin.",
-      "preferredLanguage": "Lutfen tercih edilen dili secin.",
-      "consent": "Gondermeden once izin gereklidir."
+      "fullName": "Lütfen ad soyad girin.",
+      "age": "Lütfen geçerli bir yaş girin.",
+      "nationality": "Lütfen uyruğunuzu girin.",
+      "contact": "Lütfen WhatsApp veya Telegram ekleyin.",
+      "track": "Lütfen bir program seçin.",
+      "offerType": "Lütfen teklif türü seçin.",
+      "preferredLanguage": "Lütfen tercih edilen dili seçin.",
+      "consent": "Göndermeden önce izin gereklidir."
     }
   },
   "Filters": {
     "track": "Program",
-    "type": "Tur",
+    "type": "Tür",
     "all": "Hepsi",
-    "planned": "Planlandi"
+    "planned": "Planlandı"
   }
 }

@@ -1,86 +1,86 @@
 {
   "LocaleSwitcher": {
-    "label": "Selecteur de langue"
+    "label": "Sélecteur de langue"
   },
   "Navigation": {
     "home": "Accueil",
-    "about": "A propos",
+    "about": "À propos",
     "programs": "Programmes",
     "reviews": "Avis",
     "resources": "Ressources",
     "webinars": "Webinaires",
     "faq": "FAQ",
     "contact": "Contact",
-    "bookSession": "Reserver sur Preply",
+    "bookSession": "Réserver sur Preply",
     "openMenu": "Ouvrir la navigation",
     "closeMenu": "Fermer la navigation"
   },
   "Footer": {
     "eyebrow": "Formation d'anglais premium",
-    "summary": "Faris Rashad English Trainer aide les apprenants serieux a construire un anglais structure, confiant et mesurable pour IELTS, le travail, la fluence generale et le developpement enseignant.",
+    "summary": "Faris Rashad English Trainer aide les apprenants sérieux à construire un anglais structuré, assuré et mesurable pour l'IELTS, le travail, la fluidité générale et le développement des enseignants.",
     "connect": "Connecter",
-    "note": "Preply est le principal canal de r?servation. Vous pouvez aussi envoyer une demande pour les cours, webinaires, formations, tests de niveau ou nouveaut?s.",
+    "note": "Preply est le principal canal de réservation. Vous pouvez aussi envoyer une demande pour les cours, webinaires, formations, tests de niveau ou nouveautés.",
     "copyright": "© {year} Faris Rashad English Trainer.",
-    "source": "Reserver sur Preply"
+    "source": "Réserver sur Preply"
   },
   "NotFound": {
     "eyebrow": "Introuvable",
     "title": "Cette page n'est pas disponible.",
-    "description": "La route a peut-etre change. Revenez a l'accueil et choisissez le bon parcours.",
-    "cta": "Retour accueil"
+    "description": "L'adresse a peut-être changé. Revenez à l'accueil et choisissez le bon parcours.",
+    "cta": "Retour à l'accueil"
   },
   "LeadForm": {
-    "title": "Enregistrer votre interet",
-    "description": "Dites a Faris ce dont vous avez besoin. Vous pouvez aussi reserver directement sur Preply.",
+    "title": "Enregistrer votre intérêt",
+    "description": "Dites à Faris ce dont vous avez besoin. Vous pouvez aussi réserver directement sur Preply.",
     "fields": {
       "fullName": "Nom complet",
-      "age": "Age",
-      "nationality": "Nationalite",
-      "whatsapp": "Telephone WhatsApp",
-      "telegram": "Telegram ou telephone",
-      "email": "Email",
-      "track": "Parcours souhaite",
+      "age": "Âge",
+      "nationality": "Nationalité",
+      "whatsapp": "Téléphone WhatsApp",
+      "telegram": "Telegram ou téléphone",
+      "email": "E-mail",
+      "track": "Parcours souhaité",
       "offerType": "Type d'offre",
-      "preferredLanguage": "Langue preferee",
+      "preferredLanguage": "Langue préférée",
       "currentLevel": "Niveau actuel",
       "goal": "Message court ou objectif",
-      "consent": "J'accepte d'etre contacte au sujet de cette demande."
+      "consent": "J'accepte d'être contacté au sujet de cette demande."
     },
     "placeholders": {
       "fullName": "Votre nom complet",
-      "age": "Votre age",
-      "nationality": "Pays ou nationalite",
+      "age": "Votre âge",
+      "nationality": "Pays ou nationalité",
       "whatsapp": "+33...",
-      "telegram": "@username ou telephone",
+      "telegram": "@username ou téléphone",
       "email": "you@example.com",
       "select": "Choisir une option",
-      "goal": "Decrivez brievement votre objectif, delai ou difficulte."
+      "goal": "Décrivez brièvement votre objectif, votre échéance ou votre difficulté."
     },
     "helper": {
-      "contact": "Ajoute WhatsApp ou un e-mail. Au moins un moyen de contact est requis.",
-      "email": "Optionnel pour les cours et recommande pour les webinaires.",
-      "privacy": "Vos donnees servent uniquement a repondre a cette demande."
+      "contact": "Ajoutez WhatsApp ou un e-mail. Au moins un moyen de contact est requis.",
+      "email": "Facultatif pour les cours, recommandé pour les webinaires.",
+      "privacy": "Vos données servent uniquement à répondre à cette demande."
     },
     "submit": "Envoyer la demande",
     "submitting": "Envoi...",
-    "success": "Votre demande a ete recue. Vous pouvez aussi reserver sur Preply pour aller plus vite.",
-    "error": "Veuillez completer les champs signales.",
+    "success": "Votre demande a bien été reçue. Vous pouvez aussi réserver sur Preply pour aller plus vite.",
+    "error": "Veuillez compléter les champs signalés.",
     "deliveryError": "Votre message n'a pas pu être envoyé. Réessayez ou réservez un cours d'essai sur Preply.",
     "validation": {
-      "fullName": "Veuillez entrer votre nom complet.",
-      "age": "Veuillez entrer un age valide.",
-      "nationality": "Veuillez entrer votre nationalite.",
+      "fullName": "Veuillez saisir votre nom complet.",
+      "age": "Veuillez saisir un âge valide.",
+      "nationality": "Veuillez saisir votre nationalité.",
       "contact": "Veuillez ajouter WhatsApp ou Telegram.",
       "track": "Veuillez choisir un parcours.",
       "offerType": "Veuillez choisir un type d'offre.",
-      "preferredLanguage": "Veuillez choisir une langue preferee.",
-      "consent": "Le consentement est requis."
+      "preferredLanguage": "Veuillez choisir une langue préférée.",
+      "consent": "Le consentement est obligatoire."
     }
   },
   "Filters": {
     "track": "Parcours",
     "type": "Type",
     "all": "Tout",
-    "planned": "Prevus"
+    "planned": "Prévus"
   }
 }
