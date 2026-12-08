@@ -301,7 +301,7 @@ html[lang="ar"] {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: var(--button-gradient);
+    background: var(--accent-navy);
   }
 
   .button-primary::before {
@@ -353,7 +353,7 @@ html[lang="ar"] {
     inset-inline: 0;
     bottom: -0.22rem;
     height: 1px;
-    background: linear-gradient(90deg, var(--accent-blue), var(--accent-pale-blue), var(--accent-red));
+    background: var(--accent-navy);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 220ms ease;
@@ -387,11 +387,10 @@ html[lang="ar"] {
 
   .section-heading::after {
     content: "";
-    width: min(10rem, 42%);
-    height: 4px;
+    width: min(6rem, 34%);
+    height: 3px;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--accent-navy), var(--accent-blue), var(--accent-red));
-    box-shadow: 0 12px 30px rgba(45, 101, 222, 0.18);
+    background: var(--accent-navy);
   }
 
   .section-heading.items-center::after {
@@ -417,10 +416,7 @@ html[lang="ar"] {
   }
 
   .hero-title {
-    background: linear-gradient(112deg, var(--accent-navy) 0 42%, var(--accent-blue) 58%, var(--accent-red) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--accent-navy);
   }
 
   .hero-actions {
@@ -461,20 +457,6 @@ html[lang="ar"] {
 
   .metric-card {
     min-height: 7.25rem;
-  }
-
-  .metric-card::after,
-  .qualification-card::after,
-  .track-card::after,
-  .approach-card::after {
-    content: "";
-    position: absolute;
-    inset-inline: 1rem;
-    top: 0;
-    height: 3px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--accent-navy), var(--accent-blue), var(--accent-red));
-    opacity: 0.72;
   }
 
   .qualification-card svg,
