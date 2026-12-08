@@ -24,7 +24,7 @@
   --accent-gold: var(--accent-pale-blue);
   --error: #ba1a1a;
   --ghost-border: rgba(10, 27, 63, 0.09);
-  --glow-shadow: 0 34px 86px rgba(45, 101, 222, 0.18);
+  --glow-shadow: 0 34px 86px rgba(10, 27, 63, 0.16);
   --paper-shadow: 0 30px 84px rgba(10, 27, 63, 0.12);
   --float-shadow: 0 24px 62px rgba(18, 58, 120, 0.13);
   --button-gradient: linear-gradient(135deg, #0a1b3f 0%, #2d65de 56%, #c21f3a 100%);
@@ -68,8 +68,7 @@
 
 body {
   background:
-    linear-gradient(126deg, rgba(45, 101, 222, 0.13) 0 15%, transparent 15% 42%, rgba(255, 214, 223, 0.32) 42% 57%, transparent 57% 100%),
-    linear-gradient(180deg, rgba(255, 254, 254, 0.88), rgba(233, 240, 251, 0.92)),
+    linear-gradient(180deg, rgba(255, 254, 254, 0.94), rgba(238, 244, 251, 0.96)),
     var(--surface);
   color: var(--on-surface);
   font-family: var(--font-body-active), sans-serif;
@@ -183,23 +182,16 @@ html[lang="ar"] {
     inset: 0;
     z-index: -1;
     overflow: hidden;
-    background:
-      repeating-linear-gradient(90deg, rgba(10, 27, 63, 0.04) 0 1px, transparent 1px 5.5rem),
-      repeating-linear-gradient(0deg, rgba(45, 101, 222, 0.032) 0 1px, transparent 1px 5rem);
-    mask-image: linear-gradient(180deg, black 0%, rgba(0, 0, 0, 0.82) 42%, transparent 96%);
+    background: none;
   }
 
   .site-ambient::before {
     content: "";
     position: absolute;
-    inset: -18rem -14rem auto -14rem;
-    height: 42rem;
-    background:
-      conic-gradient(from 215deg at 46% 42%, rgba(45, 101, 222, 0.24), transparent 24%, rgba(219, 232, 255, 0.36), transparent 48%, rgba(194, 31, 58, 0.16), transparent 70%, rgba(10, 27, 63, 0.16), transparent 88%),
-      linear-gradient(115deg, rgba(255, 254, 254, 0.66), transparent 48%);
-    filter: saturate(1.04);
-    opacity: 0.9;
-    transform: rotate(-4deg);
+    inset: -14rem -10rem auto -10rem;
+    height: 34rem;
+    background: radial-gradient(60% 70% at 50% 30%, rgba(219, 232, 255, 0.55), transparent 72%);
+    opacity: 0.6;
   }
 
   .site-header {
@@ -260,7 +252,7 @@ html[lang="ar"] {
 
   .paper-panel:is(article, figure, details):hover,
   .paper-panel.motion-card:hover {
-    border-color: color-mix(in srgb, var(--accent-blue) 34%, var(--surface-container-lowest) 66%);
+    border-color: color-mix(in srgb, var(--accent-navy) 26%, var(--surface-container-lowest) 74%);
     box-shadow: 0 34px 90px rgba(45, 101, 222, 0.14), 0 10px 28px rgba(10, 27, 63, 0.08);
     transform: translateY(-3px);
   }
@@ -379,9 +371,9 @@ html[lang="ar"] {
 
   .section-title {
     max-width: 56rem;
-    font-size: clamp(3rem, 6vw, 5.35rem);
-    font-weight: 650;
-    line-height: 0.98;
+    font-size: clamp(2.25rem, 3.6vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.06;
     text-wrap: balance;
   }
 
@@ -417,6 +409,8 @@ html[lang="ar"] {
 
   .hero-title {
     color: var(--accent-navy);
+    font-weight: 600;
+    line-height: 1.08;
   }
 
   .hero-actions {

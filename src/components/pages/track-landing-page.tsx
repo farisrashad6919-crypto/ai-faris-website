@@ -88,7 +88,7 @@ export function TrackLandingPage({ locale, track }: TrackLandingPageProps) {
         <div className="container-shell grid gap-10 lg:grid-cols-[minmax(0,1.04fr)_minmax(20rem,0.96fr)] lg:items-center">
           <Reveal className="space-y-7">
             <p className="eyebrow">{copy(locale, track.eyebrow)}</p>
-            <h1 className="max-w-4xl text-4xl leading-[1.08] sm:text-5xl md:text-6xl">
+            <h1 className="max-w-4xl text-3xl leading-[1.1] sm:text-4xl md:text-[3rem]">
               {copy(locale, track.title)}
             </h1>
             <p className="muted-copy max-w-2xl text-lg leading-8">
