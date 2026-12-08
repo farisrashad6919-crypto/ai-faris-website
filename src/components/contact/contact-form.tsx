@@ -7,9 +7,8 @@ import { useTranslations } from "next-intl";
 import { useFormStatus } from "react-dom";
 
 import { submitInquiry } from "@/features/contact/actions";
-import { localeSelfNames } from "@/i18n/locale-labels";
 import { useRouter } from "@/i18n/navigation";
-import { locales, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
 import {
   initialInquiryState,
   type InquiryFieldName,
@@ -18,32 +17,13 @@ import {
 import { cn } from "@/lib/utils";
 import { tracks } from "@/content/tracks";
 import { copy } from "@/content/locale-copy";
-import type { OfferType, TrackId } from "@/content/types";
+import type { TrackId } from "@/content/types";
 
 type ContactFormProps = {
   locale: Locale;
   sourcePage: string;
   defaultTrack?: TrackId;
-  defaultOfferType?: OfferType;
 };
-
-const offerOptions: Array<{ value: OfferType; label: string }> = [
-  { value: "course", label: "Course" },
-  { value: "webinar", label: "Webinar" },
-  { value: "training", label: "Training" },
-  { value: "placement-test", label: "Placement test" },
-  { value: "updates", label: "Updates" },
-];
-
-const levelOptions = [
-  "Beginner",
-  "Elementary",
-  "Pre-intermediate",
-  "Intermediate",
-  "Upper-intermediate",
-  "Advanced",
-  "Not sure",
-];
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -81,7 +61,6 @@ export function ContactForm({
   locale,
   sourcePage,
   defaultTrack,
-  defaultOfferType = "course",
 }: ContactFormProps) {
   const t = useTranslations("LeadForm");
   const [state, formAction] = useActionState(submitInquiry, initialInquiryState);
@@ -159,35 +138,6 @@ export function ContactForm({
         </label>
 
         <label className="block">
-          <span className={cn("mb-2 block text-sm font-semibold text-primary", requiredClass)}>
-            {t("fields.age")}
-          </span>
-          <input
-            aria-describedby={state.fieldErrors?.age ? "age-error" : undefined}
-            className="premium-input"
-            min={7}
-            name="age"
-            placeholder={t("placeholders.age")}
-            type="number"
-          />
-          <FieldError field="age" state={state} />
-        </label>
-
-        <label className="block">
-          <span className={cn("mb-2 block text-sm font-semibold text-primary", requiredClass)}>
-            {t("fields.nationality")}
-          </span>
-          <input
-            aria-describedby={state.fieldErrors?.nationality ? "nationality-error" : undefined}
-            className="premium-input"
-            name="nationality"
-            placeholder={t("placeholders.nationality")}
-            type="text"
-          />
-          <FieldError field="nationality" state={state} />
-        </label>
-
-        <label className="block">
           <span className="mb-2 block text-sm font-semibold text-primary">
             {t("fields.email")}
           </span>
@@ -217,20 +167,6 @@ export function ContactForm({
           />
           <FieldError field="whatsapp" state={state} />
         </label>
-
-        <label className="block">
-          <span className="mb-2 block text-sm font-semibold text-primary">
-            {t("fields.telegram")}
-          </span>
-          <input
-            aria-describedby={state.fieldErrors?.telegram ? "telegram-error" : undefined}
-            className="premium-input"
-            name="telegram"
-            placeholder={t("placeholders.telegram")}
-            type="text"
-          />
-          <FieldError field="telegram" state={state} />
-        </label>
       </div>
 
       <p className="mt-3 text-xs leading-5 text-secondary">{t("helper.contact")}</p>
@@ -249,48 +185,6 @@ export function ContactForm({
             ))}
           </select>
           <FieldError field="track" state={state} />
-        </label>
-
-        <label className="block">
-          <span className={cn("mb-2 block text-sm font-semibold text-primary", requiredClass)}>
-            {t("fields.offerType")}
-          </span>
-          <select className="premium-input" defaultValue={defaultOfferType} name="offerType">
-            {offerOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {copy(locale, option.label)}
-              </option>
-            ))}
-          </select>
-          <FieldError field="offerType" state={state} />
-        </label>
-
-        <label className="block">
-          <span className={cn("mb-2 block text-sm font-semibold text-primary", requiredClass)}>
-            {t("fields.preferredLanguage")}
-          </span>
-          <select className="premium-input" defaultValue={locale} name="preferredLanguage">
-            {locales.map((option) => (
-              <option key={option} value={option}>
-                {localeSelfNames[option]}
-              </option>
-            ))}
-          </select>
-          <FieldError field="preferredLanguage" state={state} />
-        </label>
-
-        <label className="block">
-          <span className="mb-2 block text-sm font-semibold text-primary">
-            {t("fields.currentLevel")}
-          </span>
-          <select className="premium-input" name="currentLevel">
-            <option value="">{t("placeholders.select")}</option>
-            {levelOptions.map((option) => (
-              <option key={option} value={option}>
-                {copy(locale, option)}
-              </option>
-            ))}
-          </select>
         </label>
       </div>
 

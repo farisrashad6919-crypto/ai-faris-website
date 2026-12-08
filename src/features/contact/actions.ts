@@ -10,12 +10,8 @@ type LeadFormMessages = {
   error: string;
   validation: {
     fullName: string;
-    age: string;
-    nationality: string;
     contact: string;
     track: string;
-    offerType: string;
-    preferredLanguage: string;
     consent: string;
   };
 };
@@ -37,15 +33,9 @@ export async function submitInquiry(
     locale,
     sourcePage: stringValue(formData, "sourcePage"),
     fullName: stringValue(formData, "fullName"),
-    age: stringValue(formData, "age"),
-    nationality: stringValue(formData, "nationality"),
     whatsapp: stringValue(formData, "whatsapp"),
-    telegram: stringValue(formData, "telegram"),
     email: stringValue(formData, "email"),
     track: stringValue(formData, "track"),
-    offerType: stringValue(formData, "offerType"),
-    preferredLanguage: stringValue(formData, "preferredLanguage"),
-    currentLevel: stringValue(formData, "currentLevel"),
     goal: stringValue(formData, "goal"),
     consent: stringValue(formData, "consent"),
     utmSource: stringValue(formData, "utmSource"),
@@ -59,31 +49,18 @@ export async function submitInquiry(
     const flattened = parsed.error.flatten().fieldErrors;
     const missingContact =
       stringValue(formData, "whatsapp").trim().length === 0 &&
-      stringValue(formData, "telegram").trim().length === 0;
+      stringValue(formData, "email").trim().length === 0;
 
     return {
       status: "error",
       message: formMessages.error,
       fieldErrors: {
         fullName: flattened.fullName?.[0] ? formMessages.validation.fullName : undefined,
-        age: flattened.age?.[0] ? formMessages.validation.age : undefined,
-        nationality: flattened.nationality?.[0] ? formMessages.validation.nationality : undefined,
-        whatsapp:
-          missingContact || flattened.whatsapp?.[0] || flattened.telegram?.[0]
-            ? formMessages.validation.contact
-            : undefined,
-        telegram:
-          missingContact || flattened.whatsapp?.[0] || flattened.telegram?.[0]
-            ? formMessages.validation.contact
-            : undefined,
-        email: flattened.email?.[0] ? "Please enter a valid email address." : undefined,
+        whatsapp: missingContact ? formMessages.validation.contact : undefined,
+        email: flattened.email?.[0]
+          ? "Please enter a valid email address."
+          : undefined,
         track: flattened.track?.[0] ? formMessages.validation.track : undefined,
-        offerType: flattened.offerType?.[0]
-          ? formMessages.validation.offerType
-          : undefined,
-        preferredLanguage: flattened.preferredLanguage?.[0]
-          ? formMessages.validation.preferredLanguage
-          : undefined,
         consent: flattened.consent?.[0] ? formMessages.validation.consent : undefined,
       },
     };

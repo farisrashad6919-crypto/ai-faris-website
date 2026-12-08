@@ -287,7 +287,6 @@ export function TrackLandingPage({ locale, track }: TrackLandingPageProps) {
         title={t("Tell me what you want to improve")}
       >
         <ContactForm
-          defaultOfferType={track.id === "teacher-training" ? "training" : "course"}
           defaultTrack={track.id}
           locale={locale}
           sourcePage={sourcePage}
