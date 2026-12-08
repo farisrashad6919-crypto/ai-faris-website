@@ -27,7 +27,7 @@ export function FaqPage({ locale }: { locale: Locale }) {
     {
       question: "Can I see real class moments?",
       answer:
-        "Yes. You can explore selected lesson moments across IELTS, Business English, General English, and teacher training.",
+        "Yes. You can explore selected lesson moments across IELTS, Business English, and General English.",
     },
   ];
 

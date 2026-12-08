@@ -31,9 +31,9 @@ export function ProgramsPage({ locale }: { locale: Locale }) {
             </p>
           </div>
         }
-        description={t("A central gateway to IELTS, Business English, General English, and ESL teacher training with Faris Rashad.")}
+        description={t("A central gateway to IELTS, Business English, and General English training with Faris Rashad.")}
         eyebrow={t("Programs and services")}
-        title={t("Four premium English training tracks")}
+        title={t("Three English training tracks")}
       />
 
       <SectionShell

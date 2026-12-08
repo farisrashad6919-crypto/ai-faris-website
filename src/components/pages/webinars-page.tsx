@@ -29,7 +29,7 @@ export function WebinarsPage({ locale }: { locale: Locale }) {
           <div className="space-y-4">
             <h2 className="text-2xl">{t("Webinar categories")}</h2>
             <p className="muted-copy text-sm leading-6">
-              {t("IELTS, Business English, General English, and teacher development sessions for focused live learning.")}
+              {t("IELTS, Business English, and General English sessions for focused live learning.")}
             </p>
           </div>
         }

@@ -20,20 +20,6 @@ export const proofMedia: ProofMediaItem[] = [
     caption: "Business English lesson",
   },
   {
-    id: "teacher-training-gallery",
-    trackIds: ["teacher-training"],
-    src: "/images/landing/classes/class-esl-teacher-training-01.JPG",
-    alt: "ESL teacher training group screenshot",
-    caption: "Teacher training workshop",
-  },
-  {
-    id: "teacher-training-cohort",
-    trackIds: ["teacher-training"],
-    src: "/images/landing/classes/class-esl-teacher-training-02.JPG",
-    alt: "Teacher training cohort screenshot",
-    caption: "Live class moment",
-  },
-  {
     id: "general-speaking-class",
     trackIds: ["general"],
     src: "/images/landing/classes/class-general-english-adults-teens-02.png",

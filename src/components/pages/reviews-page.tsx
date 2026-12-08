@@ -26,7 +26,7 @@ export function ReviewsPage({ locale }: { locale: Locale }) {
           <div className="space-y-4">
             <h2 className="text-2xl">{t("Learner feedback")}</h2>
             <p className="muted-copy text-sm leading-6">
-              {t("A warm look at real experiences from learners preparing for exams, work, fluency, and teacher development.")}
+              {t("A warm look at real experiences from learners preparing for exams, work, and fluency.")}
             </p>
           </div>
         }

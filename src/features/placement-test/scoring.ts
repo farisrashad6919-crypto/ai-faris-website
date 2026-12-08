@@ -292,13 +292,13 @@ function inferTrack({
     return "business";
   }
   if (goal.includes("teacher") || goal.includes("training") || goal.includes("methodology")) {
-    return "teacher-training";
+    return "general";
   }
   if (context?.interestedTrack) return context.interestedTrack;
   if (professionalScore >= 78 && overallScore >= 75) return "business";
   if (tags.some((tag) => tag.includes("ielts"))) return "ielts";
   if (overallScore >= 84 && tags.some((tag) => tag.includes("advanced"))) {
-    return "teacher-training";
+    return "business";
   }
   return "general";
 }
