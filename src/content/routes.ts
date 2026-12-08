@@ -35,7 +35,7 @@ export const staticRoutes: SiteRoute[] = [
     title: "About Faris Rashad | CELTA-Qualified English Trainer",
     description:
       "Faris Rashad's training and method: CELTA, IELTS Academic 8.5, a degree in English literature and education, and lessons built on clear feedback.",
-    keywords: ["about Faris Rashad", "English teacher trainer", "English coach"],
+    keywords: ["about Faris Rashad", "English coach"],
   },
   {
     key: "programs",

@@ -20,7 +20,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <StructuredData
         data={getPersonSchema(
           locale,
-          t("English trainer and teacher trainer focused on structure, feedback, confidence, and measurable progress."),
+          t("English trainer focused on structure, feedback, confidence, and measurable progress."),
         )}
       />
 
@@ -44,7 +44,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
             </ul>
           </div>
         }
-        description={t("Faris Rashad is an English trainer and teacher trainer helping learners and teachers build structured, confident, measurable English progress.")}
+        description={t("Faris Rashad is an English trainer helping learners build structured, confident, measurable English progress.")}
         eyebrow={t("About Faris")}
         title={t("A practical, human approach to serious English improvement")}
       />
