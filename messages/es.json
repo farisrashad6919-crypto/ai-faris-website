@@ -82,5 +82,27 @@
     "type": "Tipo",
     "all": "Todo",
     "planned": "Planificado"
+  },
+  "Phonetics": {
+    "play": "Reproducir",
+    "stop": "Detener",
+    "playLabel": "Reproducir la pronunciación de {label}",
+    "stopLabel": "Detener la pronunciación de {label}",
+    "noAudioSupport": "El audio no está disponible en este navegador.",
+    "noAudioText": "No hay texto de audio disponible para este elemento.",
+    "playFailed": "No se pudo reproducir el audio.",
+    "copyWords": "Copiar palabras de práctica",
+    "copied": "Copiado",
+    "searchPlaceholder": "Busca IPA, ejemplos o grafías",
+    "all": "Todo",
+    "consonants": "Consonantes",
+    "vowels": "Vocales",
+    "consonantTag": "Consonante",
+    "vowelTag": "Vocal",
+    "showAnswer": "Mostrar respuesta",
+    "hideAnswer": "Ocultar respuesta",
+    "checkUnderstanding": "Comprueba tu comprensión",
+    "selfChecklist": "Lista de estudio personal",
+    "studyLesson": "Estudiar la lección"
   }
 }

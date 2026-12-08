@@ -82,5 +82,27 @@
     "type": "Type",
     "all": "All",
     "planned": "Planned"
+  },
+  "Phonetics": {
+    "play": "Play",
+    "stop": "Stop",
+    "playLabel": "Play pronunciation for {label}",
+    "stopLabel": "Stop pronunciation for {label}",
+    "noAudioSupport": "Audio is not available in this browser.",
+    "noAudioText": "No readable audio text is available for this item.",
+    "playFailed": "Audio could not play.",
+    "copyWords": "Copy practice words",
+    "copied": "Copied",
+    "searchPlaceholder": "Search IPA, examples, or spellings",
+    "all": "All",
+    "consonants": "Consonants",
+    "vowels": "Vowels",
+    "consonantTag": "Consonant",
+    "vowelTag": "Vowel",
+    "showAnswer": "Show answer",
+    "hideAnswer": "Hide answer",
+    "checkUnderstanding": "Check your understanding",
+    "selfChecklist": "Self-study checklist",
+    "studyLesson": "Study lesson"
   }
 }

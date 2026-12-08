@@ -82,5 +82,27 @@
     "type": "النوع",
     "all": "الكل",
     "planned": "قريبا"
+  },
+  "Phonetics": {
+    "play": "تشغيل",
+    "stop": "إيقاف",
+    "playLabel": "تشغيل النطق لـ {label}",
+    "stopLabel": "إيقاف النطق لـ {label}",
+    "noAudioSupport": "الصوت غير متاح في هذا المتصفح.",
+    "noAudioText": "لا يوجد نص صوتي قابل للقراءة لهذا العنصر.",
+    "playFailed": "تعذّر تشغيل الصوت.",
+    "copyWords": "انسخ كلمات التدريب",
+    "copied": "تم النسخ",
+    "searchPlaceholder": "ابحث بالرمز الصوتي أو الأمثلة أو التهجئة",
+    "all": "الكل",
+    "consonants": "الحروف الساكنة",
+    "vowels": "الحروف المتحركة",
+    "consonantTag": "حرف ساكن",
+    "vowelTag": "حرف متحرك",
+    "showAnswer": "أظهر الإجابة",
+    "hideAnswer": "أخفِ الإجابة",
+    "checkUnderstanding": "تحقق من فهمك",
+    "selfChecklist": "قائمة الدراسة الذاتية",
+    "studyLesson": "ادرس الدرس"
   }
 }

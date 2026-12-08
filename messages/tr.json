@@ -82,5 +82,27 @@
     "type": "Tür",
     "all": "Hepsi",
     "planned": "Planlandı"
+  },
+  "Phonetics": {
+    "play": "Oynat",
+    "stop": "Durdur",
+    "playLabel": "{label} için telaffuzu oynat",
+    "stopLabel": "{label} için telaffuzu durdur",
+    "noAudioSupport": "Bu tarayıcıda ses kullanılamıyor.",
+    "noAudioText": "Bu öğe için okunabilir ses metni yok.",
+    "playFailed": "Ses oynatılamadı.",
+    "copyWords": "Alıştırma kelimelerini kopyala",
+    "copied": "Kopyalandı",
+    "searchPlaceholder": "IPA, örnek veya yazılış ara",
+    "all": "Tümü",
+    "consonants": "Ünsüzler",
+    "vowels": "Ünlüler",
+    "consonantTag": "Ünsüz",
+    "vowelTag": "Ünlü",
+    "showAnswer": "Cevabı göster",
+    "hideAnswer": "Cevabı gizle",
+    "checkUnderstanding": "Anladığını kontrol et",
+    "selfChecklist": "Kendi kendine çalışma listesi",
+    "studyLesson": "Dersi incele"
   }
 }
