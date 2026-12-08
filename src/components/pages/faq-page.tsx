@@ -22,7 +22,7 @@ export function FaqPage({ locale }: { locale: Locale }) {
     {
       question: "Is email required?",
       answer:
-        "Email is optional for course leads and recommended for webinars. WhatsApp or Telegram is required so there is at least one contact path.",
+        "Email is optional. WhatsApp or email is required so there is at least one way to reach you.",
     },
     {
       question: "Can I see real class moments?",
