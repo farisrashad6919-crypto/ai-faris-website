@@ -44,7 +44,7 @@ export function ProgramsPage({ locale }: { locale: Locale }) {
       >
         <div className="grid gap-5 md:grid-cols-2">
           {tracks.map((track, index) => (
-            <Reveal className="paper-panel rounded-lg p-6" delay={index * 0.05} key={track.id}>
+            <Reveal className="paper-panel rounded-lg p-5 md:p-6" delay={index * 0.05} key={track.id}>
               <div className="flex items-start gap-4">
                 <div className="rounded-sm bg-tertiary-fixed/55 p-2 text-tertiary">
                   <Target className="size-5" />
@@ -58,20 +58,20 @@ export function ProgramsPage({ locale }: { locale: Locale }) {
                 </div>
               </div>
 
-              <div className="mt-6 grid gap-3 md:grid-cols-3">
-                <div className="rounded-md bg-surface-container-low/80 p-4">
+              <div className="mt-5 grid divide-y divide-outline-variant/40 rounded-md bg-surface-container-low/80 md:mt-6 md:grid-cols-3 md:gap-3 md:divide-y-0 md:bg-transparent">
+                <div className="px-3 py-3 md:rounded-md md:bg-surface-container-low/80 md:p-4">
                   <p className="text-xs font-semibold uppercase text-secondary">
                     {t("For")}
                   </p>
                   <p className="mt-2 text-sm leading-6">{t(track.audience[0])}</p>
                 </div>
-                <div className="rounded-md bg-surface-container-low/80 p-4">
+                <div className="px-3 py-3 md:rounded-md md:bg-surface-container-low/80 md:p-4">
                   <p className="text-xs font-semibold uppercase text-secondary">
                     {t("Pain point")}
                   </p>
                   <p className="mt-2 text-sm leading-6">{t(track.painPoints[0])}</p>
                 </div>
-                <div className="rounded-md bg-surface-container-low/80 p-4">
+                <div className="px-3 py-3 md:rounded-md md:bg-surface-container-low/80 md:p-4">
                   <p className="text-xs font-semibold uppercase text-secondary">
                     {t("Outcome")}
                   </p>
@@ -81,7 +81,7 @@ export function ProgramsPage({ locale }: { locale: Locale }) {
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-4">
+              <div className="mt-5 grid gap-3 sm:flex sm:flex-wrap sm:gap-4 md:mt-6">
                 <ButtonLink href={`/programs/${track.slug}`}>
                   {t("View dedicated page")}
                   <ArrowRight className="size-4" />
