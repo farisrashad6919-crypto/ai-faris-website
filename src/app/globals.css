@@ -257,6 +257,19 @@ html[lang="ar"] {
     text-transform: uppercase;
   }
 
+  .eyebrow-card {
+    font-size: 1.125rem;
+    letter-spacing: 0.16em;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    .eyebrow-card {
+      font-size: 1.25rem;
+    }
+  }
+
   .button-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 text-sm font-semibold text-surface-container-lowest shadow-paper;
     position: relative;
