@@ -114,6 +114,26 @@
     "noMatches": "Bu aramayla eşleşen ses yok.",
     "courseNav": "Kurs menüsü",
     "showMore": "Daha fazla ses göster",
-    "showLess": "Daha az ses göster"
+    "showLess": "Daha az ses göster",
+    "learn": "Öğren",
+    "listenRepeat": "Dinle ve tekrar et",
+    "practiceWords": "Alıştırma kelimeleri",
+    "minimalPairs": "Minimal çiftler",
+    "practiceSentences": "Alıştırma cümleleri",
+    "practiceParagraph": "Alıştırma paragrafı",
+    "commonMistake": "Sık yapılan hata ve düzeltmesi",
+    "selfCheckQuiz": "Öz değerlendirme ve mini test",
+    "commonSpellings": "Sık görülen yazımlar",
+    "next": "Sonraki: {label}",
+    "backToTop": "Başa dön",
+    "chartEyebrow": "IPA ve ses tablosu",
+    "chartTitle": "Amerikan İngilizcesi sesleri bir bakışta",
+    "chartIntro": "Tabloda arama yap, ana dil konuşuru tarzında bir örnek dinle, ağız ipucuna bak, sonra o sesin tam dersine geç.",
+    "consEyebrow": "Ünsüz sesler",
+    "consTitle": "Amerikan İngilizcesi ünsüz dersleri",
+    "consIntro": "Her ünsüzü ağız konumu, sık görülen yazımlar, minimal çiftler, düzeltme ipuçları ve kendi kendine çalışma listesiyle çalış.",
+    "vowEyebrow": "Ünlü sesler",
+    "vowTitle": "Amerikan İngilizcesi ünlü dersleri",
+    "vowIntro": "Amerikan İngilizcesi ünlülerini ve çift ünlülerini tutarlı IPA, örnek kelimeler, ağız konumu notları ve odaklı alıştırmalarla çalış."
   }
 }

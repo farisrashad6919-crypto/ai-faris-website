@@ -114,6 +114,26 @@
     "noMatches": "Aucun son ne correspond à cette recherche.",
     "courseNav": "Navigation du cours",
     "showMore": "Afficher plus de sons",
-    "showLess": "Afficher moins de sons"
+    "showLess": "Afficher moins de sons",
+    "learn": "Apprendre",
+    "listenRepeat": "Écouter et répéter",
+    "practiceWords": "Mots d'entraînement",
+    "minimalPairs": "Paires minimales",
+    "practiceSentences": "Phrases d'entraînement",
+    "practiceParagraph": "Paragraphe d'entraînement",
+    "commonMistake": "Erreur courante et correction",
+    "selfCheckQuiz": "Auto-évaluation et mini-quiz",
+    "commonSpellings": "Graphies courantes",
+    "next": "Suivant : {label}",
+    "backToTop": "Retour en haut",
+    "chartEyebrow": "API et tableau des sons",
+    "chartTitle": "Les sons de l'anglais américain en un coup d'œil",
+    "chartIntro": "Cherche dans le tableau, écoute un modèle de locuteur natif, regarde l'indice sur la bouche, puis ouvre la leçon complète de ce son.",
+    "consEyebrow": "Sons consonantiques",
+    "consTitle": "Leçons sur les consonnes de l'anglais américain",
+    "consIntro": "Travaille chaque consonne avec la position de la bouche, les graphies courantes, les paires minimales, des conseils de correction et une liste d'auto-étude.",
+    "vowEyebrow": "Sons vocaliques",
+    "vowTitle": "Leçons sur les voyelles de l'anglais américain",
+    "vowIntro": "Étudie les voyelles et les diphtongues de l'anglais américain avec une API cohérente, des mots d'exemple, des notes sur la position de la bouche et un entraînement ciblé."
   }
 }

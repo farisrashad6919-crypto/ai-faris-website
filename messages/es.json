@@ -114,6 +114,26 @@
     "noMatches": "Ningún sonido coincide con esa búsqueda.",
     "courseNav": "Navegación del curso",
     "showMore": "Mostrar más sonidos",
-    "showLess": "Mostrar menos sonidos"
+    "showLess": "Mostrar menos sonidos",
+    "learn": "Aprende",
+    "listenRepeat": "Escucha y repite",
+    "practiceWords": "Palabras de práctica",
+    "minimalPairs": "Pares mínimos",
+    "practiceSentences": "Frases de práctica",
+    "practiceParagraph": "Párrafo de práctica",
+    "commonMistake": "Error común y cómo corregirlo",
+    "selfCheckQuiz": "Autoevaluación y minitest",
+    "commonSpellings": "Grafías comunes",
+    "next": "Siguiente: {label}",
+    "backToTop": "Volver arriba",
+    "chartEyebrow": "AFI y tabla de sonidos",
+    "chartTitle": "Los sonidos del inglés americano de un vistazo",
+    "chartIntro": "Busca en la tabla, escucha un modelo de hablante nativo, revisa la pista de la boca y pasa a la lección completa de ese sonido.",
+    "consEyebrow": "Sonidos consonánticos",
+    "consTitle": "Lecciones de consonantes del inglés americano",
+    "consIntro": "Trabaja cada consonante con la posición de la boca, grafías comunes, pares mínimos, consejos de corrección y una lista de estudio autónomo.",
+    "vowEyebrow": "Sonidos vocálicos",
+    "vowTitle": "Lecciones de vocales del inglés americano",
+    "vowIntro": "Estudia las vocales y los diptongos del inglés americano con AFI coherente, palabras de ejemplo, notas sobre la posición de la boca y práctica enfocada."
   }
 }

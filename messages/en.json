@@ -114,6 +114,26 @@
     "noMatches": "No sounds match that search yet.",
     "courseNav": "Course navigation",
     "showMore": "Show more sounds",
-    "showLess": "Show fewer sounds"
+    "showLess": "Show fewer sounds",
+    "learn": "Learn",
+    "listenRepeat": "Listen and Repeat",
+    "practiceWords": "Practice Words",
+    "minimalPairs": "Minimal Pairs",
+    "practiceSentences": "Practice Sentences",
+    "practiceParagraph": "Practice Paragraph",
+    "commonMistake": "Common Mistake and Fix It",
+    "selfCheckQuiz": "Self-Check and Mini Quiz",
+    "commonSpellings": "Common spellings",
+    "next": "Next: {label}",
+    "backToTop": "Back to top",
+    "chartEyebrow": "IPA and sound chart",
+    "chartTitle": "American English sounds at a glance",
+    "chartIntro": "Search the chart, listen to a native-style model, review the mouth hint, then jump into the full lesson for that sound.",
+    "consEyebrow": "Consonant sounds",
+    "consTitle": "American English consonant lessons",
+    "consIntro": "Work through each consonant with mouth position, common spellings, minimal pairs, correction tips, and a self-study checklist.",
+    "vowEyebrow": "Vowel sounds",
+    "vowTitle": "American English vowel lessons",
+    "vowIntro": "Study American English vowels and diphthongs with consistent IPA, example words, mouth-position notes, and focused practice."
   }
 }
