@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+
 import { cn } from "@/lib/utils";
 
 function AudioGlyph({ playing }: { playing: boolean }) {
@@ -95,6 +97,7 @@ export function AudioButton({
   className,
   compact = false,
 }: AudioButtonProps) {
+  const t = useTranslations("Phonetics");
   const id = useId();
   const [isPlaying, setIsPlaying] = useState(false);
   const [message, setMessage] = useState("");
@@ -122,7 +125,7 @@ export function AudioButton({
 
   const speakFallback = () => {
     if (!("speechSynthesis" in window)) {
-      setMessage("Audio is not available in this browser.");
+      setMessage(t("noAudioSupport"));
       setIsPlaying(false);
       return;
     }
@@ -130,7 +133,7 @@ export function AudioButton({
     const preparedText = getFallbackSpeechText(speechText ?? text);
 
     if (!preparedText) {
-      setMessage("No readable audio text is available for this item.");
+      setMessage(t("noAudioText"));
       setIsPlaying(false);
       return;
     }
@@ -142,7 +145,7 @@ export function AudioButton({
     utterance.voice = getAmericanVoice();
     utterance.onend = () => setIsPlaying(false);
     utterance.onerror = () => {
-      setMessage("Audio could not play.");
+      setMessage(t("playFailed"));
       setIsPlaying(false);
     };
 
@@ -187,7 +190,7 @@ export function AudioButton({
   return (
     <span className="inline-flex items-center gap-2">
       <button
-        aria-label={isPlaying ? `Stop pronunciation for ${label}` : `Play pronunciation for ${label}`}
+        aria-label={isPlaying ? t("stopLabel", { label }) : t("playLabel", { label })}
         className={cn(
           "inline-flex min-h-10 items-center justify-center gap-2 rounded-sm border border-accent-blue/24 bg-white/80 px-3 py-2 text-sm font-semibold text-primary shadow-sm hover:-translate-y-0.5 hover:border-accent-blue/42 hover:bg-accent-pale-blue/55",
           compact && "min-h-9 px-2.5 py-1.5 text-xs",
@@ -197,7 +200,7 @@ export function AudioButton({
         type="button"
       >
         <AudioGlyph playing={isPlaying} />
-        <span>{isPlaying ? "Stop" : "Play"}</span>
+        <span>{isPlaying ? t("stop") : t("play")}</span>
       </button>
       <span aria-live="polite" className="sr-only">
         {message}

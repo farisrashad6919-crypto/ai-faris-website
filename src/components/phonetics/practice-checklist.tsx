@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { RotateCcw } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -15,9 +16,11 @@ type PracticeChecklistProps = {
 export function PracticeChecklist({
   storageId,
   items,
-  title = "Self-study checklist",
+  title,
   className,
 }: PracticeChecklistProps) {
+  const t = useTranslations("Phonetics");
+  const heading = title ?? t("selfChecklist");
   const storageKey = `phonetics-checklist:${storageId}`;
   const [checked, setChecked] = useState<boolean[]>(() => items.map(() => false));
   const [hasLoaded, setHasLoaded] = useState(false);
@@ -68,13 +71,13 @@ export function PracticeChecklist({
     <div className={cn("rounded-md border border-accent-blue/14 bg-white/72 p-4", className)}>
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h4 className="font-display text-lg text-primary">{title}</h4>
+          <h4 className="font-display text-lg text-primary">{heading}</h4>
           <p className="mt-1 text-xs font-semibold uppercase text-secondary">
-            {completed} of {items.length} complete on this device
+            {t("checklistProgress", { completed, total: items.length })}
           </p>
         </div>
         <button
-          aria-label={`Reset checklist for ${title}`}
+          aria-label={t("resetChecklist", { title: heading })}
           className="inline-flex size-9 items-center justify-center rounded-sm border border-outline-variant/60 bg-white/75 text-secondary hover:border-accent-blue/40 hover:text-primary"
           onClick={() => setChecked(items.map(() => false))}
           type="button"

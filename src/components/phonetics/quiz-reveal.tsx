@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { CheckCircle2, HelpCircle } from "lucide-react";
 
 type QuizRevealItem = {
@@ -15,12 +16,14 @@ type QuizRevealProps = {
   title?: string;
 };
 
-export function QuizReveal({ items, title = "Check your understanding" }: QuizRevealProps) {
+export function QuizReveal({ items, title }: QuizRevealProps) {
+  const t = useTranslations("Phonetics");
+  const heading = title ?? t("checkUnderstanding");
   const [openAnswers, setOpenAnswers] = useState<Record<number, boolean>>({});
 
   return (
     <div className="rounded-md border border-accent-blue/14 bg-white/72 p-4">
-      <h4 className="font-display text-xl text-primary">{title}</h4>
+      <h4 className="font-display text-xl text-primary">{heading}</h4>
       <div className="mt-4 grid gap-3">
         {items.map((item, index) => {
           const isOpen = Boolean(openAnswers[index]);
@@ -53,12 +56,12 @@ export function QuizReveal({ items, title = "Check your understanding" }: QuizRe
                 type="button"
               >
                 <CheckCircle2 aria-hidden="true" className="size-4" />
-                {isOpen ? "Hide answer" : "Show answer"}
+                {isOpen ? t("hideAnswer") : t("showAnswer")}
               </button>
               {isOpen ? (
                 <div className="mt-3 rounded-sm bg-accent-pale-blue/68 p-3 text-sm leading-6 text-primary">
                   <p>
-                    <span className="font-semibold">Answer:</span> {item.answer}
+                    <span className="font-semibold">{t("answerLabel")}</span> {item.answer}
                   </p>
                   {item.explanation ? (
                     <p className="mt-1 text-secondary">{item.explanation}</p>
