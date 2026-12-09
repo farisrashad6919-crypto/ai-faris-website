@@ -149,7 +149,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <SectionShell title={t("Three focused ways to work together")}>
         <div className="grid gap-5 lg:grid-cols-3 lg:items-start">
           {primaryTrack ? (
-            <Reveal className="paper-panel motion-card track-card rounded-md p-6 lg:col-span-2 lg:p-8">
+            <Reveal className="paper-panel motion-card track-card flex h-full flex-col rounded-md p-6 lg:col-span-2 lg:p-8">
               <p className="eyebrow">{copy(locale, primaryTrack.eyebrow)}</p>
               <h2 className="mt-3 text-3xl">{copy(locale, primaryTrack.shortTitle)}</h2>
               <p className="muted-copy mt-3 max-w-2xl text-base leading-7">
@@ -163,7 +163,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   </li>
                 ))}
               </ul>
-              <ButtonLink className="mt-6" href={`/programs/${primaryTrack.slug}`} variant="tertiary">
+              <ButtonLink className="mt-6 self-start lg:mt-auto" href={`/programs/${primaryTrack.slug}`} variant="tertiary">
                 {t("View track")}
                 <ArrowRight className="size-4" />
               </ButtonLink>

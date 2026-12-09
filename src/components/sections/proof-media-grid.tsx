@@ -12,7 +12,7 @@ export function ProofMediaGrid({
   locale: Locale;
 }) {
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className={items.length === 3 ? "grid gap-5 lg:grid-cols-3" : "grid gap-5 lg:grid-cols-2"}>
       {items.map((item) => (
         <figure className="paper-panel overflow-hidden rounded-lg" key={item.id}>
           <div className="relative aspect-[16/9] bg-surface-container-low">
