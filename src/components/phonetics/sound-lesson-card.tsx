@@ -105,9 +105,12 @@ export function LessonDetail({
   );
 }
 
+const slug = (value: string) => value.toLowerCase().replace(/[^a-z]+/g, "_").replace(/^_|_$/g, "");
+
 export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
   const t = useTranslations("Phonetics");
   const hints = useTranslations("PhoneticsHints");
+  const types = useTranslations("PhoneticsTypes");
   const lessonWords = getExpandedWords(sound);
   const lessonPairs = getExpandedMinimalPairs(sound);
   const lessonSentences = getPracticeSentences(sound);
@@ -142,7 +145,7 @@ export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
               {sound.ipa}
             </span>
             <span className="rounded-sm border border-outline-variant/52 bg-white/70 px-3 py-1 text-sm font-semibold text-secondary">
-              {sound.soundType}
+              {types(slug(sound.soundType) as never)}
             </span>
           </div>
           <h3 className="mt-4 text-3xl">{sound.title}</h3>

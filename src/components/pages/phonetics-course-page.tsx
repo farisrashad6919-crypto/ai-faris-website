@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import {
   ArrowDown,
@@ -28,6 +28,7 @@ import {
 import { PracticeChecklist } from "@/components/phonetics/practice-checklist";
 import { QuizReveal } from "@/components/phonetics/quiz-reveal";
 import { getModuleExampleSpeechText } from "@/components/phonetics/lesson-utils";
+import { tr } from "@/content/phonetics-ar";
 import { SoundChart } from "@/components/phonetics/sound-chart";
 import { SoundLessonList } from "@/components/phonetics/sound-lesson-card";
 import { FaqList } from "@/components/sections/faq-list";
@@ -163,6 +164,7 @@ function getCourseStructuredData(locale: Locale) {
 }
 
 function CourseNav({ className }: { className?: string }) {
+  const locale = useLocale();
   return (
     <nav aria-label="Course modules" className={className}>
       <ol className="grid gap-1.5">
@@ -175,7 +177,7 @@ function CourseNav({ className }: { className?: string }) {
               <span className="flex size-7 items-center justify-center rounded-sm border border-accent-blue/20 bg-white/70 text-[0.7rem] text-secondary group-hover:text-primary">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="min-w-0">{item.label}</span>
+              <span className="min-w-0">{tr(locale, item.label)}</span>
             </a>
           </li>
         ))}
@@ -192,11 +194,12 @@ function NextModuleLink({
   label: string;
 }) {
   const t = useTranslations("Phonetics");
+  const locale = useLocale();
 
   return (
     <div className="mt-8">
       <a className="button-tertiary" href={href}>
-        {t("next", { label })}
+        {t("next", { label: tr(locale, label) })}
         <ArrowDown aria-hidden="true" className="size-4" />
       </a>
     </div>
@@ -210,6 +213,7 @@ function ModuleSection({
   module: CourseModule;
   next?: { href: string; label: string };
 }) {
+  const locale = useLocale();
   const practiceText = [
     module.title,
     ...module.examples.map((example) => `${example.label}: ${example.text}`),
@@ -220,12 +224,12 @@ function ModuleSection({
     <section className="scroll-mt-28" id={module.id}>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">{module.eyebrow}</p>
+          <p className="eyebrow">{tr(locale, module.eyebrow)}</p>
           <h2 className="mt-3 text-4xl md:text-5xl">
-            {module.number}. {module.title}
+            {module.number}. {tr(locale, module.title)}
           </h2>
           <p className="muted-copy mt-4 max-w-3xl text-base leading-7 md:text-lg">
-            {module.description}
+            {tr(locale, module.description)}
           </p>
         </div>
         <CopyPracticeButton text={practiceText} />
@@ -469,25 +473,25 @@ export async function PhoneticsCoursePage({ locale }: { locale: Locale }) {
         <div className="container-shell relative z-10">
           <div className="max-w-3xl">
             <p className="inline-flex rounded-sm border border-white/18 bg-white/12 px-3 py-2 text-xs font-bold uppercase text-tertiary-fixed backdrop-blur-md">
-              100% Free | No Login Required | Self-Study Friendly
+              {tr(locale, "100% Free | No Login Required | Self-Study Friendly")}
             </p>
             <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.02] text-surface-container-lowest sm:text-6xl md:text-7xl">
-              Free American English Phonetics Course for ESL Learners
+              {tr(locale, "Free American English Phonetics Course for ESL Learners")}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-surface-container-lowest/84">
-              A complete self-study pronunciation course covering American English sounds, IPA symbols, syllables, stress, rhythm, intonation, connected speech, and common ESL pronunciation problems.
+              {tr(locale, "A complete self-study pronunciation course covering American English sounds, IPA symbols, syllables, stress, rhythm, intonation, connected speech, and common ESL pronunciation problems.")}
             </p>
             <p className="mt-4 max-w-2xl text-base leading-7 text-surface-container-lowest/76">
-              Created by Faris Rashad for English learners who want clearer, more confident pronunciation.
+              {tr(locale, "Created by Faris Rashad for English learners who want clearer, more confident pronunciation.")}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a className="button-primary" href="#course-overview">
                 <BookOpenCheck aria-hidden="true" className="size-4" />
-                Start Learning Now
+                {tr(locale, "Start Learning Now")}
               </a>
               <a className="button-secondary border-white/20 bg-white/12 text-surface-container-lowest hover:bg-white/18" href="#course-modules">
                 <ListChecks aria-hidden="true" className="size-4" />
-                Explore Course Modules
+                {tr(locale, "Explore Course Modules")}
               </a>
               <PrintCourseButton className="border-white/20 bg-white/12 text-surface-container-lowest hover:bg-white/18" />
               <DownloadPracticeRoutineButton
@@ -501,9 +505,9 @@ export async function PhoneticsCoursePage({ locale }: { locale: Locale }) {
 
       <SectionShell
         className="section-space-sm bg-surface-container-low/65"
-        description="A practical, open course designed for independent study: listen, repeat, compare, record, and build clearer pronunciation one module at a time."
-        eyebrow="What you will learn"
-        title="A complete pronunciation path, organized for self-study"
+        description={tr(locale, "A practical, open course designed for independent study: listen, repeat, compare, record, and build clearer pronunciation one module at a time.")}
+        eyebrow={tr(locale, "What you will learn")}
+        title={tr(locale, "A complete pronunciation path, organized for self-study")}
       >
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {courseBenefits.map((benefit, index) => {
@@ -512,7 +516,7 @@ export async function PhoneticsCoursePage({ locale }: { locale: Locale }) {
               <article className="paper-panel motion-card rounded-md p-5" key={benefit}>
                 <Icon aria-hidden="true" className="size-6 text-on-tertiary-container" />
                 <p className="mt-4 text-base font-semibold leading-7 text-primary">
-                  {benefit}
+                  {tr(locale, benefit)}
                 </p>
               </article>
             );
@@ -544,16 +548,16 @@ export async function PhoneticsCoursePage({ locale }: { locale: Locale }) {
               <section className="scroll-mt-28" id="course-overview">
                 <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
                   <div>
-                    <p className="eyebrow">Course overview</p>
+                    <p className="eyebrow">{tr(locale, "Course overview")}</p>
                     <h2 className="mt-3 text-4xl md:text-5xl">
-                      Study American English pronunciation step by step
+                      {tr(locale, "Study American English pronunciation step by step")}
                     </h2>
                     <p className="muted-copy mt-4 max-w-3xl text-base leading-7 md:text-lg">
-                      This course is for ESL learners from beginner to intermediate level who want clearer American English pronunciation, better listening, and a simple way to practice without a teacher or student account.
+                      {tr(locale, "This course is for ESL learners from beginner to intermediate level who want clearer American English pronunciation, better listening, and a simple way to practice without a teacher or student account.")}
                     </p>
                   </div>
                   <div className="paper-panel rounded-md p-5">
-                    <p className="eyebrow">Open access</p>
+                    <p className="eyebrow">{tr(locale, "Open access")}</p>
                     <ul className="mt-4 grid gap-3 text-sm leading-6 text-secondary">
                       <li>Free public URL: {pageUrl}</li>
                       <li>No login, registration, payment, or locked lessons.</li>
@@ -597,12 +601,12 @@ export async function PhoneticsCoursePage({ locale }: { locale: Locale }) {
               <section className="scroll-mt-28" id="daily-practice">
                 <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
                   <div>
-                    <p className="eyebrow">How to practice every day</p>
+                    <p className="eyebrow">{tr(locale, "How to practice every day")}</p>
                     <h2 className="mt-3 text-4xl md:text-5xl">
-                      10-minute daily pronunciation routine
+                      {tr(locale, "10-minute daily pronunciation routine")}
                     </h2>
                     <p className="muted-copy mt-4 max-w-3xl text-base leading-7 md:text-lg">
-                      Small daily practice is better than long practice once a week. Choose one target, listen, repeat, record, and check one mistake.
+                      {tr(locale, "Small daily practice is better than long practice once a week. Choose one target, listen, repeat, record, and check one mistake.")}
                     </p>
                   </div>
                   <DownloadPracticeRoutineButton text={getRoutineDownloadText()} />
@@ -625,12 +629,12 @@ export async function PhoneticsCoursePage({ locale }: { locale: Locale }) {
 
               <section className="scroll-mt-28" id="audio-guide">
                 <div className="mb-6">
-                  <p className="eyebrow">How to use the audio buttons</p>
+                  <p className="eyebrow">{tr(locale, "How to use the audio buttons")}</p>
                   <h2 className="mt-3 text-4xl md:text-5xl">
-                    Listen first, then repeat like a learner
+                    {tr(locale, "Listen first, then repeat like a learner")}
                   </h2>
                   <p className="muted-copy mt-4 max-w-3xl text-base leading-7 md:text-lg">
-                    The page uses browser text-to-speech as a free fallback. IPA symbols are shown visually, but the audio uses normal English words because browsers do not pronounce IPA reliably.
+                    {tr(locale, "The page uses browser text-to-speech as a free fallback. IPA symbols are shown visually, but the audio uses normal English words because browsers do not pronounce IPA reliably.")}
                   </p>
                 </div>
                 <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
@@ -649,14 +653,14 @@ export async function PhoneticsCoursePage({ locale }: { locale: Locale }) {
                   <div className="paper-panel rounded-md p-5">
                     <h3 className="text-2xl">Audio quality note</h3>
                     <p className="muted-copy mt-3 text-sm leading-6">
-                      The audio voice may sound slightly different depending on your browser or device. For best results, use Chrome, Edge, or Safari with an English US voice selected when available.
+                      {tr(locale, "The audio voice may sound slightly different depending on your browser or device. For best results, use Chrome, Edge, or Safari with an English US voice selected when available.")}
                     </p>
                     <div className="mt-4 rounded-md bg-accent-mist p-4">
                       <p className="text-xs font-bold uppercase text-secondary">
-                        Future upgrade path
+                        {tr(locale, "Future upgrade path")}
                       </p>
                       <p className="mt-2 text-sm leading-6 text-primary">
-                        Real MP3 files can be added later under /public/audio/phonetics and passed to each audio button as audioSrc.
+                        {tr(locale, "Real MP3 files can be added later under /public/audio/phonetics and passed to each audio button as audioSrc.")}
                       </p>
                     </div>
                   </div>
@@ -667,12 +671,12 @@ export async function PhoneticsCoursePage({ locale }: { locale: Locale }) {
 
               <section className="scroll-mt-28" id="study-paths">
                 <div className="mb-6">
-                  <p className="eyebrow">Choose your study path</p>
+                  <p className="eyebrow">{tr(locale, "Choose your study path")}</p>
                   <h2 className="mt-3 text-4xl md:text-5xl">
-                    Start where your level needs you most
+                    {tr(locale, "Start where your level needs you most")}
                   </h2>
                   <p className="muted-copy mt-4 max-w-3xl text-base leading-7 md:text-lg">
-                    You can study the course from top to bottom, or choose a path that matches your current pronunciation goal.
+                    {tr(locale, "You can study the course from top to bottom, or choose a path that matches your current pronunciation goal.")}
                   </p>
                 </div>
                 <div className="grid gap-4 lg:grid-cols-3">
