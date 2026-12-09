@@ -36,7 +36,6 @@ const classImages = [
   "images/landing/classes/class-ielts-test-prep-01-zoom.png",
   "images/landing/classes/class-business-english-01-zoom.png",
   "images/landing/classes/class-general-english-adults-teens-02.png",
-  "images/landing/classes/class-esl-teacher-training-01.JPG",
 ];
 
 const tracks = [
