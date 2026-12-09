@@ -4,6 +4,7 @@ import {
   BadgeCheck,
   BookOpen,
   CalendarDays,
+  CheckCircle2,
   Globe2,
 } from "lucide-react";
 
@@ -55,6 +56,9 @@ export function HomePage({ locale }: { locale: Locale }) {
     reviews.find((review) => review.id === "review-general-01"),
   ].filter(Boolean) as typeof reviews;
 
+  const primaryTrack = tracks.find((track) => track.id === "ielts");
+  const secondaryTracks = tracks.filter((track) => track.id !== "ielts");
+
   const scoreStripReviews = [
     reviews.find((review) => review.id === "review-ielts-01"),
     reviews.find((review) => review.id === "review-ielts-02"),
@@ -89,10 +93,9 @@ export function HomePage({ locale }: { locale: Locale }) {
       />
 
       <section className="section-space hero-section pt-10">
-        <div className="container-shell grid gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(20rem,0.98fr)] lg:items-center">
+        <div className="container-shell grid gap-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(16rem,0.83fr)] lg:items-center">
           <Reveal className="hero-copy space-y-7">
-            <p className="eyebrow">Faris Rashad English Trainer</p>
-            <h1 className="hero-title max-w-4xl text-3xl leading-[1.1] sm:text-4xl md:text-[3.5rem]">
+            <h1 className="hero-title max-w-4xl text-3xl leading-[1.1] sm:text-4xl md:text-[3.05rem]">
               {t("Get the IELTS band you need, from a teacher who marks your speaking and writing line by line.")}
             </h1>
             <p className="muted-copy max-w-2xl text-lg leading-8">
@@ -107,11 +110,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <ArrowRight className="size-4" />
               </ButtonLink>
             </div>
-            <ScoreStrip
-              bookingHref={getBookingHref(locale)}
-              locale={locale}
-              reviews={scoreStripReviews}
-            />
+            <ScoreStrip locale={locale} reviews={scoreStripReviews} />
             <ul className="paper-panel motion-card flex flex-wrap items-center gap-x-6 gap-y-2 rounded-md px-4 py-3 text-sm">
               {credentialStrip.map(({ value, label, valueFirst }) => (
                 <li className="flex items-baseline gap-2" key={label}>
@@ -146,25 +145,44 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <SectionShell
-        description={t("Pick the page that matches your real goal. Each path shows who it helps, what we can train, real learner feedback, and the clearest next step.")}
-        eyebrow={t("Choose your path")}
-        title={t("Three focused ways to work together")}
-      >
-        <div className="grid gap-5 md:grid-cols-3">
-          {tracks.map((track, index) => (
-            <Reveal className="paper-panel motion-card track-card rounded-md p-6" delay={index * 0.04} key={track.id}>
-              <p className="eyebrow">{copy(locale, track.eyebrow)}</p>
-              <h2 className="mt-3 text-2xl">{copy(locale, track.shortTitle)}</h2>
-              <p className="muted-copy mt-3 text-sm leading-6">
-                {copy(locale, track.description)}
+      <SectionShell title={t("Three focused ways to work together")}>
+        <div className="grid gap-5 lg:grid-cols-3">
+          {primaryTrack ? (
+            <Reveal className="paper-panel motion-card track-card rounded-md p-6 lg:col-span-2 lg:p-8">
+              <p className="eyebrow">{copy(locale, primaryTrack.eyebrow)}</p>
+              <h2 className="mt-3 text-3xl">{copy(locale, primaryTrack.shortTitle)}</h2>
+              <p className="muted-copy mt-3 max-w-2xl text-base leading-7">
+                {copy(locale, primaryTrack.description)}
               </p>
-              <ButtonLink className="mt-5" href={`/programs/${track.slug}`} variant="tertiary">
+              <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                {primaryTrack.curriculum.slice(0, 4).map((item) => (
+                  <li className="flex items-start gap-2 text-sm leading-6 text-primary" key={item}>
+                    <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-tertiary" />
+                    {copy(locale, item)}
+                  </li>
+                ))}
+              </ul>
+              <ButtonLink className="mt-6" href={`/programs/${primaryTrack.slug}`} variant="tertiary">
                 {t("View track")}
                 <ArrowRight className="size-4" />
               </ButtonLink>
             </Reveal>
-          ))}
+          ) : null}
+          <div className="grid gap-5">
+            {secondaryTracks.map((track, index) => (
+              <Reveal className="paper-panel motion-card track-card rounded-md p-6" delay={(index + 1) * 0.04} key={track.id}>
+                <p className="eyebrow">{copy(locale, track.eyebrow)}</p>
+                <h2 className="mt-2 text-xl">{copy(locale, track.shortTitle)}</h2>
+                <p className="muted-copy mt-2 text-sm leading-6">
+                  {copy(locale, track.description)}
+                </p>
+                <ButtonLink className="mt-4" href={`/programs/${track.slug}`} variant="tertiary">
+                  {t("View track")}
+                  <ArrowRight className="size-4" />
+                </ButtonLink>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </SectionShell>
 
