@@ -106,6 +106,8 @@ export function LessonDetail({
 }
 
 export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
+  const t = useTranslations("Phonetics");
+  const hints = useTranslations("PhoneticsHints");
   const lessonWords = getExpandedWords(sound);
   const lessonPairs = getExpandedMinimalPairs(sound);
   const lessonSentences = getPracticeSentences(sound);
@@ -145,7 +147,7 @@ export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
           </div>
           <h3 className="mt-4 text-3xl">{sound.title}</h3>
           <p className="muted-copy mt-3 max-w-2xl text-base leading-7">
-            {sound.hint}
+            {hints(sound.id as never)}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <AudioButton
@@ -165,14 +167,14 @@ export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
       </div>
 
       <div className="mt-6 grid gap-3">
-        <LessonDetail open title="Learn">
+        <LessonDetail open title={t("learn")}>
           <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_16rem]">
             <p className="muted-copy text-base leading-7">
               {sound.mouthPosition}
             </p>
             <div className="rounded-md bg-accent-mist p-4">
               <p className="text-xs font-bold uppercase text-secondary">
-                Common spellings
+                {t("commonSpellings")}
               </p>
               <ul className="mt-3 grid gap-2 text-sm leading-6 text-primary">
                 {sound.spellings.map((spelling) => (
@@ -183,7 +185,7 @@ export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
           </div>
         </LessonDetail>
 
-        <LessonDetail title="Listen and Repeat">
+        <LessonDetail title={t("listenRepeat")}>
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
             <div>
               <p className="muted-copy text-base leading-7">
@@ -217,15 +219,15 @@ export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
           </div>
         </LessonDetail>
 
-        <LessonDetail title="Practice Words">
+        <LessonDetail title={t("practiceWords")}>
           <WordList words={lessonWords} />
         </LessonDetail>
 
-        <LessonDetail title="Minimal Pairs">
+        <LessonDetail title={t("minimalPairs")}>
           <MinimalPairs pairs={lessonPairs} />
         </LessonDetail>
 
-        <LessonDetail title="Practice Sentences">
+        <LessonDetail title={t("practiceSentences")}>
           <div className="grid gap-2">
             {lessonSentences.map((sentence) => (
               <div
@@ -244,7 +246,7 @@ export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
           </div>
         </LessonDetail>
 
-        <LessonDetail title="Practice Paragraph">
+        <LessonDetail title={t("practiceParagraph")}>
           <div className="rounded-md bg-white/75 p-4">
             <p className="text-base leading-7 text-primary">{practiceParagraph}</p>
             <div className="mt-4">
@@ -258,7 +260,7 @@ export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
           </div>
         </LessonDetail>
 
-        <LessonDetail title="Common Mistake and Fix It">
+        <LessonDetail title={t("commonMistake")}>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-md bg-accent-pale-red/55 p-4">
               <p className="text-xs font-bold uppercase text-tertiary">
@@ -279,7 +281,7 @@ export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
           </div>
         </LessonDetail>
 
-        <LessonDetail title="Self-Check and Mini Quiz">
+        <LessonDetail title={t("selfCheckQuiz")}>
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div>
               <h4 className="font-display text-xl text-primary">Self-check</h4>

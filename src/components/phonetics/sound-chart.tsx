@@ -19,6 +19,7 @@ function getChartSpeechText(sound: SoundLesson) {
 
 export function SoundChart({ sounds }: SoundChartProps) {
   const t = useTranslations("Phonetics");
+  const hints = useTranslations("PhoneticsHints");
   const filters: Array<{ label: string; value: "all" | SoundGroup }> = [
     { label: t("all"), value: "all" },
     { label: t("consonants"), value: "consonants" },
@@ -111,7 +112,7 @@ export function SoundChart({ sounds }: SoundChartProps) {
                 {sound.group === "consonants" ? t("consonantTag") : t("vowelTag")}
               </span>
             </div>
-            <p className="muted-copy mt-4 text-sm leading-6">{sound.hint}</p>
+            <p className="muted-copy mt-4 text-sm leading-6">{hints(sound.id as never)}</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <AudioButton
                 compact

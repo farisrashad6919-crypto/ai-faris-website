@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import {
   ArrowDown,
   ArrowRight,
@@ -189,10 +191,12 @@ function NextModuleLink({
   href: string;
   label: string;
 }) {
+  const t = useTranslations("Phonetics");
+
   return (
     <div className="mt-8">
       <a className="button-tertiary" href={href}>
-        Next: {label}
+        {t("next", { label })}
         <ArrowDown aria-hidden="true" className="size-4" />
       </a>
     </div>
@@ -429,7 +433,8 @@ function PracticeTextCard({ item }: { item: (typeof practiceTextLibrary)[number]
   );
 }
 
-export function PhoneticsCoursePage({ locale }: { locale: Locale }) {
+export async function PhoneticsCoursePage({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "Phonetics" });
   const pageUrl = courseUrl(locale);
   const allPracticeWords = soundLessons
     .flatMap((sound) => sound.words.map((word) => `${word.text} ${word.ipa}`))
@@ -520,7 +525,7 @@ export function PhoneticsCoursePage({ locale }: { locale: Locale }) {
           <div className="mb-6 lg:hidden">
             <details className="paper-panel rounded-md p-4">
               <summary className="flex items-center justify-between gap-4 text-start font-display text-xl text-primary">
-                <span>Course navigation</span>
+                <span>{t("courseNav")}</span>
                 <ArrowDown aria-hidden="true" className="size-4 text-secondary" />
               </summary>
               <CourseNav className="mt-4" />
@@ -530,7 +535,7 @@ export function PhoneticsCoursePage({ locale }: { locale: Locale }) {
           <div className="grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
             <aside className="sticky top-28 hidden max-h-[calc(100svh-8rem)] overflow-auto rounded-md border border-outline-variant/42 bg-white/76 p-3 shadow-float backdrop-blur lg:block">
               <p className="px-2 py-2 text-xs font-bold uppercase text-secondary">
-                Course navigation
+                {t("courseNav")}
               </p>
               <CourseNav />
             </aside>
@@ -693,12 +698,12 @@ export function PhoneticsCoursePage({ locale }: { locale: Locale }) {
               <section className="scroll-mt-28" id="ipa-sound-chart">
                 <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
                   <div>
-                    <p className="eyebrow">IPA and sound chart</p>
+                    <p className="eyebrow">{t("chartEyebrow")}</p>
                     <h2 className="mt-3 text-4xl md:text-5xl">
-                      American English sounds at a glance
+                      {t("chartTitle")}
                     </h2>
                     <p className="muted-copy mt-4 max-w-3xl text-base leading-7 md:text-lg">
-                      Search the chart, listen to a native-style model, review the mouth hint, then jump into the full lesson for that sound.
+                      {t("chartIntro")}
                     </p>
                   </div>
                   <CopyPracticeButton text={allPracticeWords} />
@@ -709,12 +714,12 @@ export function PhoneticsCoursePage({ locale }: { locale: Locale }) {
 
               <section className="scroll-mt-28" id="consonant-sounds">
                 <div className="mb-6">
-                  <p className="eyebrow">Consonant sounds</p>
+                  <p className="eyebrow">{t("consEyebrow")}</p>
                   <h2 className="mt-3 text-4xl md:text-5xl">
-                    American English consonant lessons
+                    {t("consTitle")}
                   </h2>
                   <p className="muted-copy mt-4 max-w-3xl text-base leading-7 md:text-lg">
-                    Work through each consonant with mouth position, common spellings, minimal pairs, correction tips, and a self-study checklist.
+                    {t("consIntro")}
                   </p>
                 </div>
                 <SoundLessonList sounds={consonantLessons} />
@@ -728,12 +733,12 @@ export function PhoneticsCoursePage({ locale }: { locale: Locale }) {
 
               <section className="scroll-mt-28" id="vowel-sounds">
                 <div className="mb-6">
-                  <p className="eyebrow">Vowel sounds</p>
+                  <p className="eyebrow">{t("vowEyebrow")}</p>
                   <h2 className="mt-3 text-4xl md:text-5xl">
-                    American English vowel lessons
+                    {t("vowTitle")}
                   </h2>
                   <p className="muted-copy mt-4 max-w-3xl text-base leading-7 md:text-lg">
-                    Study American English vowels and diphthongs with consistent IPA, example words, mouth-position notes, and focused practice.
+                    {t("vowIntro")}
                   </p>
                 </div>
                 <SoundLessonList sounds={vowelLessons} />
@@ -923,8 +928,8 @@ export function PhoneticsCoursePage({ locale }: { locale: Locale }) {
       </nav>
 
       <a
-        aria-label="Back to top"
-        className="fixed bottom-20 right-5 z-40 inline-flex size-11 items-center justify-center rounded-sm border border-accent-blue/24 bg-white/86 text-primary shadow-float backdrop-blur hover:-translate-y-1 hover:border-accent-blue/48"
+        aria-label={t("backToTop")}
+        className="fixed bottom-20 right-5 z-40 hidden lg:inline-flex size-11 items-center justify-center rounded-sm border border-accent-blue/24 bg-white/86 text-primary shadow-float backdrop-blur hover:-translate-y-1 hover:border-accent-blue/48"
         href="#course-top"
       >
         <ArrowUp aria-hidden="true" className="size-5" />
