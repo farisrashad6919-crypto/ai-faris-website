@@ -3360,14 +3360,14 @@ export const translationMemory: Record<string, Partial<Record<Locale, string>>> 
     fr: "Correction vocabulaire et grammaire orientée score",
     uk: "Виправлення лексики й граматики з урахуванням band",
   },
-  "Mock speaking practice and readiness feedback": {
-    ar: "تدريب Speaking تجريبي وتغذية راجعة على الجاهزية",
-    tr: "Deneme speaking pratiği ve hazır oluş geri bildirimi",
-    es: "Práctica mock speaking y feedback de preparación",
-    it: "Mock speaking e feedback sulla preparazione",
-    de: "Mock-Speaking und Feedback zur Bereitschaft",
-    fr: "Mock speaking et feedback de préparation",
-    uk: "Mock speaking і фідбек щодо готовності",
+  "Mock speaking practice with band feedback": {
+    ar: "تدريب Speaking تجريبي مع تغذية راجعة على النطاق",
+    tr: "Bant geri bildirimli deneme speaking pratiği",
+    es: "Práctica mock speaking con feedback de banda",
+    it: "Mock speaking con feedback sulla band",
+    de: "Mock-Speaking mit Band-Feedback",
+    fr: "Mock speaking avec retour sur la bande",
+    uk: "Mock speaking із фідбеком щодо балу",
   },
   "Reading and listening strategy when useful": {
     ar: "استراتيجيات القراءة والاستماع عند الحاجة",
