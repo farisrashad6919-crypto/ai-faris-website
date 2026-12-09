@@ -50,7 +50,7 @@ export function ProgramsPage({ locale }: { locale: Locale }) {
                   <Target className="size-5" />
                 </div>
                 <div>
-                  <p className="eyebrow">{copy(locale, track.eyebrow)}</p>
+                  <p className="eyebrow eyebrow-card">{copy(locale, track.eyebrow)}</p>
                   <h2 className="mt-3 text-3xl">{copy(locale, track.title)}</h2>
                   <p className="muted-copy mt-3 text-base leading-7">
                     {copy(locale, track.description)}
