@@ -204,25 +204,6 @@ export const reviews: ReviewItem[] = [
       uk: "Alia reports an overall IELTS Band 7 and thanks Faris for support and advice.",
     }),
   },
-  {
-    id: "review-teacher-training-01",
-    trackIds: ["teacher-training"],
-    screenshot: reviewPath("review-teacher-training-01.jpg"),
-    reviewer: "Teacher training participant",
-    date: "Recent",
-    highlight: "Practical teacher training",
-    transcription:
-      "I attended Mr. Faris Rashad's teacher training sessions, and they were extremely practical and valuable. The training helped me improve how I teach speaking, vocabulary using CECDW, grammar in connection with students' real lives, and how to give effective feedback. I also learned useful techniques such as Think-Pair-Share, Bloom's Taxonomy, the i+1 rule, reading and listening for gist and details, classroom management, and ways to improve students' vocabulary range. The sessions also included helpful soft skills, Zoom techniques, and AI tips to create a better learning experience. Overall, the training was professional, clear, and highly beneficial for teachers who want to improve their teaching practice.",
-    localizedExcerpt: text("The participant describes practical teacher training on speaking, vocabulary, grammar, feedback, classroom management, Zoom, and AI tools.", {
-      ar: "تصف المشاركة تدريبا عمليا للمعلمين في التحدث والمفردات والقواعد والتغذية الراجعة وإدارة الصف وتقنيات زووم والذكاء الاصطناعي.",
-      tr: "Katilimci; konusma, kelime, gramer, geri bildirim, sinif yonetimi, Zoom ve AI konularinda pratik egitim aldigini belirtiyor.",
-      es: "La participante describe formacion practica sobre speaking, vocabulario, gramatica, feedback, gestion de clase, Zoom e IA.",
-      it: "La partecipante descrive formazione pratica su speaking, vocabolario, grammatica, feedback, gestione classe, Zoom e IA.",
-      de: "Die Teilnehmerin beschreibt praxisnahe Fortbildung zu Speaking, Wortschatz, Grammatik, Feedback, Klassenfuhrung, Zoom und KI.",
-      fr: "La participante decrit une formation pratique sur oral, vocabulaire, grammaire, feedback, gestion de classe, Zoom et IA.",
-      uk: "The participant describes practical teacher training on speaking, vocabulary, grammar, feedback, classroom management, Zoom, and AI.",
-    }),
-  },
 ];
 
 export function getReviewsForTrack(trackId: TrackId) {

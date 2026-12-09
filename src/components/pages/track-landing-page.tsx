@@ -94,26 +94,13 @@ export function TrackLandingPage({ locale, track }: TrackLandingPageProps) {
             <p className="muted-copy max-w-2xl text-lg leading-8">
               {copy(locale, track.description)}
             </p>
-            <div className="grid gap-3 sm:grid-cols-3">
-              <div className="paper-panel rounded-md p-4">
-                <p className="text-2xl font-semibold text-primary">2018</p>
-                  <p className="mt-2 text-sm leading-6 text-secondary">
-                  {t("Teaching since")}
-                </p>
-              </div>
-              <div className="paper-panel rounded-md p-4">
-                <p className="text-2xl font-semibold text-primary">60+</p>
-                  <p className="mt-2 text-sm leading-6 text-secondary">
-                  {t("Countries reached")}
-                </p>
-              </div>
-              <div className="paper-panel rounded-md p-4">
-                <p className="text-2xl font-semibold text-primary">Preply</p>
-                  <p className="mt-2 text-sm leading-6 text-secondary">
-                  {t("Main booking path")}
-                </p>
-              </div>
-            </div>
+            <p className="flex flex-wrap items-center gap-x-2 text-sm text-secondary">
+              {t("Teaching since")}
+              <span className="font-semibold text-primary">2018</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-semibold text-primary">60+</span>
+              {t("Countries reached")}
+            </p>
             <div className="flex flex-wrap gap-4">
               <ButtonLink href={getBookingHref(locale)}>
                 {copy(locale, track.primaryCta)}
