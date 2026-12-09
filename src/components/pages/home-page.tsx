@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import { FutureExpansionGrid } from "@/components/sections/future-expansion-grid";
+import { MarkingProof } from "@/components/sections/marking-proof";
 import { ProofMediaGrid } from "@/components/sections/proof-media-grid";
 import { ReviewProofGrid } from "@/components/sections/review-proof-grid";
 import { ScoreStrip } from "@/components/sections/score-strip";
@@ -185,6 +186,8 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </div>
       </SectionShell>
+
+      <MarkingProof locale={locale} />
 
       <SectionShell
         description={t("Three problems come up again and again in IELTS lessons. Naming them is the first step to fixing them.")}

@@ -33,13 +33,6 @@ export const proofMedia: ProofMediaItem[] = [
     alt: "IELTS preparation session screenshot with Zoom-style meeting interface",
     caption: "IELTS speaking session",
   },
-  {
-    id: "ielts-shared-screen",
-    trackIds: ["ielts"],
-    src: "/images/landing/classes/class-ielts-test-prep-02.png",
-    alt: "IELTS test prep shared screen screenshot",
-    caption: "IELTS speaking session",
-  },
 ];
 
 export function getMediaForTrack(trackId: ProofMediaItem["trackIds"][number]) {
