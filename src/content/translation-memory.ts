@@ -5218,4 +5218,14 @@ export const translationMemory: Record<string, Partial<Record<Locale, string>>> 
     fr: "Cours d'IELTS et d'anglais avec Faris Rashad, certifié CELTA et 8.5 à l'IELTS Academic. Réservez un cours d'essai sur Preply ou découvrez le programme IELTS.",
     uk: "Уроки IELTS та англійської з Faris Rashad: сертифікат CELTA та 8.5 з IELTS Academic. Забронюйте пробний урок на Preply або перегляньте програму IELTS.",
   },
+  "Study American English phonetics for free with a complete self-study course covering IPA, consonants, vowels, syllables, stress, rhythm, intonation, connected speech, silent letters, -s endings, and -ed endings.": {
+    ar: "ادرس الصوتيات الإنجليزية الأمريكية مجانًا من خلال كورس متكامل للدراسة الذاتية يغطي رموز IPA والأصوات الساكنة وأصوات العلة والمقاطع والنبر والإيقاع والتنغيم والكلام المتصل والحروف الصامتة ونهايات -s و-ed.",
+    tr: "IPA, ünsüzler, ünlüler, heceler, vurgu, ritim, tonlama, bağlı konuşma, sessiz harfler, -s ve -ed eklerini kapsayan eksiksiz bir kendi kendine çalışma kursuyla Amerikan İngilizcesi ses bilgisini ücretsiz öğrenin.",
+    es: "Estudia gratis la fonética del inglés americano con un curso completo de autoaprendizaje que cubre IPA, consonantes, vocales, sílabas, acento, ritmo, entonación, habla conectada, letras mudas y terminaciones -s y -ed.",
+    it: "Studia gratis la fonetica dell'inglese americano con un corso completo di autoapprendimento che copre IPA, consonanti, vocali, sillabe, accento, ritmo, intonazione, parlato continuo, lettere mute e desinenze -s e -ed.",
+    de: "Lerne die Phonetik des amerikanischen Englisch kostenlos mit einem vollständigen Selbstlernkurs zu IPA, Konsonanten, Vokalen, Silben, Betonung, Rhythmus, Intonation, verbundener Rede, stummen Buchstaben sowie den Endungen -s und -ed.",
+    fr: "Étudiez gratuitement la phonétique de l'anglais américain avec un cours complet en autonomie couvrant l'API, les consonnes, les voyelles, les syllabes, l'accent, le rythme, l'intonation, la parole liée, les lettres muettes et les terminaisons -s et -ed.",
+    uk: "Вивчайте фонетику американської англійської безкоштовно на повному курсі для самостійного навчання: IPA, приголосні, голосні, склади, наголос, ритм, інтонація, зв'язне мовлення, німі літери та закінчення -s і -ed.",
+  },
+
 };

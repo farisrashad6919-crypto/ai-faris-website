@@ -8,7 +8,7 @@ export function getPersonSchema(locale: Locale, description: string) {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": `${siteConfig.siteUrl}/#faris-rashad`,
-    name: siteConfig.brandName,
+    name: "Faris Rashad",
     jobTitle: "English Trainer and Communication Mentor",
     description,
     image: new URL(siteConfig.portraitPath, siteConfig.siteUrl).toString(),
