@@ -42,13 +42,12 @@ const tracks = [
   ["IELTS", "Speaking, writing, band strategy"],
   ["Business English", "Meetings, interviews, presentations"],
   ["General English", "Fluency, grammar, confidence"],
-  ["Teacher Training", "Methodology, feedback, classroom English"],
 ] as const;
 
 const reviews = [
-  ["Band 7", "IELTS result"],
-  ["60+", "Countries worldwide"],
-  ["2018", "Teaching since"],
+  ["7.5", "Emmanuel · France"],
+  ["7.5", "Omar · Saudi Arabia"],
+  ["7", "Alia · Kuwait"],
 ] as const;
 
 function seconds(value: number, fps: number) {
@@ -229,7 +228,7 @@ function OpeningScene() {
                 maxWidth: 840,
               }}
             >
-              IELTS, Business English, General English, and teacher development with practical feedback.
+              IELTS, Business English, and General English with practical feedback.
             </p>
           </FadeSlide>
           <div style={{ display: "flex", gap: 20, marginTop: 54 }}>
@@ -429,7 +428,7 @@ function TracksScene() {
           style={{
             display: "grid",
             gap: 20,
-            gridTemplateColumns: "1fr 1fr",
+            gridTemplateColumns: "1fr 1fr 1fr",
             placeSelf: "center stretch",
           }}
         >
