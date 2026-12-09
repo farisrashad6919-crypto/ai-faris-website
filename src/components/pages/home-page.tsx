@@ -146,7 +146,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       <SectionShell title={t("Three focused ways to work together")}>
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid gap-5 lg:grid-cols-3 lg:items-start">
           {primaryTrack ? (
             <Reveal className="paper-panel motion-card track-card rounded-md p-6 lg:col-span-2 lg:p-8">
               <p className="eyebrow">{copy(locale, primaryTrack.eyebrow)}</p>

@@ -59,7 +59,7 @@ export const tracks: TrackContent[] = [
       "Speaking Part 1, 2, and 3 answer structure",
       "Writing Task 1 and Task 2 organization",
       "Band-aware vocabulary and grammar correction",
-      "Mock speaking practice and readiness feedback",
+      "Mock speaking practice with band feedback",
       "Reading and listening strategy when useful",
     ],
     notFor: [

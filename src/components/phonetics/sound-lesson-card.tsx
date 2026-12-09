@@ -1,7 +1,8 @@
 "use client";
 
+import { tr } from "@/content/phonetics-ar";
 import { useState, type ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowDown, CheckCircle2 } from "lucide-react";
 
 import { AudioButton } from "@/components/phonetics/audio-button";
@@ -110,6 +111,7 @@ const slug = (value: string) => value.toLowerCase().replace(/[^a-z]+/g, "_").rep
 export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
   const t = useTranslations("Phonetics");
   const hints = useTranslations("PhoneticsHints");
+  const locale = useLocale();
   const types = useTranslations("PhoneticsTypes");
   const lessonWords = getExpandedWords(sound);
   const lessonPairs = getExpandedMinimalPairs(sound);
@@ -173,7 +175,7 @@ export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
         <LessonDetail open title={t("learn")}>
           <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_16rem]">
             <p className="muted-copy text-base leading-7">
-              {sound.mouthPosition}
+              {tr(locale, sound.mouthPosition)}
             </p>
             <div className="rounded-md bg-accent-mist p-4">
               <p className="text-xs font-bold uppercase text-secondary">
@@ -270,7 +272,7 @@ export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
                 Common mistake
               </p>
               <p className="mt-2 text-sm leading-6 text-primary">
-                {sound.commonMistake}
+                {tr(locale, sound.commonMistake)}
               </p>
             </div>
             <div className="rounded-md bg-accent-pale-blue/70 p-4">
@@ -278,7 +280,7 @@ export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
                 Correction tip
               </p>
               <p className="mt-2 text-sm leading-6 text-primary">
-                {sound.correctionTip}
+                {tr(locale, sound.correctionTip)}
               </p>
             </div>
           </div>
