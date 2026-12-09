@@ -48,7 +48,7 @@ export function MarkingProof({ locale }: { locale: Locale }) {
       title={t(text("How I mark it", { ar: "كيف أصحّح إجابتك" }))}
     >
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:items-center">
-        <figure className="paper-panel overflow-hidden rounded-lg p-2">
+        <figure className="paper-panel w-full max-w-[660px] overflow-hidden rounded-lg p-2">
           <Image
             alt="A Part 2 speaking cue card on a shared lesson screen, with the four prompts highlighted in green"
             className="h-auto w-full rounded-md"
