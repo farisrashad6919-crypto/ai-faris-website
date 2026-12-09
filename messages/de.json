@@ -103,6 +103,17 @@
     "hideAnswer": "Antwort ausblenden",
     "checkUnderstanding": "Verständnis prüfen",
     "selfChecklist": "Checkliste zum Selbststudium",
-    "studyLesson": "Lektion ansehen"
+    "studyLesson": "Lektion ansehen",
+    "printCourse": "Diesen Kurs drucken",
+    "downloadRoutine": "Übungsplan herunterladen",
+    "checklistProgress": "{completed} von {total} auf diesem Gerät erledigt",
+    "resetChecklist": "Checkliste für {title} zurücksetzen",
+    "answerLabel": "Antwort:",
+    "searchLabel": "IPA-Zeichen, Laute oder Beispiele suchen",
+    "filterGroup": "Lauttabelle filtern",
+    "noMatches": "Kein Laut passt zu dieser Suche.",
+    "courseNav": "Kursnavigation",
+    "showMore": "Mehr Laute anzeigen",
+    "showLess": "Weniger Laute anzeigen"
   }
 }

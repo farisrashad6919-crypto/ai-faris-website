@@ -103,6 +103,17 @@
     "hideAnswer": "أخفِ الإجابة",
     "checkUnderstanding": "تحقق من فهمك",
     "selfChecklist": "قائمة الدراسة الذاتية",
-    "studyLesson": "ادرس الدرس"
+    "studyLesson": "ادرس الدرس",
+    "printCourse": "اطبع هذا الكورس",
+    "downloadRoutine": "نزّل خطة التدريب",
+    "checklistProgress": "{completed} من {total} مكتمل على هذا الجهاز",
+    "resetChecklist": "إعادة تعيين قائمة {title}",
+    "answerLabel": "الإجابة:",
+    "searchLabel": "ابحث في الرموز الصوتية أو الأصوات أو الأمثلة",
+    "filterGroup": "تصفية جدول الأصوات",
+    "noMatches": "لا توجد أصوات مطابقة لهذا البحث بعد.",
+    "courseNav": "التنقل في الكورس",
+    "showMore": "اعرض المزيد من الأصوات",
+    "showLess": "اعرض أصواتًا أقل"
   }
 }

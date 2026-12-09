@@ -103,6 +103,17 @@
     "hideAnswer": "Masquer la réponse",
     "checkUnderstanding": "Vérifiez votre compréhension",
     "selfChecklist": "Liste de révision",
-    "studyLesson": "Voir la leçon"
+    "studyLesson": "Voir la leçon",
+    "printCourse": "Imprimer ce cours",
+    "downloadRoutine": "Télécharger la routine d'entraînement",
+    "checklistProgress": "{completed} sur {total} terminées sur cet appareil",
+    "resetChecklist": "Réinitialiser la liste : {title}",
+    "answerLabel": "Réponse :",
+    "searchLabel": "Rechercher des symboles API, des sons ou des exemples",
+    "filterGroup": "Filtrer le tableau des sons",
+    "noMatches": "Aucun son ne correspond à cette recherche.",
+    "courseNav": "Navigation du cours",
+    "showMore": "Afficher plus de sons",
+    "showLess": "Afficher moins de sons"
   }
 }

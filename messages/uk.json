@@ -103,6 +103,17 @@
     "hideAnswer": "Сховати відповідь",
     "checkUnderstanding": "Перевірте розуміння",
     "selfChecklist": "Список для самостійної роботи",
-    "studyLesson": "Вивчати урок"
+    "studyLesson": "Вивчати урок",
+    "printCourse": "Надрукувати курс",
+    "downloadRoutine": "Завантажити план практики",
+    "checklistProgress": "Виконано {completed} з {total} на цьому пристрої",
+    "resetChecklist": "Скинути список: {title}",
+    "answerLabel": "Відповідь:",
+    "searchLabel": "Пошук символів IPA, звуків або прикладів",
+    "filterGroup": "Фільтр таблиці звуків",
+    "noMatches": "Жоден звук не відповідає пошуку.",
+    "courseNav": "Навігація курсу",
+    "showMore": "Показати більше звуків",
+    "showLess": "Показати менше звуків"
   }
 }

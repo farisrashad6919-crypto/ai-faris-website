@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Check, Copy, Download, Printer } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -11,6 +12,7 @@ type CopyPracticeButtonProps = {
 };
 
 export function CopyPracticeButton({ text, className }: CopyPracticeButtonProps) {
+  const t = useTranslations("Phonetics");
   const [copied, setCopied] = useState(false);
 
   return (
@@ -32,12 +34,14 @@ export function CopyPracticeButton({ text, className }: CopyPracticeButtonProps)
       ) : (
         <Copy aria-hidden="true" className="size-4" />
       )}
-      <span>{copied ? "Copied" : "Copy practice words"}</span>
+      <span>{copied ? t("copied") : t("copyWords")}</span>
     </button>
   );
 }
 
 export function PrintCourseButton({ className }: { className?: string }) {
+  const t = useTranslations("Phonetics");
+
   return (
     <button
       className={cn("button-secondary", className)}
@@ -45,7 +49,7 @@ export function PrintCourseButton({ className }: { className?: string }) {
       type="button"
     >
       <Printer aria-hidden="true" className="size-4" />
-      <span>Print this course</span>
+      <span>{t("printCourse")}</span>
     </button>
   );
 }
@@ -57,6 +61,8 @@ export function DownloadPracticeRoutineButton({
   className?: string;
   text: string;
 }) {
+  const t = useTranslations("Phonetics");
+
   return (
     <button
       className={cn("button-secondary", className)}
@@ -74,7 +80,7 @@ export function DownloadPracticeRoutineButton({
       type="button"
     >
       <Download aria-hidden="true" className="size-4" />
-      <span>Download practice routine</span>
+      <span>{t("downloadRoutine")}</span>
     </button>
   );
 }

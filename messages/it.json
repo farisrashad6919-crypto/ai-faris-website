@@ -103,6 +103,17 @@
     "hideAnswer": "Nascondi risposta",
     "checkUnderstanding": "Verifica la comprensione",
     "selfChecklist": "Checklist di studio",
-    "studyLesson": "Studia la lezione"
+    "studyLesson": "Studia la lezione",
+    "printCourse": "Stampa questo corso",
+    "downloadRoutine": "Scarica la routine di pratica",
+    "checklistProgress": "{completed} su {total} completati su questo dispositivo",
+    "resetChecklist": "Reimposta la lista di {title}",
+    "answerLabel": "Risposta:",
+    "searchLabel": "Cerca simboli IPA, suoni o esempi",
+    "filterGroup": "Filtra la tabella dei suoni",
+    "noMatches": "Nessun suono corrisponde alla ricerca.",
+    "courseNav": "Navigazione del corso",
+    "showMore": "Mostra altri suoni",
+    "showLess": "Mostra meno suoni"
   }
 }

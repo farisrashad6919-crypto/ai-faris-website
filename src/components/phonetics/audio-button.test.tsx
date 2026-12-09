@@ -1,7 +1,18 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import en from "../../../messages/en.json";
+
 import { AudioButton } from "./audio-button";
+
+vi.mock("next-intl", () => ({
+  useTranslations: () => (key: string, values?: Record<string, string | number>) => {
+    const template = (en.Phonetics as Record<string, string>)[key] ?? key;
+    return values
+      ? template.replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? ""))
+      : template;
+  },
+}));
 
 class MockSpeechSynthesisUtterance {
   lang = "";

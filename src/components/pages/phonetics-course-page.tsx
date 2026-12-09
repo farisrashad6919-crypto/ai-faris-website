@@ -1,5 +1,4 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -26,7 +25,9 @@ import {
 } from "@/components/phonetics/course-tools";
 import { PracticeChecklist } from "@/components/phonetics/practice-checklist";
 import { QuizReveal } from "@/components/phonetics/quiz-reveal";
+import { getModuleExampleSpeechText } from "@/components/phonetics/lesson-utils";
 import { SoundChart } from "@/components/phonetics/sound-chart";
+import { SoundLessonList } from "@/components/phonetics/sound-lesson-card";
 import { FaqList } from "@/components/sections/faq-list";
 import { SectionShell } from "@/components/sections/section-shell";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -42,19 +43,14 @@ import {
   faqItems,
   learnerPaths,
   phoneticsNavItems,
-  practiceChecklistItems,
   practiceTextLibrary,
   reviewSections,
   soundLessons,
   studyPath,
   vowelLessons,
   type CourseModule,
-  type MinimalPair,
-  type SoundLesson,
-  type SoundWord,
 } from "@/content/phonetics-course";
 import type { Locale } from "@/i18n/routing";
-import { cn } from "@/lib/utils";
 
 const benefitIcons = [
   Headphones,
@@ -73,174 +69,6 @@ const moduleVisuals = [
   { label: "Linking", value: "turn off -> tur-noff", note: "words connect naturally" },
 ];
 
-const extraPracticeWords: Record<string, string[]> = {
-  p: ["park", "puppy", "pencil", "purple", "people", "open", "apple", "stop"],
-  b: ["blue", "bring", "better", "busy", "about", "rubber", "job", "web"],
-  t: ["tea", "table", "teacher", "today", "better", "little", "write", "meet"],
-  d: ["do", "door", "deep", "dollar", "middle", "ready", "food", "made"],
-  k: ["key", "class", "clean", "quick", "music", "market", "take", "speak"],
-  g: ["green", "great", "again", "bigger", "garden", "goes", "dog", "flag"],
-  f: ["family", "feel", "first", "four", "after", "office", "life", "roof"],
-  v: ["visit", "very", "video", "voice", "every", "travel", "move", "love"],
-  theta: ["thank", "third", "thick", "thin", "month", "north", "bath", "teeth"],
-  eth: ["the", "they", "these", "those", "other", "father", "smooth", "bathe"],
-  s: ["sun", "same", "school", "simple", "listen", "missing", "bus", "nice"],
-  z: ["zero", "zebra", "busy", "easy", "reason", "present", "has", "goes"],
-  sh: ["show", "short", "sure", "English", "action", "special", "finish", "cash"],
-  zh: ["pleasure", "decision", "usually", "visual", "treasure", "occasion", "beige", "massage"],
-  h: ["hello", "hand", "help", "history", "behind", "ahead", "perhaps", "rehearse"],
-  ch: ["cheap", "child", "change", "chance", "kitchen", "future", "each", "much"],
-  j: ["June", "jump", "giant", "general", "enjoy", "orange", "large", "page"],
-  m: ["make", "more", "morning", "money", "summer", "woman", "home", "room"],
-  n: ["new", "need", "number", "never", "dinner", "sunny", "phone", "green"],
-  ng: ["song", "long", "thing", "morning", "English", "strong", "young", "bring"],
-  l: ["learn", "language", "listen", "little", "yellow", "family", "school", "feel"],
-  r: ["read", "really", "around", "correct", "sorry", "teacher", "hard", "clear"],
-  y: ["year", "young", "yellow", "yesterday", "beyond", "yes", "you", "use"],
-  w: ["we", "word", "window", "weather", "away", "always", "quick", "question"],
-  i: ["sheep", "seat", "clean", "green", "speak", "keep", "team", "please"],
-  ih: ["ship", "fish", "milk", "big", "minute", "women", "English", "listen"],
-  "eɪ": ["say", "make", "take", "late", "table", "paper", "play", "today"],
-  eh: ["ten", "best", "help", "message", "ready", "many", "head", "said"],
-  ae: ["man", "bag", "black", "apple", "family", "answer", "practice", "happen"],
-  ah: ["father", "job", "stop", "doctor", "problem", "watch", "possible", "honest"],
-  aw: ["call", "small", "talk", "always", "because", "thought", "bought", "law"],
-  "oʊ": ["no", "show", "slow", "phone", "open", "only", "road", "home"],
-  uh: ["look", "cook", "should", "woman", "push", "sugar", "would", "foot"],
-  u: ["two", "school", "student", "room", "music", "move", "true", "soon"],
-  cup: ["sun", "fun", "money", "brother", "enough", "other", "come", "does"],
-  schwa: ["again", "sofa", "lesson", "problem", "support", "today", "around", "banana"],
-  "er-stressed": ["girl", "word", "work", "world", "turn", "learn", "heard", "early"],
-  "er-unstressed": ["mother", "father", "summer", "doctor", "color", "dollar", "answer", "better"],
-  ai: ["I", "bike", "white", "bright", "high", "write", "night", "smile"],
-  au: ["out", "down", "town", "sound", "mouth", "around", "flower", "hour"],
-  oi: ["toy", "coin", "join", "point", "noise", "choice", "voice", "enjoy"],
-};
-
-function getWordSpeechText(word: SoundWord) {
-  return `Listen and repeat. ${word.text}. ${word.text}.`;
-}
-
-function getPairSpeechText(pair: MinimalPair) {
-  return `Listen and compare. First: ${pair.left}. Now: ${pair.right}. Repeat: ${pair.left}. ${pair.right}.`;
-}
-
-function getSentenceSpeechText(sentence: string) {
-  return `Listen and repeat the sentence. ${sentence}`;
-}
-
-function getSoundSpeechText(sound: SoundLesson) {
-  const words = getExpandedWords(sound)
-    .slice(0, 4)
-    .map((word) => word.text)
-    .join(". ");
-
-  return `Listen and repeat. ${sound.example.text}. ${sound.example.text}. Now practice: ${words}. Sentence: ${sound.sentences[0]}`;
-}
-
-function getModuleExampleSpeechText(text: string) {
-  return `Listen and repeat. ${text}`;
-}
-
-function uniqueByText(words: SoundWord[]) {
-  const seen = new Set<string>();
-
-  return words.filter((word) => {
-    const key = word.text.toLowerCase();
-    if (seen.has(key)) {
-      return false;
-    }
-    seen.add(key);
-    return true;
-  });
-}
-
-function getExpandedWords(sound: SoundLesson) {
-  const extraWords = extraPracticeWords[sound.id] ?? [];
-  const words = uniqueByText([
-    ...sound.words,
-    ...extraWords.map((word) => ({ text: word, ipa: "" })),
-  ]);
-
-  return words.slice(0, 10);
-}
-
-function getExpandedMinimalPairs(sound: SoundLesson) {
-  const reversedPairs = sound.minimalPairs.map((pair) => ({
-    left: pair.right,
-    leftIpa: pair.rightIpa,
-    right: pair.left,
-    rightIpa: pair.leftIpa,
-  }));
-
-  return [...sound.minimalPairs, ...reversedPairs].slice(0, 6);
-}
-
-function getPracticeSentences(sound: SoundLesson) {
-  const words = getExpandedWords(sound).map((word) => word.text);
-  const generated = [
-    `Say ${words[0]}, ${words[1]}, and ${words[2]} slowly.`,
-    `I can pronounce ${words[3]} and ${words[4]} clearly.`,
-    `Listen to ${words[5]}, then repeat ${words[6]}.`,
-    `Record ${words[7]} and ${words[8]} one more time.`,
-  ].filter((sentence) => !sentence.includes("undefined"));
-
-  return [...sound.sentences, ...generated].slice(0, 5);
-}
-
-function getRepeatDrill(sound: SoundLesson) {
-  const words = getExpandedWords(sound).slice(0, 5).map((word) => word.text);
-
-  return [
-    `${words[0]} - ${words[0]} - ${words[0]}`,
-    `${words[1]} - ${words[1]} - ${words[1]}`,
-    `${words[2]} - ${words[2]} - ${words[2]}`,
-    `${words[3]} - ${words[3]} - ${words[3]}`,
-    `${words[4]} - ${words[4]} - ${words[4]}`,
-  ].filter((line) => !line.includes("undefined"));
-}
-
-function getPracticeParagraph(sound: SoundLesson) {
-  const words = getExpandedWords(sound).map((word) => word.text);
-
-  return `Today I practice ${words[0]}, ${words[1]}, and ${words[2]}. I say ${words[3]} and ${words[4]} slowly. Then I read ${words[5]}, ${words[6]}, and ${words[7]} clearly. I record my voice and check the target sound.`;
-}
-
-function getSelfCheck(sound: SoundLesson) {
-  return [
-    `Can I say ${sound.example.text} clearly?`,
-    "Did I use the mouth position from the Learn section?",
-    "Did I compare the minimal pairs slowly?",
-    "Did I record the paragraph and listen again?",
-    "What is one mistake I can fix next?",
-  ];
-}
-
-function getSoundQuiz(sound: SoundLesson) {
-  const pair = sound.minimalPairs[0];
-  const options = [sound.example.text, pair?.right, "not sure"].filter(Boolean) as string[];
-
-  return [
-    {
-      question: `Which word practices the target sound in ${sound.title}?`,
-      options,
-      answer: sound.example.text,
-      explanation: `${sound.example.text} is the main example word for this lesson.`,
-    },
-    {
-      question: "What should you do after listening?",
-      options: ["Repeat slowly", "Skip the sound", "Read silently only"],
-      answer: "Repeat slowly",
-      explanation: "Pronunciation improves when you listen first, then repeat with focus.",
-    },
-    {
-      question: "What is the best final step?",
-      options: ["Record yourself", "Close the lesson", "Ignore mistakes"],
-      answer: "Record yourself",
-      explanation: "Recording helps you notice the difference between your sound and the model.",
-    },
-  ];
-}
 
 function getRoutineDownloadText() {
   return [
@@ -368,283 +196,6 @@ function NextModuleLink({
         <ArrowDown aria-hidden="true" className="size-4" />
       </a>
     </div>
-  );
-}
-
-function WordList({ words }: { words: SoundWord[] }) {
-  return (
-    <div className="grid gap-2 sm:grid-cols-2">
-      {words.map((word) => (
-        <div
-          className="flex items-center justify-between gap-3 rounded-sm border border-outline-variant/38 bg-white/75 p-3"
-          key={`${word.text}-${word.ipa}`}
-        >
-          <div>
-            <p className="font-semibold text-primary">{word.text}</p>
-            {word.ipa ? (
-              <p className="text-sm text-secondary">{word.ipa}</p>
-            ) : null}
-          </div>
-          <AudioButton
-            compact
-            label={word.text}
-            speechText={getWordSpeechText(word)}
-            text={word.text}
-          />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function MinimalPairs({ pairs }: { pairs: MinimalPair[] }) {
-  return (
-    <div className="grid gap-2">
-      {pairs.map((pair) => (
-        <div
-          className="grid gap-3 rounded-sm border border-outline-variant/38 bg-white/75 p-3 sm:grid-cols-[minmax(0,1fr)_auto]"
-          key={`${pair.left}-${pair.right}`}
-        >
-          <div className="grid gap-2 sm:grid-cols-2">
-            <div>
-              <p className="font-semibold text-primary">{pair.left}</p>
-              <p className="text-sm text-secondary">{pair.leftIpa}</p>
-            </div>
-            <div>
-              <p className="font-semibold text-primary">{pair.right}</p>
-              <p className="text-sm text-secondary">{pair.rightIpa}</p>
-            </div>
-          </div>
-          <AudioButton
-            compact
-            label={`${pair.left} and ${pair.right}`}
-            speechText={getPairSpeechText(pair)}
-            text={`${pair.left}. ${pair.right}. ${pair.left}. ${pair.right}.`}
-          />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function LessonDetail({
-  title,
-  children,
-  open = false,
-}: {
-  title: string;
-  children: ReactNode;
-  open?: boolean;
-}) {
-  return (
-    <details className="rounded-md border border-outline-variant/40 bg-surface-container-lowest/76 p-4" open={open}>
-      <summary className="flex items-center justify-between gap-4 text-start font-display text-xl text-primary">
-        <span>{title}</span>
-        <ArrowDown aria-hidden="true" className="size-4 shrink-0 text-secondary" />
-      </summary>
-      <div className="mt-4">{children}</div>
-    </details>
-  );
-}
-
-function SoundLessonCard({ sound }: { sound: SoundLesson }) {
-  const lessonWords = getExpandedWords(sound);
-  const lessonPairs = getExpandedMinimalPairs(sound);
-  const lessonSentences = getPracticeSentences(sound);
-  const repeatDrill = getRepeatDrill(sound);
-  const practiceParagraph = getPracticeParagraph(sound);
-  const selfCheck = getSelfCheck(sound);
-  const quiz = getSoundQuiz(sound);
-  const practiceText = [
-    sound.title,
-    ...lessonWords.map((word) => `${word.text}${word.ipa ? ` ${word.ipa}` : ""}`),
-    ...lessonPairs.map((pair) => `${pair.left} ${pair.leftIpa} - ${pair.right} ${pair.rightIpa}`),
-    ...lessonSentences,
-    practiceParagraph,
-  ].join("\n");
-
-  return (
-    <article
-      className="paper-panel rounded-md p-5 scroll-mt-28"
-      id={`sound-${sound.id}`}
-    >
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_18rem]">
-        <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <span
-              className={cn(
-                "rounded-sm px-3 py-1 text-sm font-bold",
-                sound.group === "consonants"
-                  ? "bg-accent-pale-blue text-accent-navy"
-                  : "bg-accent-pale-red text-tertiary",
-              )}
-            >
-              {sound.ipa}
-            </span>
-            <span className="rounded-sm border border-outline-variant/52 bg-white/70 px-3 py-1 text-sm font-semibold text-secondary">
-              {sound.soundType}
-            </span>
-          </div>
-          <h3 className="mt-4 text-3xl">{sound.title}</h3>
-          <p className="muted-copy mt-3 max-w-2xl text-base leading-7">
-            {sound.hint}
-          </p>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <AudioButton
-              label={sound.example.text}
-              speechText={getSoundSpeechText(sound)}
-              text={sound.audioText}
-            />
-            <CopyPracticeButton className="shadow-none" text={practiceText} />
-          </div>
-        </div>
-
-        <PracticeChecklist
-          className="self-start"
-          items={practiceChecklistItems}
-          storageId={`sound-${sound.id}`}
-        />
-      </div>
-
-      <div className="mt-6 grid gap-3">
-        <LessonDetail open title="Learn">
-          <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_16rem]">
-            <p className="muted-copy text-base leading-7">
-              {sound.mouthPosition}
-            </p>
-            <div className="rounded-md bg-accent-mist p-4">
-              <p className="text-xs font-bold uppercase text-secondary">
-                Common spellings
-              </p>
-              <ul className="mt-3 grid gap-2 text-sm leading-6 text-primary">
-                {sound.spellings.map((spelling) => (
-                  <li key={spelling}>{spelling}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </LessonDetail>
-
-        <LessonDetail title="Listen and Repeat">
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
-            <div>
-              <p className="muted-copy text-base leading-7">
-                Listen first. Then repeat slowly. Do not rush. Keep the mouth position from the Learn section.
-              </p>
-              <div className="mt-4 grid gap-2">
-                {repeatDrill.map((line) => (
-                  <div className="flex items-center justify-between gap-3 rounded-sm border border-outline-variant/38 bg-white/75 p-3" key={line}>
-                    <p className="font-semibold text-primary">{line}</p>
-                    <AudioButton
-                      compact
-                      label={line}
-                      speechText={`Listen and repeat. ${line.replace(/-/g, ".")}`}
-                      text={line}
-                      type="word"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="rounded-md bg-accent-mist p-4">
-              <h4 className="font-display text-xl text-primary">Record Yourself</h4>
-              <ol className="mt-3 grid gap-2 text-sm leading-6 text-secondary">
-                <li>1. Open your phone recorder.</li>
-                <li>2. Read the word list.</li>
-                <li>3. Read the minimal pairs.</li>
-                <li>4. Read the practice paragraph.</li>
-                <li>5. Listen again and check the target sound.</li>
-              </ol>
-            </div>
-          </div>
-        </LessonDetail>
-
-        <LessonDetail title="Practice Words">
-          <WordList words={lessonWords} />
-        </LessonDetail>
-
-        <LessonDetail title="Minimal Pairs">
-          <MinimalPairs pairs={lessonPairs} />
-        </LessonDetail>
-
-        <LessonDetail title="Practice Sentences">
-          <div className="grid gap-2">
-            {lessonSentences.map((sentence) => (
-              <div
-                className="flex items-center justify-between gap-3 rounded-sm border border-outline-variant/38 bg-white/75 p-3"
-                key={sentence}
-              >
-                <p className="text-base leading-7 text-primary">{sentence}</p>
-                <AudioButton
-                  compact
-                  label={sentence}
-                  speechText={getSentenceSpeechText(sentence)}
-                  text={sentence}
-                />
-              </div>
-            ))}
-          </div>
-        </LessonDetail>
-
-        <LessonDetail title="Practice Paragraph">
-          <div className="rounded-md bg-white/75 p-4">
-            <p className="text-base leading-7 text-primary">{practiceParagraph}</p>
-            <div className="mt-4">
-              <AudioButton
-                label={`${sound.example.text} practice paragraph`}
-                speechText={`Listen and repeat the paragraph. ${practiceParagraph}`}
-                text={practiceParagraph}
-                type="paragraph"
-              />
-            </div>
-          </div>
-        </LessonDetail>
-
-        <LessonDetail title="Common Mistake and Fix It">
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-md bg-accent-pale-red/55 p-4">
-              <p className="text-xs font-bold uppercase text-tertiary">
-                Common mistake
-              </p>
-              <p className="mt-2 text-sm leading-6 text-primary">
-                {sound.commonMistake}
-              </p>
-            </div>
-            <div className="rounded-md bg-accent-pale-blue/70 p-4">
-              <p className="text-xs font-bold uppercase text-accent-navy">
-                Correction tip
-              </p>
-              <p className="mt-2 text-sm leading-6 text-primary">
-                {sound.correctionTip}
-              </p>
-            </div>
-          </div>
-        </LessonDetail>
-
-        <LessonDetail title="Self-Check and Mini Quiz">
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <div>
-              <h4 className="font-display text-xl text-primary">Self-check</h4>
-              <ul className="mt-3 grid gap-2 text-sm leading-6 text-secondary">
-                {selfCheck.map((item) => (
-                  <li className="flex gap-2" key={item}>
-                    <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-on-tertiary-container" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 rounded-md bg-accent-pale-blue/60 p-4">
-                <h5 className="font-display text-lg text-primary">Practice drill</h5>
-                <p className="muted-copy mt-2 text-sm leading-6">{sound.practiceDrill}</p>
-                <h5 className="mt-4 font-display text-lg text-primary">Homework</h5>
-                <p className="muted-copy mt-2 text-sm leading-6">{sound.homework}</p>
-              </div>
-            </div>
-            <QuizReveal items={quiz} />
-          </div>
-        </LessonDetail>
-      </div>
-    </article>
   );
 }
 
@@ -1166,11 +717,7 @@ export function PhoneticsCoursePage({ locale }: { locale: Locale }) {
                     Work through each consonant with mouth position, common spellings, minimal pairs, correction tips, and a self-study checklist.
                   </p>
                 </div>
-                <div className="grid gap-5">
-                  {consonantLessons.map((sound) => (
-                    <SoundLessonCard key={sound.id} sound={sound} />
-                  ))}
-                </div>
+                <SoundLessonList sounds={consonantLessons} />
                 {consonantsReview ? (
                   <div className="mt-12">
                     <ReviewSectionCard review={consonantsReview} />
@@ -1189,11 +736,7 @@ export function PhoneticsCoursePage({ locale }: { locale: Locale }) {
                     Study American English vowels and diphthongs with consistent IPA, example words, mouth-position notes, and focused practice.
                   </p>
                 </div>
-                <div className="grid gap-5">
-                  {vowelLessons.map((sound) => (
-                    <SoundLessonCard key={sound.id} sound={sound} />
-                  ))}
-                </div>
+                <SoundLessonList sounds={vowelLessons} />
                 {vowelsReview ? (
                   <div className="mt-12">
                     <ReviewSectionCard review={vowelsReview} />

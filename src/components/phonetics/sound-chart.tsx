@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ArrowRight, Search } from "lucide-react";
 
 import type { SoundLesson, SoundGroup } from "@/content/phonetics-course";
@@ -12,17 +13,17 @@ type SoundChartProps = {
   sounds: SoundLesson[];
 };
 
-const filters: Array<{ label: string; value: "all" | SoundGroup }> = [
-  { label: "All", value: "all" },
-  { label: "Consonants", value: "consonants" },
-  { label: "Vowels", value: "vowels" },
-];
-
 function getChartSpeechText(sound: SoundLesson) {
   return `Listen and repeat. ${sound.example.text}. ${sound.example.text}. Study this sound in the full lesson.`;
 }
 
 export function SoundChart({ sounds }: SoundChartProps) {
+  const t = useTranslations("Phonetics");
+  const filters: Array<{ label: string; value: "all" | SoundGroup }> = [
+    { label: t("all"), value: "all" },
+    { label: t("consonants"), value: "consonants" },
+    { label: t("vowels"), value: "vowels" },
+  ];
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState<"all" | SoundGroup>("all");
 
@@ -55,7 +56,7 @@ export function SoundChart({ sounds }: SoundChartProps) {
       <div className="paper-panel rounded-md p-4">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <label className="relative block">
-            <span className="sr-only">Search IPA symbols, sounds, or examples</span>
+            <span className="sr-only">{t("searchLabel")}</span>
             <Search
               aria-hidden="true"
               className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-secondary"
@@ -63,12 +64,12 @@ export function SoundChart({ sounds }: SoundChartProps) {
             <input
               className="premium-input min-h-12 pl-10"
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search IPA, examples, or spellings"
+              placeholder={t("searchPlaceholder")}
               type="search"
               value={query}
             />
           </label>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter sound chart">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("filterGroup")}>
             {filters.map((filter) => (
               <button
                 className={cn(
@@ -107,7 +108,7 @@ export function SoundChart({ sounds }: SoundChartProps) {
                     : "bg-accent-pale-red text-tertiary",
                 )}
               >
-                {sound.group === "consonants" ? "Consonant" : "Vowel"}
+                {sound.group === "consonants" ? t("consonantTag") : t("vowelTag")}
               </span>
             </div>
             <p className="muted-copy mt-4 text-sm leading-6">{sound.hint}</p>
@@ -122,7 +123,7 @@ export function SoundChart({ sounds }: SoundChartProps) {
                 className="button-tertiary text-sm"
                 href={`#sound-${sound.id}`}
               >
-                Study lesson
+                {t("studyLesson")}
                 <ArrowRight aria-hidden="true" className="size-4" />
               </a>
             </div>
@@ -132,7 +133,7 @@ export function SoundChart({ sounds }: SoundChartProps) {
 
       {filteredSounds.length === 0 ? (
         <p className="rounded-md border border-outline-variant/60 bg-white/70 p-4 text-sm text-secondary">
-          No sounds match that search yet.
+          {t("noMatches")}
         </p>
       ) : null}
     </div>

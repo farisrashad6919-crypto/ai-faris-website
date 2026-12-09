@@ -103,6 +103,17 @@
     "hideAnswer": "Cevabı gizle",
     "checkUnderstanding": "Anladığını kontrol et",
     "selfChecklist": "Kendi kendine çalışma listesi",
-    "studyLesson": "Dersi incele"
+    "studyLesson": "Dersi incele",
+    "printCourse": "Bu kursu yazdır",
+    "downloadRoutine": "Alıştırma programını indir",
+    "checklistProgress": "Bu cihazda {total} maddeden {completed} tamamlandı",
+    "resetChecklist": "{title} listesini sıfırla",
+    "answerLabel": "Cevap:",
+    "searchLabel": "IPA sembollerini, sesleri veya örnekleri ara",
+    "filterGroup": "Ses tablosunu filtrele",
+    "noMatches": "Bu aramayla eşleşen ses yok.",
+    "courseNav": "Kurs menüsü",
+    "showMore": "Daha fazla ses göster",
+    "showLess": "Daha az ses göster"
   }
 }
