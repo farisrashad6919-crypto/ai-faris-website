@@ -29,6 +29,7 @@ import { PracticeChecklist } from "@/components/phonetics/practice-checklist";
 import { QuizReveal } from "@/components/phonetics/quiz-reveal";
 import { getModuleExampleSpeechText } from "@/components/phonetics/lesson-utils";
 import { tr } from "@/content/phonetics-ar";
+import { copy } from "@/content/locale-copy";
 import { SoundChart } from "@/components/phonetics/sound-chart";
 import { SoundLessonList } from "@/components/phonetics/sound-lesson-card";
 import { FaqList } from "@/components/sections/faq-list";
@@ -95,19 +96,26 @@ function courseUrl(locale: Locale) {
 
 function getCourseStructuredData(locale: Locale) {
   const url = courseUrl(locale);
-  const description =
-    "Study American English phonetics for free with a complete self-study course covering IPA, consonants, vowels, syllables, stress, rhythm, intonation, connected speech, silent letters, -s endings, and -ed endings.";
+  const description = copy(
+    locale,
+    "Study American English phonetics for free with a complete self-study course covering IPA, consonants, vowels, syllables, stress, rhythm, intonation, connected speech, silent letters, -s endings, and -ed endings.",
+  );
+  const courseName = tr(
+    locale,
+    "Free American English Phonetics Course for ESL Learners",
+  );
+  const inLanguage = locale === "en" ? "en-US" : locale;
 
   return [
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "@id": `${url}#webpage`,
-      name: "Free American English Phonetics Course for ESL Learners",
+      name: courseName,
       description,
       url,
       isAccessibleForFree: true,
-      inLanguage: "en-US",
+      inLanguage,
       mainEntity: {
         "@id": `${url}#course`,
       },
@@ -116,11 +124,11 @@ function getCourseStructuredData(locale: Locale) {
       "@context": "https://schema.org",
       "@type": "Course",
       "@id": `${url}#course`,
-      name: "Free American English Phonetics Course for ESL Learners",
+      name: courseName,
       description,
       url,
       isAccessibleForFree: true,
-      inLanguage: "en-US",
+      inLanguage,
       provider: {
         "@type": "Person",
         name: siteConfig.brandName,
