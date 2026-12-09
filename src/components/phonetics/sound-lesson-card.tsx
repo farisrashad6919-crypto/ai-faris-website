@@ -107,6 +107,7 @@ export function LessonDetail({
 
 export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
   const t = useTranslations("Phonetics");
+  const hints = useTranslations("PhoneticsHints");
   const lessonWords = getExpandedWords(sound);
   const lessonPairs = getExpandedMinimalPairs(sound);
   const lessonSentences = getPracticeSentences(sound);
@@ -146,7 +147,7 @@ export function SoundLessonCard({ sound }: { sound: SoundLesson }) {
           </div>
           <h3 className="mt-4 text-3xl">{sound.title}</h3>
           <p className="muted-copy mt-3 max-w-2xl text-base leading-7">
-            {sound.hint}
+            {hints(sound.id as never)}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <AudioButton
