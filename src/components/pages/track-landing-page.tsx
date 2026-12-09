@@ -13,6 +13,7 @@ import {
 
 import { ContactForm } from "@/components/contact/contact-form";
 import { FutureExpansionGrid } from "@/components/sections/future-expansion-grid";
+import { MarkingProof } from "@/components/sections/marking-proof";
 import { ProofMediaGrid } from "@/components/sections/proof-media-grid";
 import { ReviewProofGrid } from "@/components/sections/review-proof-grid";
 import { SectionShell } from "@/components/sections/section-shell";
@@ -156,6 +157,8 @@ export function TrackLandingPage({ locale, track }: TrackLandingPageProps) {
           </Reveal>
         </div>
       </section>
+
+      {track.id === "ielts" ? <MarkingProof locale={locale} /> : null}
 
       <SectionShell
         className="section-space-sm bg-surface-container-low/65"
