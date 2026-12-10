@@ -46,8 +46,8 @@ export type ProofMediaItem = {
   id: string;
   trackIds: TrackId[];
   src: string;
-  alt: string;
-  caption: string;
+  alt: LocalizedText;
+  caption: LocalizedText;
 };
 
 export type FutureItem = {

@@ -48,7 +48,7 @@ export function ThankYouPage({ locale }: { locale: Locale }) {
             "You can keep exploring programs, reviews, and resources while the next training opportunities are prepared.",
           ].map((item, index) => (
             <Reveal className="paper-panel rounded-md p-6" delay={index * 0.05} key={item}>
-              <p className="eyebrow">0{index + 1}</p>
+              <p className="eyebrow eyebrow-micro">0{index + 1}</p>
               <p className="mt-4 text-base leading-7 text-primary">{t(item)}</p>
             </Reveal>
           ))}

@@ -150,7 +150,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <div className="grid gap-5 lg:grid-cols-3 lg:items-start">
           {primaryTrack ? (
             <Reveal className="paper-panel motion-card track-card flex h-full flex-col rounded-md p-6 lg:col-span-2 lg:p-8">
-              <p className="eyebrow eyebrow-card">{copy(locale, primaryTrack.eyebrow)}</p>
+              <p className="eyebrow eyebrow-card eyebrow-card--wide">{copy(locale, primaryTrack.eyebrow)}</p>
               <h2 className="mt-3 text-3xl">{copy(locale, primaryTrack.shortTitle)}</h2>
               <p className="muted-copy mt-3 max-w-2xl text-base leading-7">
                 {copy(locale, primaryTrack.description)}

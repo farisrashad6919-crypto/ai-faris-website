@@ -118,7 +118,7 @@ export async function ServicesPage({ locale }: { locale: Locale }) {
         <div className="grid gap-4 md:grid-cols-3">
           {services.process.steps.map((step, index) => (
             <Reveal className="paper-panel rounded-lg p-6" delay={index * 0.06} key={step.title}>
-              <p className="eyebrow">0{index + 1}</p>
+              <p className="eyebrow eyebrow-micro">0{index + 1}</p>
               <h3 className="mt-3 text-2xl">{step.title}</h3>
               <p className="muted-copy mt-3 text-base leading-7">
                 {step.description}

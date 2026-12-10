@@ -90,7 +90,7 @@ export function MobileNav({
           >
             <div className="mb-8 flex items-center justify-between gap-4">
               <div>
-                <p className="eyebrow">{copy(locale, "Menu")}</p>
+                <p className="eyebrow eyebrow-micro">{copy(locale, "Menu")}</p>
                 <p className="mt-2 font-display text-2xl text-primary">
                   {copy(locale, "Choose your path")}
                 </p>

@@ -118,7 +118,7 @@ export function ContactForm({
       />
 
       <div className="mb-6 space-y-3">
-        <p className="eyebrow">{t("title")}</p>
+        <p className="eyebrow eyebrow-micro">{t("title")}</p>
         <p className="muted-copy max-w-2xl text-sm leading-6">
           {t("description")}
         </p>
