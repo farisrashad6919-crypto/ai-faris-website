@@ -23,7 +23,7 @@ export function ServiceCard({
     <article className="paper-panel flex h-full flex-col justify-between rounded-lg p-6">
       <div className="space-y-4">
         <div className="space-y-2">
-          <p className="eyebrow">{audience}</p>
+          <p className="eyebrow eyebrow-micro">{audience}</p>
           <h3 className="text-2xl">{title}</h3>
         </div>
         <p className="muted-copy text-base leading-7">{description}</p>

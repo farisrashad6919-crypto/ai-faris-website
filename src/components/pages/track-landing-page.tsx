@@ -291,7 +291,7 @@ export function TrackLandingPage({ locale, track }: TrackLandingPageProps) {
         <div className="grid gap-4 md:grid-cols-3">
           {uiCopy.whatNext.items.map((item, index) => (
             <Reveal className="paper-panel rounded-md p-6" delay={index * 0.05} key={item.en}>
-              <p className="eyebrow">0{index + 1}</p>
+              <p className="eyebrow eyebrow-micro">0{index + 1}</p>
               <p className="mt-4 text-base leading-7 text-primary">
                 {copy(locale, item)}
               </p>

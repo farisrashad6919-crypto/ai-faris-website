@@ -33,9 +33,9 @@ const colors = {
 
 const heroImage = "images/landing/portraits/hero-faris-main.jpg";
 const classImages = [
-  "images/landing/classes/class-ielts-test-prep-01-zoom.png",
-  "images/landing/classes/class-business-english-01-zoom.png",
-  "images/landing/classes/class-general-english-adults-teens-02.png",
+  "images/faris-teaching-zoom-01.png",
+  "images/faris-teaching-zoom-03.png",
+  "images/faris-workspace-02.webp",
 ];
 
 const tracks = [

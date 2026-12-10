@@ -17,7 +17,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
       <div className="container-shell overflow-hidden rounded-lg bg-primary px-6 py-8 text-surface-container-lowest shadow-glow md:px-10">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="space-y-5">
-            <p className="eyebrow text-tertiary-fixed">{t("eyebrow")}</p>
+            <p className="eyebrow eyebrow-micro text-tertiary-fixed">{t("eyebrow")}</p>
             <Link
               className="block max-w-2xl font-display text-4xl text-surface-container-lowest md:text-5xl"
               href="/"
