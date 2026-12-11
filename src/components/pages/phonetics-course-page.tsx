@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import {
@@ -465,14 +464,6 @@ export async function PhoneticsCoursePage({ locale }: { locale: Locale }) {
         className="relative min-h-[78svh] overflow-hidden bg-primary py-24 text-surface-container-lowest md:py-28"
         id="course-top"
       >
-        <Image
-          alt="Faris Rashad at his desk with a headset, ready for a live pronunciation lesson"
-          className="object-cover object-[24%_18%] md:object-[38%_center]"
-          fill
-          priority
-          sizes="100vw"
-          src="/images/landing/classes/class-live-lesson-faris-01.jpg"
-        />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,27,63,0.92),rgba(10,27,63,0.72)_43%,rgba(10,27,63,0.22)_78%,rgba(10,27,63,0.48)),linear-gradient(180deg,rgba(10,27,63,0.22),rgba(10,27,63,0.78))]"
