@@ -466,13 +466,13 @@ export async function PhoneticsCoursePage({ locale }: { locale: Locale }) {
         id="course-top"
       >
         <Image
-          alt="Faris Rashad teaching American English pronunciation with speech sound graphics"
+          alt="Faris Rashad at his desk with a headset, ready for a live pronunciation lesson"
           className="object-cover"
           fill
           priority
           sizes="100vw"
-          src="/images/video-thumb-pronunciation-01.jpg"
-          style={{ objectPosition: "60% center" }}
+          src="/images/landing/classes/class-live-lesson-faris-01.jpg"
+          style={{ objectPosition: "36% center" }}
         />
         <div
           aria-hidden="true"
