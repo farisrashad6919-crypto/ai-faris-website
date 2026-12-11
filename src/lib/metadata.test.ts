@@ -33,6 +33,6 @@ describe("metadata helpers", () => {
     const metadata = await getPageMetadata("en", "ielts");
     const images = metadata.openGraph?.images;
 
-    expect(JSON.stringify(images)).toContain("og-ielts-test-prep.jpg");
+    expect(JSON.stringify(images)).toContain("og-ielts-test-prep-v2.jpg");
   });
 });
