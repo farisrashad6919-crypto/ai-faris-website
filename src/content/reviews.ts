@@ -7,7 +7,7 @@ export const reviews: ReviewItem[] = [
   {
     id: "review-business-01",
     trackIds: ["business"],
-    screenshot: reviewPath("review-business-01.png"),
+    screenshot: reviewPath("review-business-01-initial.png"),
     reviewer: "Madeline",
     country: "Belgium",
     date: "1 year ago",
@@ -127,7 +127,7 @@ export const reviews: ReviewItem[] = [
   {
     id: "review-speaking-confidence-01",
     trackIds: ["general"],
-    screenshot: reviewPath("review-speaking-confidence-01.png"),
+    screenshot: reviewPath("review-speaking-confidence-01-initial.png"),
     reviewer: "Mohammed",
     country: "Saudi Arabia",
     date: "7 months ago",
@@ -167,7 +167,7 @@ export const reviews: ReviewItem[] = [
   {
     id: "review-ielts-02",
     trackIds: ["ielts"],
-    screenshot: reviewPath("review-ielts-02.png"),
+    screenshot: reviewPath("review-ielts-02-initial.png"),
     reviewer: "Omar",
     country: "Saudi Arabia",
     date: "7 months ago",
