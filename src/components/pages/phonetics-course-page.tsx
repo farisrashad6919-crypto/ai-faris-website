@@ -467,12 +467,11 @@ export async function PhoneticsCoursePage({ locale }: { locale: Locale }) {
       >
         <Image
           alt="Faris Rashad at his desk with a headset, ready for a live pronunciation lesson"
-          className="object-cover"
+          className="object-cover object-[24%_18%] md:object-[38%_center]"
           fill
           priority
           sizes="100vw"
           src="/images/landing/classes/class-live-lesson-faris-01.jpg"
-          style={{ objectPosition: "36% center" }}
         />
         <div
           aria-hidden="true"
