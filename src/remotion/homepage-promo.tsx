@@ -33,9 +33,9 @@ const colors = {
 
 const heroImage = "images/landing/portraits/hero-faris-main.jpg";
 const classImages = [
-  "images/faris-teaching-zoom-01.png",
-  "images/faris-teaching-zoom-03.png",
-  "images/faris-workspace-02.webp",
+  "images/landing/classes/class-live-lesson-faris-01.jpg",
+  "images/landing/classes/class-lesson-prep-faris-01.jpg",
+  "images/landing/classes/class-teaching-desk-faris-01.jpg",
 ];
 
 const tracks = [
@@ -571,11 +571,6 @@ function ProofScene() {
             index={2}
             src={classImages[2]}
             style={{ bottom: 38, height: 310, left: 0, width: 500 }}
-          />
-          <ClassImage
-            index={3}
-            src={classImages[3]}
-            style={{ bottom: 0, height: 280, right: 78, width: 420 }}
           />
         </div>
       </div>
