@@ -11,6 +11,9 @@ export function ProofMediaGrid({
   items: ProofMediaItem[];
   locale: Locale;
 }) {
+  const sizes =
+    items.length === 3 ? "(max-width: 1024px) 100vw, 33vw" : "(max-width: 1024px) 100vw, 50vw";
+
   return (
     <div className={items.length === 3 ? "grid gap-5 lg:grid-cols-3" : "grid gap-5 lg:grid-cols-2"}>
       {items.map((item) => (
@@ -20,7 +23,7 @@ export function ProofMediaGrid({
               alt={copy(locale, item.alt)}
               className="object-cover"
               fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes={sizes}
               src={item.src}
             />
           </div>
