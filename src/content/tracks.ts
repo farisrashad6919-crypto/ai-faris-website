@@ -83,7 +83,7 @@ export const tracks: TrackContent[] = [
       { question: "Do you help with writing?", answer: "Yes. Writing can be trained through structure, idea development, grammar correction, and task-specific feedback." },
       { question: "Is this suitable for serious teen candidates?", answer: "Yes, if the learner is ready for consistent practice and clear feedback." },
     ],
-    ogImage: "/images/landing/og/og-ielts-test-prep.jpg",
+    ogImage: "/images/landing/og/og-ielts-test-prep-v2.jpg",
     seo: {
       title: text("IELTS Test Prep with Faris Rashad | Speaking, Writing, Band Strategy"),
       description: text("Premium IELTS preparation with structured feedback for speaking, writing, vocabulary, grammar, and confident exam performance."),
@@ -245,7 +245,7 @@ export const tracks: TrackContent[] = [
       { question: "Can teenagers join?", answer: "Yes. Serious teenagers can benefit from structure, confidence-building, and speaking practice." },
       { question: "Will lessons include grammar?", answer: "Yes, but grammar is connected to speaking and real use rather than isolated theory." },
     ],
-    ogImage: "/images/landing/og/og-general-english.jpg",
+    ogImage: "/images/landing/og/og-general-english-v2.jpg",
     seo: {
       title: text("General English for Adults and Teenagers | Faris Rashad"),
       description: text("Warm, structured General English training for speaking, grammar, vocabulary, pronunciation, and confidence."),
