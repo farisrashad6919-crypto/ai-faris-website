@@ -85,7 +85,7 @@ export const staticRoutes: SiteRoute[] = [
       "English pronunciation self-study",
       "free pronunciation course",
     ],
-    ogImage: "/images/video-thumb-pronunciation-01.jpg",
+    ogImage: "/images/landing/classes/class-live-lesson-faris-01.jpg",
   },
   {
     key: "placementTest",
