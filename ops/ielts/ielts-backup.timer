@@ -1,0 +1,9 @@
+[Unit]
+Description=Take a daily encrypted IELTS backup
+
+[Timer]
+OnCalendar=*-*-* 02:30:00 Africa/Cairo
+Persistent=true
+
+[Install]
+WantedBy=timers.target
