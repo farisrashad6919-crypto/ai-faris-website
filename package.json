@@ -11,6 +11,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.8.0",
     "next": "16.5.1",
@@ -24,6 +26,7 @@
     "baseline-browser-mapping": "^2.11.43"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
     "@remotion/cli": "^4.0.454",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^6.9.1",
