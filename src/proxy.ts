@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { isValidLocale, routing, type Locale } from "@/i18n/routing";
+import { refreshPortalSession } from "@/features/ielts/session-proxy";
 
 function detectLocale(request: NextRequest): Locale {
   const header = request.headers.get("accept-language");
@@ -26,6 +27,7 @@ function detectLocale(request: NextRequest): Locale {
 }
 
 export default function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === "/ielts" || request.nextUrl.pathname.startsWith("/ielts/")) return refreshPortalSession(request);
   const { pathname, search } = request.nextUrl;
   const localeMatch = routing.locales.find(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
