@@ -14,7 +14,7 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const locale = await resolveLocale(params);
-  return getPageMetadata(locale, "thankYou");
+  return { ...(await getPageMetadata(locale, "thankYou")), robots: { index: false } };
 }
 
 export default async function ThankYouRoute({ params }: PageProps) {

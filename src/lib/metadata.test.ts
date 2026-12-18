@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import sitemap from "@/app/sitemap";
 import { locales } from "@/i18n/routing";
 import { getLanguageAlternates, getPageMetadata } from "@/lib/metadata";
 
@@ -27,6 +28,22 @@ describe("metadata helpers", () => {
       "https://farisrashad.com/ar/contact",
     );
     expect(metadata.openGraph?.locale).toBe("ar");
+  });
+
+  it("serves a title and description for the tense quiz in each locale", async () => {
+    const entries = await Promise.all(locales.map((locale) => getPageMetadata(locale, "placementTest")));
+    expect(new Set(entries.map(({ title }) => title)).size).toBe(locales.length);
+    expect(new Set(entries.map(({ description }) => description)).size).toBe(locales.length);
+    expect((await getPageMetadata("ar", "placementTest")).title).toContain("الأزمنة");
+    expect((await getPageMetadata("en", "placementTest")).title).toBe("English Tense Mastery Test | Faris Rashad");
+  });
+
+  it("keeps the tense quiz in the sitemap and leaves out the form receipt for every locale", () => {
+    const urls = new Set(sitemap().map(({ url }) => url));
+    for (const locale of locales) {
+      expect(urls.has(`https://farisrashad.com/${locale}/placement-test`)).toBe(true);
+      expect(urls.has(`https://farisrashad.com/${locale}/thank-you`)).toBe(false);
+    }
   });
 
   it("uses per-track Open Graph images", async () => {
