@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 import { locales } from "@/i18n/routing";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return siteRoutes.flatMap((route) =>
+  return siteRoutes.filter((route) => route.key !== "thankYou").flatMap((route) =>
     locales.map((locale) => ({
       url: new URL(
         `/${locale}${route.path === "/" ? "" : route.path}`,
