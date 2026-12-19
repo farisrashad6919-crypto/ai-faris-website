@@ -38,7 +38,7 @@ export function MarkingPage({ locale }: { locale: Locale }) {
           </div>
         }
         description="Your writing is marked the way the exam marks it: four criteria, a band on each, and a reason you can act on. Speaking is marked live in a lesson, because it has to be heard."
-        eyebrow="Step 5 of the journey"
+        eyebrow="Step 4 of the journey"
         title="Writing marked, properly"
       />
 

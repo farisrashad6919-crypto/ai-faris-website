@@ -66,7 +66,7 @@ export function ResourcesIelts({ locale }: { locale: Locale }) {
           </div>
         }
         description="Practice chosen by the skill that is costing you marks, not by what happens to be on the shelf. Everything here is free, and what is not ready yet is listed as not ready."
-        eyebrow="Step 4 of the journey"
+        eyebrow="Step 3 of the journey"
         title="Practice that fits your gaps"
       />
 
