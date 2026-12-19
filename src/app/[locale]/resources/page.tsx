@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 import { ResourcesIelts } from "@/components/pages/resources-ielts";
 import { ResourcesPage } from "@/components/pages/resources-page";
 import { resolveLocale } from "@/lib/locale";
+import { englishMetadata, withEnglishCopy } from "@/lib/english-metadata";
 import { getPageMetadata } from "@/lib/metadata";
 
 type PageProps = {
@@ -15,7 +16,8 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const locale = await resolveLocale(params);
-  return getPageMetadata(locale, "resources");
+  const metadata = await getPageMetadata(locale, "resources");
+  return locale === "en" ? withEnglishCopy(metadata, englishMetadata.resources) : metadata;
 }
 
 export default async function ResourcesRoute({ params }: PageProps) {
