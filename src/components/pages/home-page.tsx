@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import { FutureExpansionGrid } from "@/components/sections/future-expansion-grid";
+import { HomeJourney } from "@/components/pages/home-journey";
 import { MarkingProof } from "@/components/sections/marking-proof";
 import { ProofMediaGrid } from "@/components/sections/proof-media-grid";
 import { ReviewProofGrid } from "@/components/sections/review-proof-grid";
@@ -146,46 +147,50 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <SectionShell title={t("Three focused ways to work together")}>
-        <div className="grid gap-5 lg:grid-cols-3 lg:items-start">
-          {primaryTrack ? (
-            <Reveal className="paper-panel motion-card track-card flex h-full flex-col rounded-md p-6 lg:col-span-2 lg:p-8">
-              <p className="eyebrow eyebrow-card eyebrow-card--wide">{copy(locale, primaryTrack.eyebrow)}</p>
-              <h2 className="mt-3 text-3xl">{copy(locale, primaryTrack.shortTitle)}</h2>
-              <p className="muted-copy mt-3 max-w-2xl text-base leading-7">
-                {copy(locale, primaryTrack.description)}
-              </p>
-              <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-                {primaryTrack.curriculum.slice(0, 4).map((item) => (
-                  <li className="flex items-start gap-2 text-sm leading-6 text-primary" key={item}>
-                    <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-tertiary" />
-                    {copy(locale, item)}
-                  </li>
-                ))}
-              </ul>
-              <ButtonLink className="mt-6 self-start lg:mt-auto" href={`/programs/${primaryTrack.slug}`} variant="tertiary">
-                {t("View track")}
-                <ArrowRight className="size-4" />
-              </ButtonLink>
-            </Reveal>
-          ) : null}
-          <div className="grid gap-5">
-            {secondaryTracks.map((track, index) => (
-              <Reveal className="paper-panel motion-card track-card rounded-md p-6" delay={(index + 1) * 0.04} key={track.id}>
-                <p className="eyebrow eyebrow-card">{copy(locale, track.eyebrow)}</p>
-                <h2 className="mt-2 text-xl">{copy(locale, track.shortTitle)}</h2>
-                <p className="muted-copy mt-2 text-sm leading-6">
-                  {copy(locale, track.description)}
+      {locale === "en" ? (
+        <HomeJourney locale={locale} />
+      ) : (
+        <SectionShell title={t("Three focused ways to work together")}>
+          <div className="grid gap-5 lg:grid-cols-3 lg:items-start">
+            {primaryTrack ? (
+              <Reveal className="paper-panel motion-card track-card flex h-full flex-col rounded-md p-6 lg:col-span-2 lg:p-8">
+                <p className="eyebrow eyebrow-card eyebrow-card--wide">{copy(locale, primaryTrack.eyebrow)}</p>
+                <h2 className="mt-3 text-3xl">{copy(locale, primaryTrack.shortTitle)}</h2>
+                <p className="muted-copy mt-3 max-w-2xl text-base leading-7">
+                  {copy(locale, primaryTrack.description)}
                 </p>
-                <ButtonLink className="mt-4" href={`/programs/${track.slug}`} variant="tertiary">
+                <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                  {primaryTrack.curriculum.slice(0, 4).map((item) => (
+                    <li className="flex items-start gap-2 text-sm leading-6 text-primary" key={item}>
+                      <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-tertiary" />
+                      {copy(locale, item)}
+                    </li>
+                  ))}
+                </ul>
+                <ButtonLink className="mt-6 self-start lg:mt-auto" href={`/programs/${primaryTrack.slug}`} variant="tertiary">
                   {t("View track")}
                   <ArrowRight className="size-4" />
                 </ButtonLink>
               </Reveal>
-            ))}
+            ) : null}
+            <div className="grid gap-5">
+              {secondaryTracks.map((track, index) => (
+                <Reveal className="paper-panel motion-card track-card rounded-md p-6" delay={(index + 1) * 0.04} key={track.id}>
+                  <p className="eyebrow eyebrow-card">{copy(locale, track.eyebrow)}</p>
+                  <h2 className="mt-2 text-xl">{copy(locale, track.shortTitle)}</h2>
+                  <p className="muted-copy mt-2 text-sm leading-6">
+                    {copy(locale, track.description)}
+                  </p>
+                  <ButtonLink className="mt-4" href={`/programs/${track.slug}`} variant="tertiary">
+                    {t("View track")}
+                    <ArrowRight className="size-4" />
+                  </ButtonLink>
+                </Reveal>
+              ))}
+            </div>
           </div>
-        </div>
-      </SectionShell>
+        </SectionShell>
+      )}
 
       <MarkingProof locale={locale} />
 
