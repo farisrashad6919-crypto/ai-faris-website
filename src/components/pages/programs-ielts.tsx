@@ -51,7 +51,7 @@ export function ProgramsIelts({ locale }: { locale: Locale }) {
             { title: "2. Your plan", body: "Target band, exam date, weeks available, and what to do this week." },
             { title: "3. Practice that fits", body: "Exercises chosen from the question types your own answers got wrong." },
             { title: "4. Writing marked properly", body: "Task 1 and Task 2, banded on all four criteria, with a reason for each." },
-            { title: "5. Speaking with feedback", body: "Part 1, 2 and 3, with the fluency, vocabulary, grammar and pronunciation notes that move a band." },
+            { title: "5. Speaking, marked live", body: "Part 1, 2 and 3 in a lesson, with the fluency, vocabulary, grammar and pronunciation notes that move a band. Speaking is marked by me while we talk, not on this site." },
             { title: "6. Progress you can see", body: "Your band history by criterion, so the next lesson is about the weakest one." },
           ].map((item) => (
             <div className="paper-panel rounded-lg p-5 md:p-6" key={item.title}>
