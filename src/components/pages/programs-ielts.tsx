@@ -42,9 +42,9 @@ export function ProgramsIelts({ locale }: { locale: Locale }) {
 
       <SectionShell
         className="bg-surface-container-low/65"
-        description="What the programme actually gives you, in the order you use it."
+        description="In the order you use it, from the free check to the progress you can see."
         eyebrow="Inside the programme"
-        title="Six steps, one teacher"
+        title="What the programme gives you"
       >
         <div className="grid gap-5 md:grid-cols-2">
           {[
