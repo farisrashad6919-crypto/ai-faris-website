@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, MessageSquare, PenLine, TrendingUp } from "lu
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionShell } from "@/components/sections/section-shell";
 import { ButtonLink } from "@/components/ui/button-link";
+import { diagnosticOpen } from "@/config/ielts";
 import { getBookingHref } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 
@@ -20,10 +21,12 @@ export function MarkingPage({ locale }: { locale: Locale }) {
         actions={
           <>
             <ButtonLink href={getBookingHref(locale)}>Book a lesson on Preply</ButtonLink>
-            <ButtonLink href="/ielts-diagnostic" variant="secondary">
-              Start with the free check
-              <ArrowRight className="size-4" />
-            </ButtonLink>
+            {diagnosticOpen ? (
+              <ButtonLink href="/ielts-diagnostic" variant="secondary">
+                Start with the free check
+                <ArrowRight className="size-4" />
+              </ButtonLink>
+            ) : null}
           </>
         }
         aside={

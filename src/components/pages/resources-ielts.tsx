@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, Headphones, Mic, PenLine, SpellCheck } from "luci
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionShell } from "@/components/sections/section-shell";
 import { ButtonLink } from "@/components/ui/button-link";
+import { diagnosticOpen } from "@/config/ielts";
 import { getBookingHref } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 
@@ -17,7 +18,7 @@ const skills = [
     icon: BookOpen,
     name: "Reading",
     body: "Timed sections, then a review of every wrong answer by question type: True/False/Not Given, matching headings, summary completion. Each one needs a different method.",
-    action: { label: "Free reading check", href: "/ielts-diagnostic" },
+    action: diagnosticOpen ? { label: "Free reading check", href: "/ielts-diagnostic" } : null,
   },
   {
     icon: PenLine,
@@ -45,10 +46,12 @@ export function ResourcesIelts({ locale }: { locale: Locale }) {
       <PageHero
         actions={
           <>
-            <ButtonLink href="/ielts-diagnostic">
-              Free reading check
-              <ArrowRight className="size-4" />
-            </ButtonLink>
+            {diagnosticOpen ? (
+              <ButtonLink href="/ielts-diagnostic">
+                Free reading check
+                <ArrowRight className="size-4" />
+              </ButtonLink>
+            ) : null}
             <ButtonLink href={getBookingHref(locale)} variant="secondary">Book a lesson on Preply</ButtonLink>
           </>
         }

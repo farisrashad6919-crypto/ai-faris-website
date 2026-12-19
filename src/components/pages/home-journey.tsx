@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, Compass, LineChart, P
 import { SectionShell } from "@/components/sections/section-shell";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
+import { diagnosticOpen } from "@/config/ielts";
 import { getBookingHref } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 
@@ -16,7 +17,7 @@ const steps = [
     icon: Compass,
     title: "Find where you are",
     body: "Take the free reading and listening check. You get raw marks, the question types you missed, and what to practise first. No band, because a short quiz cannot give you one honestly.",
-    href: "/ielts-diagnostic",
+    href: diagnosticOpen ? "/ielts-diagnostic" : null,
     cta: "Take the free check",
   },
   {

@@ -4,6 +4,7 @@ import { PlanBuilder } from "@/components/pages/plan-builder";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionShell } from "@/components/sections/section-shell";
 import { ButtonLink } from "@/components/ui/button-link";
+import { diagnosticOpen } from "@/config/ielts";
 import { getBookingHref } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 
@@ -14,10 +15,12 @@ export function PlanPage({ locale }: { locale: Locale }) {
         actions={
           <>
             <ButtonLink href="#plan">Build a plan sketch</ButtonLink>
-            <ButtonLink href="/ielts-diagnostic" variant="secondary">
-              Start with the free check
-              <ArrowRight className="size-4" />
-            </ButtonLink>
+            {diagnosticOpen ? (
+              <ButtonLink href="/ielts-diagnostic" variant="secondary">
+                Start with the free check
+                <ArrowRight className="size-4" />
+              </ButtonLink>
+            ) : null}
           </>
         }
         aside={
