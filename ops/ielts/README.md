@@ -1,12 +1,12 @@
 # IELTS portal: pilot setup and recovery
 
-Draft branch only. No mailing provider, hosted database, backup schedule, or enrolment has been activated. Public routes and redirects are unchanged. Use synthetic data until the hosted checks pass.
+Draft branch only. No mailing provider, hosted database, backup schedule, or enrolment has been activated. Public routes and redirects are unchanged. Use synthetic data until the hosted checks pass. Owner setup for a fresh project is in `SUPABASE-SETUP.md`.
 
 ## Database and student access
 
 - Apply versioned migrations to a fresh Supabase Free project. Preserve `ielts_private` as unexposed. Keep public sign-up turned off. Only enrolled accounts can enter, and the app uses a publishable key with the signed-in user's session; never give it a service key. Create Faris's account and tutor membership manually first, and verify a different login cannot see his queue. The first branch provides password sign-in for existing accounts. Add and test one-time invite, password setup/reset, and tutor-side enrolment before real students.
 - Writing submissions are immutable and the database computes word count. A retry sends the same request ID, and only its owner can get the same receipt. The first screen has no durable essay drafts: the student must keep a copy until Faris receives the submission. Add durable drafts before the pilot. The browser intentionally does not store essays on shared devices.
-- A practice event may be read by the student or tutor, but practice writes are deferred until there's a trusted grader. Build the marking desk next. Approved assessment values drive progress directly; no extra history copy. No track conversion, outside-media storage, or paid products in this setup.
+- A practice event may be read by the student or tutor, but practice writes are deferred until there's a trusted grader. The marking desk is the tutor's queue: unmarked submissions and drafts, oldest first, then four criteria with a reason each and a release the student sees at once. Releasing a mark opens the next submission. A released mark can be corrected; every change is kept in `ielts_private.mark_revisions` and the student sees the correction date rather than a silent change. Approved assessment values drive progress directly; no extra history copy. No track conversion, outside-media storage, or paid products in this setup.
 - The public, no-login diagnostic will not depend on this database. A grammar test gives a level and weak areas, not a valid IELTS band. A published mock mark is an estimate, not an official test result.
 
 ## Free sign-in mail: Brevo SMTP

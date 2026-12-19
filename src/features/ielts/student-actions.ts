@@ -16,7 +16,8 @@ export async function signIn(_previous: FormResult, form: FormData): Promise<For
   if (!client) return { message: "The student area is not ready yet." };
   const { error } = await client.auth.signInWithPassword(credentials.data);
   if (error) return { message: "Could not sign in. Check your email and password, then try again." };
-  redirect("/ielts/portal");
+  const { data: isTutor } = await client.rpc("ielts_is_tutor");
+  redirect(isTutor === true ? "/ielts/tutor" : "/ielts/portal");
 }
 
 export async function signOut() {

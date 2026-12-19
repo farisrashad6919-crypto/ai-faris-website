@@ -2,10 +2,12 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
+import { isPublishableKey } from "./keys";
+
 export function portalConfig() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  return url && key?.startsWith("sb_publishable_") ? { url, key } : null;
+  return url && isPublishableKey(key) ? { url, key: key as string } : null;
 }
 
 export async function portalClient() {
@@ -21,6 +23,17 @@ export async function portalClient() {
       },
     },
   });
+}
+
+export async function portalTutor() {
+  const client = await portalClient();
+  if (!client) return { state: "offline" } as const;
+  const result = await client.auth.getClaims();
+  if (!result.data?.claims?.sub) redirect("/ielts/login");
+  const { data: isTutor, error } = await client.rpc("ielts_is_tutor");
+  if (error) return { state: "offline" } as const;
+  if (isTutor !== true) return { state: "not-tutor" } as const;
+  return { state: "ready", client, accountId: result.data.claims.sub } as const;
 }
 
 export async function portalStudent() {
