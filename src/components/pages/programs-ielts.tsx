@@ -3,6 +3,7 @@ import { ArrowRight, Target } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionShell } from "@/components/sections/section-shell";
 import { ButtonLink } from "@/components/ui/button-link";
+import { Link } from "@/i18n/navigation";
 import { getBookingHref } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 
@@ -84,10 +85,10 @@ export function ProgramsIelts({ locale }: { locale: Locale }) {
         <ul className="grid gap-3">
           {alsoAvailable.map((item) => (
             <li key={item.href}>
-              <a className="paper-panel flex flex-wrap items-baseline justify-between gap-2 rounded-lg p-4" href={item.href}>
+              <Link className="paper-panel flex flex-wrap items-baseline justify-between gap-2 rounded-lg p-4" href={item.href}>
                 <span className="text-lg">{item.title}</span>
                 <span className="muted-copy text-sm">{item.body}</span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
