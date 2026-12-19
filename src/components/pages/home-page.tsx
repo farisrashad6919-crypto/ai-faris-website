@@ -321,7 +321,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   {t("Start with the English path that actually fits.")}
                 </h2>
                 <p className="mt-4 max-w-2xl text-base leading-7 text-surface-container-lowest/78">
-                  {t("Book now on Preply or choose a track page and register your interest in upcoming resources and training.")}
+                  {t(locale === "en" ? "Book now on Preply, or tell me where you are stuck and we will start there." : "Book now on Preply or choose a track page and register your interest in upcoming resources and training.")}
                 </p>
               </div>
               <div className="flex flex-wrap gap-4">

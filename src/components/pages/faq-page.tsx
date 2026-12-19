@@ -44,7 +44,7 @@ export function FaqPage({ locale }: { locale: Locale }) {
         }
         description={t("Answers about booking, inquiries, real class moments, and the three English training tracks.")}
         eyebrow={t("FAQ")}
-        title={t("Questions before you choose a track")}
+        title={t(locale === "en" ? "Questions before you start" : "Questions before you choose a track")}
       />
 
       <SectionShell
