@@ -14,7 +14,11 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const locale = await resolveLocale(params);
-  return getPageMetadata(locale, "faq");
+  const metadata = await getPageMetadata(locale, "faq");
+  // English copy only: the other locales keep the description they already have.
+  return locale === "en"
+    ? { ...metadata, description: "Answers about booking, how marking works, and what the lessons are like." }
+    : metadata;
 }
 
 export default async function FaqRoute({ params }: PageProps) {

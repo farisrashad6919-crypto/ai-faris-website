@@ -19,7 +19,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
     { href: "/resources", label: t("resources") },
     { href: "/webinars", label: t("webinars") },
     { href: "/contact", label: t("contact") },
-  ];
+  ].filter((item) => locale !== "en" || item.href !== "/webinars");
 
   return (
     <header className="site-header sticky top-0 z-50 px-3 pt-3 md:px-4 md:pt-4">

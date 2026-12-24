@@ -8,6 +8,15 @@ import type { Locale } from "@/i18n/routing";
 import { ButtonLink } from "../ui/button-link";
 import { LocaleSwitcher } from "./locale-switcher";
 
+// English copy only for now: the other seven locales keep their own footer text
+// from the message catalogue until their translated copy exists.
+const englishFooter = {
+  summary:
+    "Faris Rashad English Trainer helps serious learners get the IELTS band they need, with their writing marked against the four criteria.",
+  note:
+    "Preply is the main booking destination. You can also send an inquiry about lessons, marking, or anything on this site.",
+};
+
 export async function SiteFooter({ locale }: { locale: Locale }) {
   const t = await getTranslations("Footer");
   const socialLinks = siteConfig.socialLinks;
@@ -26,7 +35,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               {siteConfig.brandName}
             </Link>
             <p className="max-w-2xl text-sm leading-7 text-surface-container-lowest/78 md:text-base">
-              {t("summary")}
+              {locale === "en" ? englishFooter.summary : t("summary")}
             </p>
           </div>
 
@@ -61,7 +70,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               </div>
             </div>
             <div className="space-y-2 text-sm text-surface-container-lowest/72">
-              <p>{t("note")}</p>
+              <p>{locale === "en" ? englishFooter.note : t("note")}</p>
               <p>
                 {t("copyright", { year: new Date().getFullYear().toString() })}
               </p>
