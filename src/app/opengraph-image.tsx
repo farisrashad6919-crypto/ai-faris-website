@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { siteConfig } from "@/config/site";
+import { getRouteByKey } from "@/content/routes";
 
 export const size = {
   width: 1200,
@@ -8,6 +8,17 @@ export const size = {
 };
 
 export const contentType = "image/png";
+
+const home = getRouteByKey("home");
+
+/*
+ * The card is the link preview for every page, so it has to say what the site
+ * now says. It reads the English home title and description instead of keeping
+ * its own copy, so the preview cannot drift from the metadata again. The search
+ * suffix after the pipe stays off the card.
+ */
+const headline = home.title.split("|")[0].trim();
+const description = home.description;
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -35,14 +46,14 @@ export default function OpenGraphImage() {
             textTransform: "uppercase",
           }}
         >
-          Premium English & Communication Training
+          CELTA · IELTS Academic 8.5
         </div>
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             gap: 18,
-            maxWidth: 860,
+            maxWidth: 900,
           }}
         >
           <div
@@ -52,7 +63,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.08,
             }}
           >
-            {siteConfig.brandName}
+            {headline}
           </div>
           <div
             style={{
@@ -63,8 +74,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.5,
             }}
           >
-            Elegant multilingual coaching for speaking confidence, business
-            communication, IELTS preparation, and articulate English presence.
+            {description}
           </div>
         </div>
       </div>
