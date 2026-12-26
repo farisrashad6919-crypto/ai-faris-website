@@ -33,3 +33,27 @@ export function withEnglishCopy(metadata: Metadata, copy: EnglishCopy): Metadata
       : metadata.twitter,
   };
 }
+
+/*
+ * The IELTS programme subpage kept its pre-reshape track name in the English
+ * title, share title and heading. English only: the other seven locales keep
+ * exactly the metadata and heading they have today.
+ */
+export const englishTrackCopy: Record<"ielts", { title: string; h1: string }> = {
+  ielts: {
+    title: "IELTS Preparation with Faris Rashad | Speaking, Writing, Band Strategy",
+    h1: "IELTS Preparation",
+  },
+};
+
+/** Swap only the English title, including the social cards. */
+export function withEnglishTitle(metadata: Metadata, title: string): Metadata {
+  return {
+    ...metadata,
+    title,
+    openGraph: metadata.openGraph
+      ? { ...metadata.openGraph, title }
+      : metadata.openGraph,
+    twitter: metadata.twitter ? { ...metadata.twitter, title } : metadata.twitter,
+  };
+}
