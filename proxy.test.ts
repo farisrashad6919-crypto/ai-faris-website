@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 
-import proxy from "./src/proxy";
+import proxy, { config } from "./src/proxy";
 
 describe("proxy locale negotiation", () => {
   it("redirects supported requested languages to their locale route", () => {
@@ -40,5 +40,16 @@ describe("proxy locale negotiation", () => {
       "https://example.com/en/reviews",
     );
     expect(results?.status).toBe(301);
+  });
+});
+
+describe("proxy matcher", () => {
+  it("lets the icon routes through instead of localizing them", () => {
+    const pattern = new RegExp(`^${config.matcher[1]}$`);
+
+    expect(pattern.test("/icon")).toBe(false);
+    expect(pattern.test("/apple-icon")).toBe(false);
+    expect(pattern.test("/opengraph-image")).toBe(false);
+    expect(pattern.test("/en/about")).toBe(true);
   });
 });
