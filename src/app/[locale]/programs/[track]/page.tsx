@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 
 import { TrackLandingPage } from "@/components/pages/track-landing-page";
 import { getTrackBySlug, tracks } from "@/content/tracks";
+import { englishTrackCopy, withEnglishTitle } from "@/lib/english-metadata";
 import { resolveLocale } from "@/lib/locale";
 import { getPageMetadata } from "@/lib/metadata";
 
@@ -27,7 +28,11 @@ export async function generateMetadata({
     return {};
   }
 
-  return getPageMetadata(locale, track.id);
+  const metadata = await getPageMetadata(locale, track.id);
+  const englishCopy =
+    locale === "en" && track.id === "ielts" ? englishTrackCopy.ielts : undefined;
+
+  return englishCopy ? withEnglishTitle(metadata, englishCopy.title) : metadata;
 }
 
 export default async function TrackRoute({ params }: PageProps) {
@@ -41,5 +46,10 @@ export default async function TrackRoute({ params }: PageProps) {
 
   setRequestLocale(locale);
 
-  return <TrackLandingPage locale={locale} track={track} />;
+  const content =
+    locale === "en" && track.id === "ielts"
+      ? { ...track, title: { ...track.title, en: englishTrackCopy.ielts.h1 } }
+      : track;
+
+  return <TrackLandingPage locale={locale} track={content} />;
 }
