@@ -1,0 +1,10 @@
+[Unit]
+Description=Encrypt a snapshot of Faris's IELTS database before saving it
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/faris-ielts/backup.env
+ExecStart=%h/.local/lib/faris-ielts/backup.sh
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
