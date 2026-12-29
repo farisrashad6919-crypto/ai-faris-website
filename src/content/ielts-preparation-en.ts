@@ -177,10 +177,23 @@ const englishIeltsInPreparation: Record<string, string> = {
     "In preparation, not live yet. A focused speaking session, marked live, once there is a date for it.",
 };
 
+/*
+ * The writing feedback card describes the marking page, which exists, so it
+ * gets the same "Open resource" link the tense test has.
+ */
+const englishIeltsDestination: Record<string, string> = {
+  "IELTS Writing Feedback": "/ielts-marking",
+};
+
 export function withEnglishIeltsPreparation(items: FutureItem[]): FutureItem[] {
   return items.map((item) => {
     const description = englishIeltsInPreparation[item.title];
+    const href = englishIeltsDestination[item.title];
 
-    return description ? { ...item, description } : item;
+    if (description) {
+      return { ...item, description };
+    }
+
+    return href ? { ...item, href } : item;
   });
 }
