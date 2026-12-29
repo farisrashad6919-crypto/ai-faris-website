@@ -4,8 +4,12 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
 import { TrackLandingPage } from "@/components/pages/track-landing-page";
+import {
+  englishIeltsJourney,
+  englishIeltsSeoDescription,
+} from "@/content/ielts-preparation-en";
 import { getTrackBySlug, tracks } from "@/content/tracks";
-import { englishTrackCopy, withEnglishTitle } from "@/lib/english-metadata";
+import { englishTrackCopy, withEnglishCopy } from "@/lib/english-metadata";
 import { resolveLocale } from "@/lib/locale";
 import { getPageMetadata } from "@/lib/metadata";
 
@@ -32,7 +36,12 @@ export async function generateMetadata({
   const englishCopy =
     locale === "en" && track.id === "ielts" ? englishTrackCopy.ielts : undefined;
 
-  return englishCopy ? withEnglishTitle(metadata, englishCopy.title) : metadata;
+  return englishCopy
+    ? withEnglishCopy(metadata, {
+        title: englishCopy.title,
+        description: englishIeltsSeoDescription,
+      })
+    : metadata;
 }
 
 export default async function TrackRoute({ params }: PageProps) {
@@ -48,7 +57,11 @@ export default async function TrackRoute({ params }: PageProps) {
 
   const content =
     locale === "en" && track.id === "ielts"
-      ? { ...track, title: { ...track.title, en: englishTrackCopy.ielts.h1 } }
+      ? {
+          ...track,
+          ...englishIeltsJourney,
+          title: { ...track.title, en: englishTrackCopy.ielts.h1 },
+        }
       : track;
 
   return <TrackLandingPage locale={locale} track={content} />;
