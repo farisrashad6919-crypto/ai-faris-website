@@ -7,6 +7,7 @@ import { TrackLandingPage } from "@/components/pages/track-landing-page";
 import {
   englishIeltsJourney,
   englishIeltsSeoDescription,
+  withEnglishIeltsPreparation,
 } from "@/content/ielts-preparation-en";
 import { getTrackBySlug, tracks } from "@/content/tracks";
 import { englishTrackCopy, withEnglishCopy } from "@/lib/english-metadata";
@@ -61,6 +62,7 @@ export default async function TrackRoute({ params }: PageProps) {
           ...track,
           ...englishIeltsJourney,
           title: { ...track.title, en: englishTrackCopy.ielts.h1 },
+          future: withEnglishIeltsPreparation(track.future),
         }
       : track;
 

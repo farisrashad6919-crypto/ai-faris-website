@@ -1,7 +1,7 @@
 import { diagnosticOpen } from "@/config/ielts";
 
 import { text } from "./locale-copy";
-import type { TrackContent } from "./types";
+import type { FutureItem, TrackContent } from "./types";
 
 /*
  * English copy for the IELTS programme page, written around one student on one
@@ -158,3 +158,29 @@ export const englishIeltsWhatNext = diagnosticOpen
 
 export const englishIeltsSeoDescription =
   "IELTS preparation, Academic and General Training: find where you are, set your band and your date, practise what costs you marks, and get your writing marked on the four criteria.";
+
+/*
+ * Four of the six resource cards on the page have nothing behind them: no page,
+ * no date, no file. They are marked as in preparation, the way the resources
+ * page already treats what is not written yet. The tense test links to a live
+ * page and the writing feedback card describes the marking page, so both are
+ * left alone.
+ */
+const englishIeltsInPreparation: Record<string, string> = {
+  "IELTS Mini Quizzes":
+    "In preparation, not live yet. Fast practice for grammar, vocabulary and strategy.",
+  "IELTS Videos":
+    "In preparation, not live yet. Speaking and writing breakdowns.",
+  "IELTS Articles":
+    "In preparation, not live yet. Practical study guidance and band strategy.",
+  "IELTS Speaking Intensive":
+    "In preparation, not live yet. A focused speaking session, marked live, once there is a date for it.",
+};
+
+export function withEnglishIeltsPreparation(items: FutureItem[]): FutureItem[] {
+  return items.map((item) => {
+    const description = englishIeltsInPreparation[item.title];
+
+    return description ? { ...item, description } : item;
+  });
+}
