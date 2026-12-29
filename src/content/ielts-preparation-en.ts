@@ -1,3 +1,5 @@
+import { diagnosticOpen } from "@/config/ielts";
+
 import { text } from "./locale-copy";
 import type { TrackContent } from "./types";
 
@@ -32,7 +34,7 @@ export const englishIeltsJourney: EnglishIeltsJourney = {
     "One journey, Academic or General Training: find where you are, set your band and your date, practise what costs you marks, and get your writing marked on the four criteria.",
   ),
   primaryCta: text("Book a trial lesson on Preply"),
-  secondaryCta: text("Register for the free IELTS webinar"),
+  secondaryCta: text("See how writing is marked"),
   tertiaryCta: text("Take the tense test"),
   audience: [
     "You are taking IELTS for university, work or migration.",
@@ -90,7 +92,7 @@ export const englishIeltsJourney: EnglishIeltsJourney = {
  * data. Keyed by the English string the component already passes, so the same
  * component keeps its wording on every other page and in every other locale.
  */
-export const englishIeltsSectionCopy: Record<string, string> = {
+const englishIeltsSectionCopyBase: Record<string, string> = {
   "Structured feedback": "Marked by me",
   "Clear correction, goals, and practice loops.":
     "Four criteria, a reason for each band, and the next thing to fix.",
@@ -100,26 +102,59 @@ export const englishIeltsSectionCopy: Record<string, string> = {
     "Chosen by what your own answers show, not by a fixed syllabus.",
   "A quick fit check": "It is not for everyone",
   "Track FAQ": "Questions about IELTS preparation",
-  "Explore tools, quizzes, tests, videos, and webinars connected to this program.":
-    "Free practice, the free check, and the webinar: what keeps the week moving between lessons.",
   "Start with the right track, then build momentum.":
     "Start where you are, then build momentum.",
+};
+
+/*
+ * The free check is the public diagnostic, which is built but not open until
+ * Faris has heard the four recordings. With the flag off, nothing on this page
+ * offers it, exactly as the placement page does not.
+ */
+const englishIeltsSectionCopyOpen: Record<string, string> = {
+  "Explore tools, quizzes, tests, videos, and webinars connected to this program.":
+    "Free practice, the free check, and the webinar list: what keeps the week moving between lessons.",
   "Book on Preply for the fastest first step, or use the form if you want a course, webinar, training, or placement-test path.":
-    "Book a trial lesson on Preply for the fastest first step, or use the form if you want the webinar, the free check, or a marked answer first.",
+    "Book a trial lesson on Preply for the fastest first step, or use the form if you want the free check or a marked answer first.",
+};
+
+const englishIeltsSectionCopyClosed: Record<string, string> = {
+  "Explore tools, quizzes, tests, videos, and webinars connected to this program.":
+    "Free practice, the marking page, and the webinar list: what keeps the week moving between lessons.",
+  "Book on Preply for the fastest first step, or use the form if you want a course, webinar, training, or placement-test path.":
+    "Book a trial lesson on Preply for the fastest first step, or use the form if you want a marked answer or the free practice first.",
+};
+
+export const englishIeltsSectionCopy: Record<string, string> = {
+  ...englishIeltsSectionCopyBase,
+  ...(diagnosticOpen ? englishIeltsSectionCopyOpen : englishIeltsSectionCopyClosed),
 };
 
 export const englishIeltsSectionLabels = {
   audience: "Where you are now",
+  audienceDescription:
+    "Where you are decides what comes first: a plan for your date, a marked answer, or a speaking sample.",
   why: "Why this matters",
   nextEyebrow: "Next step",
   nextTitle: "What happens next",
+  finalEyebrow: "Start here",
 };
 
-export const englishIeltsWhatNext = [
+const englishIeltsWhatNextClosed = [
   "I read your inquiry with the goal and the date you gave.",
-  "You get the most useful next step: a trial lesson on Preply, the free check, the webinar, or a marked writing answer.",
+  "You get the most useful next step: a trial lesson on Preply, a marked writing answer, or the free practice on the site.",
   "If you are ready now, Preply is the fastest way to book a first lesson.",
 ];
+
+const englishIeltsWhatNextOpen = [
+  "I read your inquiry with the goal and the date you gave.",
+  "You get the most useful next step: a trial lesson on Preply, the free check, a marked writing answer, or the free practice on the site.",
+  "If you are ready now, Preply is the fastest way to book a first lesson.",
+];
+
+export const englishIeltsWhatNext = diagnosticOpen
+  ? englishIeltsWhatNextOpen
+  : englishIeltsWhatNextClosed;
 
 export const englishIeltsSeoDescription =
   "IELTS preparation, Academic and General Training: find where you are, set your band and your date, practise what costs you marks, and get your writing marked on the four criteria.";

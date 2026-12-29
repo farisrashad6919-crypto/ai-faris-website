@@ -119,7 +119,10 @@ export function TrackLandingPage({ locale, track }: TrackLandingPageProps) {
               <ButtonLink href={getBookingHref(locale)}>
                 {copy(locale, track.primaryCta)}
               </ButtonLink>
-              <ButtonLink href="/webinars" variant="secondary">
+              <ButtonLink
+                href={englishIelts ? "/ielts-marking" : "/webinars"}
+                variant="secondary"
+              >
                 {copy(locale, track.secondaryCta)}
                 <ArrowRight className="size-4" />
               </ButtonLink>
@@ -181,7 +184,11 @@ export function TrackLandingPage({ locale, track }: TrackLandingPageProps) {
             ? englishIeltsSectionLabels.audience
             : copy(locale, track.shortTitle)
         }
-        description={copy(locale, track.description)}
+        description={
+          englishIelts
+            ? englishIeltsSectionLabels.audienceDescription
+            : copy(locale, track.description)
+        }
       >
         <div className="grid gap-4 md:grid-cols-3">
           {track.audience.map((item, index) => (
@@ -358,7 +365,11 @@ export function TrackLandingPage({ locale, track }: TrackLandingPageProps) {
       <section className="section-space pt-4">
         <div className="container-shell">
           <Reveal className="overflow-hidden rounded-lg bg-primary px-6 py-10 text-surface-container-lowest shadow-glow md:px-10 md:py-12">
-            <p className="eyebrow text-tertiary-fixed">{copy(locale, uiCopy.sectionLabels.final)}</p>
+            <p className="eyebrow text-tertiary-fixed">
+              {englishIelts
+                ? englishIeltsSectionLabels.finalEyebrow
+                : copy(locale, uiCopy.sectionLabels.final)}
+            </p>
             <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
               <div>
                 <h2 className="max-w-3xl font-display text-4xl text-surface-container-lowest md:text-5xl">
